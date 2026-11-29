@@ -3,649 +3,858 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Kanha Properties | Real Estate in Sri Ganganagar</title>
-<meta name="description" content="Kanha Properties, Ridhi Sidhi Enclave, Sri Ganganagar. Residential plots, houses, flats, farmhouses, showrooms and warehouses to buy, sell or rent. Trusted since 2012.">
-<meta name="theme-color" content="#14120f">
+<title>Kanha Properties</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Kanha Properties, Ridhi Sidhi Enclave, Sri Ganganagar. Plots, houses, flats, farmhouses, showrooms and warehouses to buy, sell or rent. Trusted since 2012. Call +91 94140 15140.">
+<meta name="theme-color" content="#0b0e1a">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preconnect" href="https://images.unsplash.com">
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
+  /* Layout: one sticky 3D stage that the camera flies through on scroll, then calm content sections.
+     Liquid Glass lives only on the functional layer: nav, buttons, chips, progress rail, action bar. */
   :root{
-    --bg:#f5f1ea; --bg-2:#ece6dc; --surface:#ffffff; --ink:#1b1916; --ink-2:#4a453e; --muted:#7b746a;
-    --line:rgba(27,25,22,.12); --accent:#9a7546; --accent-ink:#ffffff; --dark:#14120f; --dark-2:#1f1c18;
-    --serif:"Cormorant Garamond", Georgia, serif; --sans:"Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
-    --radius:18px; --gutter:20px; --max:1200px; --nav-h:64px;
+    --bg:#0b0e1a; --bg-2:#11152a; --surface:#161b31; --surface-2:#1d2340;
+    --ink:#f3efe7; --ink-2:#c9c4d6; --muted:#8e8aa6; --line:rgba(255,255,255,.1);
+    --gold:#e2b86a; --gold-2:#f5d9a3; --wa:#25d366;
+    --serif:"Cormorant Garamond", Georgia, "Times New Roman", serif;
+    --sans:"Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    --radius:22px; --gutter:20px; --max:1200px; --nav-h:72px;
+    --spring:cubic-bezier(.34,1.56,.64,1);
+    color-scheme:dark;
   }
   *{box-sizing:border-box;margin:0;padding:0}
-  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  html{-webkit-text-size-adjust:100%}
   body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased}
   img{display:block;max-width:100%;height:auto}
   a{color:inherit;text-decoration:none}
   button,input,select,textarea{font:inherit;color:inherit}
+  :focus-visible{outline:2px solid var(--gold);outline-offset:3px}
   .wrap{width:100%;max-width:var(--max);margin:0 auto;padding-left:max(var(--gutter),env(safe-area-inset-left,0px));padding-right:max(var(--gutter),env(safe-area-inset-right,0px))}
-  .eyebrow{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);font-weight:600}
-  h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.05;letter-spacing:-.01em}
-  h2{font-size:clamp(36px,8.5vw,64px)}
+  h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.02;letter-spacing:-.01em;text-wrap:balance}
+  h2{font-size:clamp(38px,9vw,68px)}
   h3{font-size:clamp(26px,6vw,34px)}
+  .eyebrow{font-size:11.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);font-weight:600}
   .lead{color:var(--ink-2);font-size:17px;max-width:560px}
-  section{padding:80px 0}
-  section[id]{scroll-margin-top:calc(var(--nav-h) - 1px)}
-  @media (max-width:359px){.hero-actions{grid-template-columns:1fr}.logo b{font-size:23px}.logo small{letter-spacing:.14em}}
-  .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 24px;border-radius:999px;font-weight:600;font-size:15px;border:1px solid transparent;cursor:pointer;transition:transform .2s ease, background .2s ease, color .2s ease;-webkit-tap-highlight-color:transparent}
-  .btn:active{transform:scale(.97)}
-  .btn-primary{background:var(--ink);color:#fff}
-  .btn-primary:hover{background:var(--accent)}
-  .btn-light{background:#fff;color:var(--ink)}
-  .btn-ghost{border-color:rgba(255,255,255,.55);color:#fff;background:rgba(255,255,255,.08);backdrop-filter:blur(6px)}
-  .btn svg{width:18px;height:18px}
+  section{padding:96px 0;position:relative}
+  section[id]{scroll-margin-top:calc(var(--nav-h) - 8px)}
 
-  /* ---------- NAV ---------- */
-  .nav{position:fixed;inset:0 0 auto 0;z-index:50;height:var(--nav-h);display:flex;align-items:center;transition:background .3s ease, box-shadow .3s ease, color .3s ease;color:#fff;padding-top:env(safe-area-inset-top)}
-  .nav.scrolled{background:rgba(245,241,234,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);color:var(--ink);box-shadow:0 1px 0 var(--line)}
-  .nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px}
+  /* ================= LIQUID GLASS ================= */
+  .lg{
+    position:relative;isolation:isolate;overflow:hidden;
+    background:linear-gradient(160deg,rgba(255,255,255,.16),rgba(255,255,255,.05));
+    -webkit-backdrop-filter:blur(14px) saturate(180%) brightness(1.08);
+    backdrop-filter:blur(14px) saturate(180%) brightness(1.08);
+    box-shadow:
+      inset 0 1px 0 rgba(255,255,255,.55),
+      inset 0 -1px 0 rgba(255,255,255,.10),
+      inset 1px 0 0 rgba(255,255,255,.22),
+      inset -1px 0 0 rgba(255,255,255,.08),
+      inset 0 0 18px rgba(255,255,255,.06),
+      0 10px 34px rgba(0,0,0,.28);
+    transition:transform .45s var(--spring), background .3s ease, box-shadow .3s ease;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .lg::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;pointer-events:none;z-index:2;
+    background:linear-gradient(135deg,rgba(255,255,255,.85),rgba(255,255,255,.08) 35%,rgba(255,255,255,0) 55%,rgba(255,255,255,.4));
+    -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+  .lg::after{content:"";position:absolute;inset:-40%;pointer-events:none;z-index:-1;opacity:.55;transition:opacity .3s;
+    background:radial-gradient(circle at var(--mx,30%) var(--my,10%),rgba(255,255,255,.45),rgba(255,255,255,0) 32%)}
+  .lg:hover::after{opacity:.85}
+  .lg:active{transform:scale(.95)}
+  html.refract .lg{backdrop-filter:url(#lg-refract) blur(6px) saturate(185%) brightness(1.08)}
+  .lg-tint{background:linear-gradient(160deg,rgba(236,192,112,.75),rgba(190,140,70,.55));color:#1a1206}
+  .lg-wa{background:linear-gradient(160deg,rgba(37,211,102,.78),rgba(20,150,70,.6));color:#fff}
+  .lg-dark{background:linear-gradient(160deg,rgba(20,24,46,.72),rgba(12,14,28,.6))}
+
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 24px;border-radius:999px;font-weight:600;font-size:15px;border:0;cursor:pointer;white-space:nowrap;color:#fff}
+  .btn svg{width:19px;height:19px;flex:none}
+  .btn.lg-tint{color:#1a1206}
+
+  /* ================= NAV ================= */
+  .nav{position:fixed;z-index:60;top:calc(10px + env(safe-area-inset-top,0px));left:max(12px,env(safe-area-inset-left,0px));right:max(12px,env(safe-area-inset-right,0px));
+    max-width:1100px;margin:0 auto;height:58px;border-radius:999px;display:flex;align-items:center;justify-content:space-between;padding:0 8px 0 22px;color:#fff}
   .logo{display:flex;flex-direction:column;line-height:1}
-  .logo b{font-family:var(--serif);font-size:26px;font-weight:600;letter-spacing:.01em}
-  .logo small{font-size:9.5px;letter-spacing:.24em;white-space:nowrap;text-transform:uppercase;opacity:.75;margin-top:4px}
-  .nav-links{display:none;gap:32px;font-size:14px;font-weight:500}
-  .nav-links a{opacity:.85;transition:opacity .2s}
-  .nav-links a:hover{opacity:1}
-  .nav-cta{display:none}
-  .burger{width:44px;height:44px;border:0;background:transparent;display:grid;place-items:center;cursor:pointer}
-  .burger span{display:block;width:22px;height:1.5px;background:currentColor;position:relative;transition:transform .3s}
-  .burger span::before,.burger span::after{content:"";position:absolute;left:0;width:22px;height:1.5px;background:currentColor;transition:transform .3s, top .3s}
-  .burger span::before{top:-7px}.burger span::after{top:7px}
+  .logo b{font-family:var(--serif);font-size:24px;font-weight:600;letter-spacing:.01em;white-space:nowrap}
+  .logo small{font-size:9px;letter-spacing:.26em;text-transform:uppercase;opacity:.75;margin-top:4px;white-space:nowrap}
+  .nav-links{display:none;gap:4px}
+  .nav-links a{padding:9px 16px;border-radius:999px;font-size:14px;font-weight:500;opacity:.9;transition:background .2s}
+  .nav-links a:hover{background:rgba(255,255,255,.12)}
+  .nav-cta{display:none;min-height:42px;padding:0 20px}
+  .burger{width:44px;height:44px;border-radius:999px;border:0;display:grid;place-items:center;cursor:pointer;color:#fff}
+  .burger span,.burger span::before,.burger span::after{display:block;width:18px;height:1.6px;background:currentColor;border-radius:2px;transition:transform .35s var(--spring),background .2s}
+  .burger span{position:relative}
+  .burger span::before,.burger span::after{content:"";position:absolute;left:0}
+  .burger span::before{top:-6px}.burger span::after{top:6px}
   body.menu-open .burger span{background:transparent}
-  body.menu-open .burger span::before{top:0;transform:rotate(45deg)}
-  body.menu-open .burger span::after{top:0;transform:rotate(-45deg)}
-  .menu{position:fixed;inset:0;z-index:45;background:var(--dark);color:#fff;display:flex;flex-direction:column;justify-content:center;padding:var(--nav-h) 28px 40px;opacity:0;visibility:hidden;transition:opacity .35s ease, visibility .35s}
+  body.menu-open .burger span::before{transform:translateY(6px) rotate(45deg)}
+  body.menu-open .burger span::after{transform:translateY(-6px) rotate(-45deg)}
+
+  .menu{position:fixed;z-index:55;inset:0;display:flex;flex-direction:column;justify-content:center;gap:6px;
+    padding:calc(var(--nav-h) + 30px) max(28px,env(safe-area-inset-right,0px)) calc(40px + env(safe-area-inset-bottom,0px)) max(28px,env(safe-area-inset-left,0px));
+    background:rgba(8,10,22,.55);-webkit-backdrop-filter:blur(26px) saturate(160%);backdrop-filter:blur(26px) saturate(160%);
+    opacity:0;visibility:hidden;transition:opacity .35s ease,visibility .35s}
   body.menu-open .menu{opacity:1;visibility:visible}
-  body.menu-open .nav{color:#fff;background:transparent;box-shadow:none}
-  .menu a{font-family:var(--serif);font-size:42px;line-height:1.25;opacity:0;transform:translateY(16px);transition:opacity .4s ease, transform .4s ease}
-  body.menu-open .menu a{opacity:1;transform:none}
-  body.menu-open .menu a:nth-child(2){transition-delay:.05s}
-  body.menu-open .menu a:nth-child(3){transition-delay:.1s}
-  body.menu-open .menu a:nth-child(4){transition-delay:.15s}
-  body.menu-open .menu a:nth-child(5){transition-delay:.2s}
-  .menu .menu-foot{margin-top:40px;font-size:14px;color:rgba(255,255,255,.6)}
+  .menu a{font-family:var(--serif);font-size:44px;line-height:1.2;color:#fff;transform:translateY(18px);opacity:0;transition:transform .5s var(--spring),opacity .4s}
+  body.menu-open .menu a{transform:none;opacity:1}
+  body.menu-open .menu a:nth-child(2){transition-delay:.04s} body.menu-open .menu a:nth-child(3){transition-delay:.08s}
+  body.menu-open .menu a:nth-child(4){transition-delay:.12s} body.menu-open .menu a:nth-child(5){transition-delay:.16s}
+  .menu p{margin-top:28px;color:var(--muted);font-size:14px}
 
-  /* ---------- HERO ---------- */
-  .hero{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;color:#fff;overflow:hidden;padding:calc(var(--nav-h) + 28px + env(safe-area-inset-top)) 0 0}
-  .hero-media{position:absolute;inset:0}
-  .hero-media img{width:100%;height:100%;object-fit:cover;transform:scale(1.08);animation:heroZoom 14s ease-out forwards}
-  @keyframes heroZoom{to{transform:scale(1)}}
-  .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.45) 0%,rgba(0,0,0,.05) 30%,rgba(0,0,0,.25) 55%,rgba(0,0,0,.82) 100%)}
-  .hero-content{position:relative;z-index:2;padding-bottom:28px}
-  .hero .eyebrow{color:#e8d6b8}
-  @media (max-height:700px) and (max-width:699px){.hero-eyebrow{display:none}.hero p{font-size:15px}}
-  .hero h1{font-size:clamp(40px,10.6vw,96px);margin:14px 0 16px;max-width:900px}
-  .hero h1 em{font-style:italic;color:#ecd9b9}
-  .hero p{max-width:520px;color:rgba(255,255,255,.85);font-size:16px}
-  .hero-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:24px}
-  .hero-actions .btn{padding:0 14px}
-  .search{position:relative;z-index:2;margin:0 var(--gutter) calc(20px + env(safe-area-inset-bottom));background:rgba(255,255,255,.96);color:var(--ink);border-radius:var(--radius);padding:14px;display:grid;grid-template-columns:1fr 1fr;gap:10px;box-shadow:0 20px 50px rgba(0,0,0,.25)}
-  .field{display:flex;flex-direction:column;gap:2px;padding:6px 10px;border-radius:12px;background:var(--bg)}
-  .field label{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:600}
-  .field select{border:0;background:transparent;font-weight:500;font-size:15px;padding:2px 0;outline:none;appearance:none;-webkit-appearance:none;cursor:pointer}
-  .search .btn{grid-column:1 / -1}
+  /* ================= 3D STORY ================= */
+  .story{position:relative;height:600svh;padding:0}
+  .stage{position:sticky;top:0;height:100svh;overflow:hidden;
+    background:linear-gradient(180deg,#070a1c 0%,#151a3a 38%,#3b2c52 62%,#8a5161 82%,#d08a62 100%)}
+  .stage.no3d{background:#0b0e1a url(img/villa.jpg) center/cover}
+  #scene{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y}
+  .scrim{position:absolute;inset:0;pointer-events:none;
+    background:linear-gradient(180deg,rgba(7,9,22,.55) 0%,rgba(7,9,22,0) 20%,rgba(7,9,22,.05) 36%,rgba(7,9,22,.72) 58%,rgba(7,9,22,.92) 100%)}
+  .chapter{position:absolute;left:0;right:0;bottom:0;padding-bottom:calc(34px + env(safe-area-inset-bottom,0px));
+    opacity:0;transform:translateY(24px);transition:opacity .6s ease,transform .7s var(--spring);pointer-events:none}
+  .chapter.on{opacity:1;transform:none;pointer-events:auto}
+  .chapter .eyebrow{color:var(--gold-2)}
+  .chapter h1{font-size:clamp(46px,12vw,104px);margin:12px 0 14px;max-width:880px;text-shadow:0 4px 30px rgba(0,0,0,.35)}
+  .chapter h1 em,.chapter h2 em{font-style:italic;color:var(--gold-2)}
+  .chapter h2{font-size:clamp(40px,10.5vw,80px);margin:10px 0 12px;max-width:760px;text-shadow:0 4px 30px rgba(0,0,0,.35)}
+  .chapter p{color:rgba(243,239,231,.88);max-width:500px;font-size:16px}
+  .chapter .actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+  .chapter .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+  .chapter .tags span{font-size:12.5px;font-weight:600;padding:7px 13px;border-radius:999px}
+  .hint{display:flex;align-items:center;gap:10px;margin-top:22px;font-size:13px;color:rgba(243,239,231,.7)}
+  .hint i{width:22px;height:34px;border:1.5px solid rgba(255,255,255,.55);border-radius:12px;position:relative;flex:none}
+  .hint i::after{content:"";position:absolute;left:50%;top:7px;width:3px;height:7px;margin-left:-1.5px;border-radius:2px;background:#fff;animation:wheel 1.8s ease-in-out infinite}
+  @keyframes wheel{0%{opacity:0;transform:translateY(-3px)}40%{opacity:1}100%{opacity:0;transform:translateY(9px)}}
 
-  /* ---------- STATS ---------- */
-  .stats{padding:56px 0;border-bottom:1px solid var(--line)}
+  .rail-nav{position:absolute;z-index:5;right:max(12px,env(safe-area-inset-right,0px));top:34%;transform:translateY(-50%);
+    display:flex;flex-direction:column;gap:4px;padding:8px;border-radius:999px}
+  .rail-nav button{width:26px;height:26px;border:0;background:transparent;display:grid;place-items:center;cursor:pointer;border-radius:50%}
+  .rail-nav button::before{content:"";width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.45);transition:all .4s var(--spring)}
+  .rail-nav button.on::before{width:9px;height:22px;border-radius:6px;background:#fff}
+  .loader{position:absolute;inset:0;display:grid;place-items:center;color:var(--ink-2);font-size:13px;letter-spacing:.2em;text-transform:uppercase;transition:opacity .8s;pointer-events:none}
+  .loader.done{opacity:0}
+
+  /* ================= STATS ================= */
+  .stats{padding:56px 0;border-bottom:1px solid var(--line);background:var(--bg)}
   .stats-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px 16px}
-  .stat b{display:block;font-family:var(--serif);font-size:48px;font-weight:500;line-height:1}
+  .stat b{display:block;font-family:var(--serif);font-size:52px;font-weight:500;line-height:1;color:var(--gold-2);font-variant-numeric:tabular-nums}
   .stat span{font-size:13px;color:var(--muted)}
 
-  /* ---------- INTRO ---------- */
-  .intro-grid{display:grid;gap:36px}
-  .intro h2 em{font-style:italic;color:var(--accent)}
-  .intro-img{border-radius:var(--radius);overflow:hidden;aspect-ratio:4/5}
-  .intro-img img{width:100%;height:100%;object-fit:cover}
-  .checks{list-style:none;display:grid;gap:14px;margin-top:28px}
-  .checks li{display:flex;gap:12px;align-items:flex-start;color:var(--ink-2)}
-  .checks svg{flex:none;width:22px;height:22px;color:var(--accent);margin-top:1px}
-
-  /* ---------- PROPERTY TYPES (horizontal scroll on mobile) ---------- */
-  .types{background:var(--bg-2)}
+  /* ================= PROPERTY CARDS (3D carousel) ================= */
   .section-head{display:flex;flex-direction:column;gap:14px;margin-bottom:36px}
-  .rail{display:grid;grid-auto-flow:column;grid-auto-columns:78%;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 var(--gutter) 8px;margin:0 calc(var(--gutter) * -1);scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
-  .rail::-webkit-scrollbar{display:none}
-  .card{scroll-snap-align:start;position:relative;border-radius:var(--radius);overflow:hidden;aspect-ratio:3/4;color:#fff;background:#222;isolation:isolate}
-  .card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s ease;z-index:-2}
-  .card::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 40%,rgba(0,0,0,.78));z-index:-1}
-  .card:hover img{transform:scale(1.06)}
-  .card .tag{position:absolute;top:14px;left:14px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;background:rgba(255,255,255,.92);color:var(--ink);padding:6px 10px;border-radius:999px;font-weight:600}
-  .card .body{position:absolute;left:18px;right:18px;bottom:18px}
-  .card h3{font-size:30px}
-  .card p{font-size:14px;color:rgba(255,255,255,.82);margin-top:4px}
-  .rail-hint{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted);margin-top:16px}
+  .cards{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;perspective:1100px;
+    padding:10px max(var(--gutter),env(safe-area-inset-left,0px)) 20px;margin:0 calc(-1 * max(var(--gutter),env(safe-area-inset-left,0px)));
+    scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+  .cards::-webkit-scrollbar{display:none}
+  .card{flex:0 0 76%;scroll-snap-align:center;position:relative;aspect-ratio:3/4;border-radius:var(--radius);overflow:hidden;color:#fff;background:var(--surface);
+    transform-style:preserve-3d;transition:transform .25s ease-out;will-change:transform;box-shadow:0 30px 60px rgba(0,0,0,.35)}
+  .card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.08)}
+  .card::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 38%,rgba(5,6,16,.86))}
+  .card .shine{position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(circle at var(--sx,50%) var(--sy,0%),rgba(255,255,255,.22),transparent 45%)}
+  .card .tag{position:absolute;z-index:2;top:14px;left:14px;font-size:11px;letter-spacing:.06em;text-transform:uppercase;font-weight:600;padding:7px 11px;border-radius:999px}
+  .card .body{position:absolute;z-index:2;left:20px;right:20px;bottom:20px;transform:translateZ(40px)}
+  .card h3{font-size:31px}
+  .card p{font-size:14px;color:rgba(255,255,255,.8);margin-top:4px}
+  .swipe{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted)}
 
-  /* ---------- SHOWCASE ---------- */
-  .showcase{padding:0;position:relative;color:#fff;min-height:88svh;display:flex;align-items:flex-end;overflow:hidden}
-  .showcase img{position:absolute;inset:0;width:100%;height:115%;object-fit:cover;will-change:transform}
-  .showcase::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.1) 30%,rgba(0,0,0,.8))}
-  .showcase .wrap{position:relative;z-index:2;padding-top:80px;padding-bottom:56px}
-  .showcase .eyebrow{color:#ecd9b9}
-  .showcase h2{font-size:clamp(48px,13vw,110px);margin:10px 0 14px}
-  .showcase p{max-width:480px;color:rgba(255,255,255,.85)}
-  .showcase .btn{margin-top:24px}
-
-  /* ---------- SERVICES (sticky stacked cards) ---------- */
-  .stack{display:grid;gap:18px;margin-top:8px}
-  .stack-card{position:sticky;top:calc(var(--nav-h) + 16px);background:var(--surface);border-radius:var(--radius);padding:28px 24px;box-shadow:0 -10px 30px rgba(0,0,0,.06), 0 1px 0 var(--line);display:grid;gap:20px;min-height:260px}
-  .stack-card:nth-child(2){top:calc(var(--nav-h) + 30px)}
-  .stack-card:nth-child(3){top:calc(var(--nav-h) + 44px)}
-  .stack-card:nth-child(4){top:calc(var(--nav-h) + 58px)}
-  .stack-card .num{font-family:var(--serif);font-size:15px;color:var(--accent);font-style:italic}
-  .stack-card h3{margin:6px 0 10px}
+  /* ================= SERVICES ================= */
+  .services{background:var(--bg-2)}
+  .stack{display:grid;gap:18px}
+  .stack-card{position:sticky;top:calc(var(--nav-h) + 20px);border-radius:var(--radius);padding:26px 22px;display:grid;gap:20px;
+    background:linear-gradient(170deg,var(--surface-2),var(--surface));border:1px solid var(--line);box-shadow:0 -14px 40px rgba(0,0,0,.35)}
+  .stack-card:nth-child(2){top:calc(var(--nav-h) + 34px)}
+  .stack-card:nth-child(3){top:calc(var(--nav-h) + 48px)}
+  .stack-card:nth-child(4){top:calc(var(--nav-h) + 62px)}
+  .stack-card .k{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);font-weight:600}
+  .stack-card h3{margin:8px 0 10px}
   .stack-card p{color:var(--ink-2);font-size:15px}
-  .stack-card .thumb{border-radius:12px;overflow:hidden;aspect-ratio:16/10}
+  .stack-card .thumb{border-radius:14px;overflow:hidden;aspect-ratio:16/10}
   .stack-card .thumb img{width:100%;height:100%;object-fit:cover}
 
-  /* ---------- RATING / TRUST ---------- */
-  .trust{background:var(--dark);color:#fff;text-align:center}
-  .stars{display:flex;justify-content:center;gap:6px;color:#e2b864;margin-bottom:18px}
+  /* ================= TRUST ================= */
+  .trust{text-align:center;overflow:hidden}
+  .trust::before{content:"";position:absolute;left:50%;top:40%;width:620px;height:620px;max-width:140vw;transform:translate(-50%,-50%);border-radius:50%;
+    background:radial-gradient(circle,rgba(226,184,106,.22),transparent 65%);pointer-events:none}
+  .stars{display:flex;justify-content:center;gap:6px;color:var(--gold);margin-bottom:12px}
   .stars svg{width:26px;height:26px}
-  .trust .big{font-family:var(--serif);font-size:clamp(80px,22vw,150px);line-height:.9}
-  .trust p{color:rgba(255,255,255,.7);max-width:520px;margin:16px auto 0}
-  .trust .btn{margin-top:28px}
-  .trust-row{display:grid;grid-template-columns:1fr;gap:12px;margin-top:48px;text-align:left}
-  .trust-item{border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:18px 20px;display:flex;gap:14px;align-items:center}
-  .trust-item svg{flex:none;width:26px;height:26px;color:#e2b864}
+  .big{font-family:var(--serif);font-size:clamp(110px,30vw,200px);line-height:.9;background:linear-gradient(180deg,#fff3dc,#c8954c);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .trust p{color:var(--ink-2);max-width:520px;margin:18px auto 0}
+  .trust-row{display:grid;gap:12px;margin-top:44px;text-align:left}
+  .trust-item{border:1px solid var(--line);background:var(--surface);border-radius:16px;padding:18px 20px;display:flex;gap:14px;align-items:center}
+  .trust-item svg{flex:none;width:26px;height:26px;color:var(--gold)}
   .trust-item b{display:block;font-weight:600}
-  .trust-item span{font-size:14px;color:rgba(255,255,255,.65)}
+  .trust-item span{font-size:14px;color:var(--muted)}
 
-  /* ---------- GALLERY ---------- */
+  /* ================= GALLERY ================= */
   .gallery-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-  .gallery-grid figure{border-radius:14px;overflow:hidden;aspect-ratio:1}
+  .gallery-grid figure{border-radius:16px;overflow:hidden;aspect-ratio:1;background:var(--surface)}
   .gallery-grid figure.tall{grid-row:span 2;aspect-ratio:auto}
-  .gallery-grid img{width:100%;height:100%;object-fit:cover;transition:transform .8s ease}
-  .gallery-grid figure:hover img{transform:scale(1.05)}
+  .gallery-grid img{width:100%;height:100%;object-fit:cover;transition:transform 1s ease}
+  .gallery-grid figure:hover img{transform:scale(1.06)}
 
-  /* ---------- LOCATION ---------- */
-  .loc-grid{display:grid;gap:24px}
-  .map{border-radius:var(--radius);overflow:hidden;aspect-ratio:4/3;background:var(--bg-2);border:1px solid var(--line)}
-  .map iframe{width:100%;height:100%;border:0;filter:grayscale(.35) contrast(1.05)}
-  .addr{background:var(--surface);border-radius:var(--radius);padding:26px 22px;display:grid;gap:18px;border:1px solid var(--line)}
-  .addr-row{display:flex;gap:14px}
-  .addr-row svg{flex:none;width:22px;height:22px;color:var(--accent);margin-top:2px}
-  .addr-row b{display:block;font-weight:600;font-size:14px;letter-spacing:.04em}
-  .addr-row span{color:var(--ink-2);font-size:15px}
-  .addr .btns{display:grid;gap:10px;margin-top:6px}
+  /* ================= LOCATION / CONTACT ================= */
+  .loc-grid{display:grid;gap:18px}
+  .map{border-radius:var(--radius);overflow:hidden;aspect-ratio:4/3;max-width:100%;background:var(--surface);border:1px solid var(--line)}
+  .map iframe{width:100%;height:100%;border:0;filter:invert(.9) hue-rotate(190deg) saturate(.6) brightness(.95)}
+  .maplink{position:relative;display:grid;place-items:center;width:100%;height:100%}
+  .maplink img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.55)}
+  .addr{border-radius:var(--radius);padding:26px 22px;display:grid;gap:18px;background:var(--surface);border:1px solid var(--line);min-width:0}
+  .addr-row{display:flex;gap:14px;min-width:0}
+  .addr-row>div{min-width:0}
+  .addr-row svg{flex:none;width:22px;height:22px;color:var(--gold);margin-top:2px}
+  .addr-row b{display:block;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:600}
+  .addr-row span,.addr-row a{font-size:15.5px;overflow-wrap:anywhere}
+  .addr-row a{border-bottom:1px solid rgba(226,184,106,.4)}
+  .addr .btns{display:grid;gap:10px;margin-top:4px}
 
-  /* ---------- ENQUIRY ---------- */
-  .enquire{background:var(--bg-2)}
-  .form{background:var(--surface);border-radius:var(--radius);padding:24px 20px;display:grid;gap:14px;margin-top:32px;box-shadow:0 20px 50px rgba(27,25,22,.06)}
-  .form .row{display:grid;gap:14px}
-  .input{display:flex;flex-direction:column;gap:6px}
-  .input label{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
-  .input input,.input select,.input textarea{width:100%;min-height:50px;border:1px solid var(--line);border-radius:12px;background:var(--bg);padding:12px 14px;font-size:16px;outline:none;transition:border-color .2s, background .2s}
+  /* ================= ENQUIRY ================= */
+  .enquire{background:radial-gradient(120% 80% at 50% 0%,#1d2246 0%,var(--bg) 70%)}
+  .form{border-radius:26px;padding:24px 18px;display:grid;gap:16px;margin-top:32px;background:var(--surface);border:1px solid var(--line);box-shadow:0 40px 80px rgba(0,0,0,.35)}
+  .form .row{display:grid;gap:16px}
+  .input{display:flex;flex-direction:column;gap:7px;min-width:0}
+  .input>label,.input>.lbl{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+  .input input,.input select,.input textarea{width:100%;min-height:52px;border:1px solid var(--line);border-radius:14px;background:var(--bg-2);padding:12px 14px;font-size:16px;outline:none;transition:border-color .2s}
   .input textarea{min-height:100px;resize:vertical}
-  .input input:focus,.input select:focus,.input textarea:focus{border-color:var(--accent);background:#fff}
-  .chips{display:flex;flex-wrap:wrap;gap:8px}
-  .chips{position:relative}
-  .chips input{position:absolute;opacity:0;pointer-events:none;width:1px;height:1px;min-height:0;padding:0;border:0;left:0;top:0}
-  .chips label{cursor:pointer;border:1px solid var(--line);border-radius:999px;padding:10px 16px;font-size:14px;font-weight:500;text-transform:none;letter-spacing:0;color:var(--ink);background:var(--bg);transition:all .2s;min-height:44px;display:inline-flex;align-items:center}
-  .chips input:checked + label{background:var(--ink);color:#fff;border-color:var(--ink)}
-  .chips input:focus-visible + label{outline:2px solid var(--accent);outline-offset:2px}
+  .input input:focus,.input select:focus,.input textarea:focus{border-color:var(--gold)}
+  .seg{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:4px;border-radius:999px;background:var(--bg-2);border:1px solid var(--line)}
+  .seg input{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
+  .seg label{position:relative;z-index:1;min-height:42px;display:grid;place-items:center;border-radius:999px;font-size:14px;font-weight:600;cursor:pointer;color:var(--ink-2);transition:color .3s}
+  .seg input:checked+label{color:#1a1206}
+  .seg input:focus-visible+label{outline:2px solid var(--gold);outline-offset:2px}
+  .seg .thumb{position:absolute;z-index:0;top:4px;bottom:4px;left:4px;width:calc((100% - 8px - 12px)/4);border-radius:999px;transition:transform .55s var(--spring)}
   .form-note{font-size:13px;color:var(--muted);text-align:center}
 
-  /* ---------- FOOTER ---------- */
-  footer{background:var(--dark);color:rgba(255,255,255,.75);padding:64px 0 calc(110px + env(safe-area-inset-bottom))}
-  .foot-brand .logo b{font-size:34px;color:#fff}
+  /* ================= FOOTER ================= */
+  footer{background:#070914;color:var(--ink-2);padding:64px 0 calc(120px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line)}
+  .foot-brand .logo b{font-size:36px;color:#fff}
   .foot-brand p{margin-top:14px;max-width:380px;font-size:15px}
+  .socials{display:flex;gap:10px;margin-top:22px}
+  .socials a{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;color:#fff}
+  .socials svg{width:20px;height:20px}
   .foot-grid{display:grid;grid-template-columns:1fr 1fr;gap:32px 20px;margin-top:44px}
-  .foot-grid h4{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#fff;margin-bottom:14px;font-weight:600}
-  .foot-grid a,.foot-grid span{display:block;font-size:15px;padding:4px 0}
+  .foot-grid>div{min-width:0}
+  .foot-grid h4{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#fff;margin-bottom:12px;font-weight:600}
+  .foot-grid a,.foot-grid span{display:block;font-size:15px;padding:4px 0;overflow-wrap:anywhere}
   .foot-grid a:hover{color:#fff}
-  .foot-bottom{border-top:1px solid rgba(255,255,255,.1);margin-top:44px;padding-top:24px;font-size:13px;display:flex;flex-direction:column;gap:6px}
+  .foot-bottom{border-top:1px solid var(--line);margin-top:44px;padding-top:22px;font-size:13px;display:flex;flex-direction:column;gap:6px;color:var(--muted)}
 
-  /* ---------- MOBILE ACTION BAR ---------- */
-  .actionbar{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:40;display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:8px;background:rgba(20,18,15,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-radius:999px;box-shadow:0 12px 40px rgba(0,0,0,.3);transform:translateY(140%);transition:transform .4s cubic-bezier(.2,.8,.2,1)}
+  /* ================= MOBILE ACTION BAR ================= */
+  .actionbar{position:fixed;z-index:50;left:max(12px,env(safe-area-inset-left,0px));right:max(12px,env(safe-area-inset-right,0px));bottom:calc(12px + env(safe-area-inset-bottom,0px));
+    display:grid;grid-template-columns:1fr 1.3fr;gap:6px;padding:6px;border-radius:999px;transform:translateY(160%);transition:transform .6s var(--spring)}
   .actionbar.show{transform:none}
-  .actionbar a{min-height:48px;border-radius:999px;display:flex;align-items:center;justify-content:center;gap:8px;font-weight:600;font-size:15px;color:#fff}
-  .actionbar .wa{background:#1fa855}
-  .actionbar .call{background:rgba(255,255,255,.1)}
+  .actionbar a{min-height:50px;border-radius:999px;display:flex;align-items:center;justify-content:center;gap:8px;font-weight:600;font-size:15px;color:#fff}
   .actionbar svg{width:20px;height:20px}
 
-  /* ---------- REVEAL ANIMATION ---------- */
-  .reveal{transition:opacity .9s cubic-bezier(.2,.7,.2,1), transform .9s cubic-bezier(.2,.7,.2,1)}
-  .reveal.pending{opacity:0;transform:translateY(28px)}
-  .reveal.d1{transition-delay:.08s}.reveal.d2{transition-delay:.16s}.reveal.d3{transition-delay:.24s}
+  .reveal{transition:opacity 1s cubic-bezier(.2,.7,.2,1),transform 1s cubic-bezier(.2,.7,.2,1)}
+  .reveal.pending{opacity:0;transform:translateY(30px)}
 
-  /* ---------- TABLET / DESKTOP ---------- */
   @media (min-width:700px){
-    :root{--gutter:32px}
-    section{padding:110px 0}
+    :root{--gutter:36px}
+    section{padding:120px 0}
     .stats-grid{grid-template-columns:repeat(4,1fr)}
-    .rail{grid-auto-columns:42%}
+    .card{flex-basis:44%}
     .gallery-grid{grid-template-columns:repeat(3,1fr)}
     .form .row{grid-template-columns:1fr 1fr}
+    .form{padding:36px}
     .trust-row{grid-template-columns:repeat(3,1fr)}
     .addr .btns{grid-template-columns:1fr 1fr}
     .foot-grid{grid-template-columns:repeat(3,1fr)}
-    .search{grid-template-columns:1fr 1fr auto;max-width:var(--max);margin-left:auto;margin-right:auto;width:calc(100% - 2 * var(--gutter))}
-    .search .btn{grid-column:auto}
-    .hero-actions{display:flex}
   }
   @media (min-width:1024px){
-    :root{--nav-h:76px}
-    .nav-links{display:flex}
-    .nav-cta{display:inline-flex}
+    .nav-links,.nav-cta{display:inline-flex}
     .burger,.menu{display:none}
-    .hero-content{padding-bottom:40px}
-    .intro-grid{grid-template-columns:1.05fr 1fr;align-items:center;gap:80px}
+    .scrim{background:linear-gradient(90deg,rgba(7,9,22,.82) 0%,rgba(7,9,22,.45) 38%,rgba(7,9,22,0) 62%),linear-gradient(180deg,rgba(7,9,22,.5) 0%,rgba(7,9,22,0) 18%,rgba(7,9,22,0) 70%,rgba(7,9,22,.6) 100%)}
+    .rail-nav{top:50%}
+    .chapter{bottom:auto;top:50%;transform:translateY(-40%);padding-bottom:0}
+    .chapter.on{transform:translateY(-50%)}
+    .chapter.c0{top:auto;bottom:8vh;transform:translateY(24px)} .chapter.c0.on{transform:none}
     .section-head{flex-direction:row;justify-content:space-between;align-items:flex-end}
-    .rail{grid-auto-flow:row;grid-template-columns:repeat(3,1fr);grid-auto-columns:auto;overflow:visible;margin:0;padding:0}
-    .rail-hint{display:none}
-    .stack-card{grid-template-columns:1fr 1.1fr;align-items:center;padding:40px;gap:48px;min-height:340px}
+    .cards{overflow:visible;display:grid;grid-template-columns:repeat(3,1fr);margin:0;padding:0;gap:22px}
+    .card{flex:none}
+    .swipe{display:none}
+    .stack-card{grid-template-columns:1fr 1.1fr;align-items:center;padding:44px;gap:48px;min-height:340px}
     .loc-grid{grid-template-columns:1.4fr 1fr}
-    .map{aspect-ratio:auto;min-height:440px}
-    .form{padding:36px}
+    .map{aspect-ratio:auto;min-height:480px}
     .actionbar{display:none}
     footer{padding-bottom:48px}
     .foot-top{display:grid;grid-template-columns:1fr 1.4fr;gap:60px}
     .foot-grid{margin-top:0}
     .foot-bottom{flex-direction:row;justify-content:space-between}
   }
+  @media (max-width:359px){ .logo b{font-size:21px} .chapter h1{font-size:40px} .btn{padding:0 18px} }
   @media (prefers-reduced-motion:reduce){
-    *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+    *,*::before,*::after{animation:none!important;transition-duration:.01s!important}
   }
 </style>
 </head>
 <body>
 
-<!-- ======= NAV ======= -->
-<header class="nav" id="nav">
-  <div class="wrap">
-    <a href="#top" class="logo" aria-label="Kanha Properties home"><b>Kanha Properties</b><small>Sri Ganganagar · Since 2012</small></a>
-    <nav class="nav-links" aria-label="Primary">
-      <a href="#properties">Properties</a>
-      <a href="#services">Services</a>
-      <a href="#gallery">Gallery</a>
-      <a href="#location">Location</a>
-    </nav>
-    <a href="#enquire" class="btn btn-light nav-cta">Enquire Now</a>
-    <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><span></span></button>
-  </div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <filter id="lg-refract" x="0" y="0" width="100%" height="100%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.008 0.012" numOctaves="2" seed="7" result="n"/>
+    <feGaussianBlur in="n" stdDeviation="2" result="nb"/>
+    <feDisplacementMap in="SourceGraphic" in2="nb" scale="38" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+</svg>
+
+<header class="nav lg lg-dark" id="nav">
+  <a href="#top" class="logo" aria-label="Kanha Properties, back to top"><b>Kanha Properties</b><small>Sri Ganganagar · Since 2012</small></a>
+  <nav class="nav-links" aria-label="Primary">
+    <a href="#properties">Properties</a><a href="#services">Services</a><a href="#gallery">Gallery</a><a href="#location">Contact</a>
+  </nav>
+  <a href="#enquire" class="btn lg lg-tint nav-cta">Enquire Now</a>
+  <button class="burger lg" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><span></span></button>
 </header>
 
 <div class="menu" id="menu" aria-hidden="true">
   <a href="#properties">Properties</a>
   <a href="#services">Services</a>
   <a href="#gallery">Gallery</a>
-  <a href="#location">Location</a>
+  <a href="#location">Contact</a>
   <a href="#enquire">Enquire</a>
-  <div class="menu-foot">RT 4, Ridhi Sidhi Enclave, Sri Ganganagar</div>
+  <p>+91 94140 15140 · Ridhi Sidhi Enclave, Sri Ganganagar</p>
 </div>
 
 <main id="top">
 
-<!-- ======= HERO ======= -->
-<section class="hero">
-  <div class="hero-media">
-    <picture>
-      <source media="(min-width:900px)" srcset="https://images.unsplash.com/photo-1653502626104-2b6effaa58ca?auto=format&fit=crop&w=2000&q=70">
-      <img src="https://images.unsplash.com/photo-1657346088167-b982455bf29a?auto=format&fit=crop&w=900&q=70" alt="Modern home at dusk" fetchpriority="high">
-    </picture>
-  </div>
-  <div class="wrap hero-content">
-    <div class="eyebrow reveal hero-eyebrow">Real Estate · Sri Ganganagar</div>
-    <h1 class="reveal d1">In a city that keeps growing, find <em>your place</em> to belong.</h1>
-    <p class="reveal d2">Residential plots, homes, flats, farmhouses and commercial spaces. Buy, sell or rent with a local team Sri Ganganagar has trusted since 2012.</p>
-    <div class="hero-actions reveal d3">
-      <a href="#properties" class="btn btn-light">Explore Properties</a>
-      <a href="#" class="btn btn-ghost js-wa" data-msg="Namaste Kanha Properties, mujhe property ke baare me jaankari chahiye.">
-        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.3.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l2 .9c.3.1.5.2.5.3.1.2.1.7-.1 1.1Z"/></svg>
-        WhatsApp Us
-      </a>
-    </div>
-  </div>
-  <form class="search reveal d3" id="quickSearch" aria-label="Quick property search">
-    <div class="field">
-      <label for="qType">Looking for</label>
-      <select id="qType">
-        <option>Residential Plot</option><option>Independent House</option><option>Flat</option><option>Farmhouse</option><option>Showroom / Shop</option><option>Warehouse</option>
-      </select>
-    </div>
-    <div class="field">
-      <label for="qDeal">I want to</label>
-      <select id="qDeal"><option>Buy</option><option>Sell</option><option>Rent</option></select>
-    </div>
-    <button class="btn btn-primary" type="submit">Find on WhatsApp</button>
-  </form>
-</section>
+<div class="story" id="story">
+  <div class="stage" id="stage">
+    <canvas id="scene" aria-label="3D view of a township with plots, homes, apartments and shops" role="img"></canvas>
+    <div class="loader" id="loader">Building the city…</div>
+    <div class="scrim"></div>
 
-<!-- ======= STATS ======= -->
-<div class="stats">
-  <div class="wrap stats-grid">
-    <div class="stat reveal"><b data-count="2012">2012</b><span>Serving since</span></div>
-    <div class="stat reveal d1"><b>4.8<small style="font-size:24px">★</small></b><span>Customer rating</span></div>
-    <div class="stat reveal d2"><b data-count="83">83</b><span>Ratings on Justdial</span></div>
-    <div class="stat reveal d3"><b>6+</b><span>Property categories</span></div>
+    <div class="chapter c0 on" data-ch="0">
+      <div class="wrap">
+        <div class="eyebrow">Kanha Properties · Sri Ganganagar</div>
+        <h1>Find <em>your place</em> in a growing city.</h1>
+        <p>Plots, homes, flats, farmhouses and commercial spaces. Buy, sell or rent with a local team Sri Ganganagar has trusted since 2012.</p>
+        <div class="actions">
+          <a href="#" class="btn lg lg-wa js-wa"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.3.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l2 .9c.3.1.5.2.5.3.1.2.1.7-.1 1.1Z"/></svg>WhatsApp Us</a>
+          <a href="#properties" class="btn lg">View Properties</a>
+        </div>
+        <div class="hint"><i></i>Scroll to fly through the city · drag to look around</div>
+      </div>
+    </div>
+
+    <div class="chapter c1" data-ch="1">
+      <div class="wrap">
+        <div class="eyebrow">Stop 1 · Plots &amp; Farmhouses</div>
+        <h2>Land to build <em>your</em> future on.</h2>
+        <p>Residential plots in established and upcoming colonies, plus farmhouses with open green space just outside the city.</p>
+        <div class="tags"><span class="lg">Buy</span><span class="lg">Sell</span><span class="lg">Valuation</span></div>
+      </div>
+    </div>
+
+    <div class="chapter c2" data-ch="2">
+      <div class="wrap">
+        <div class="eyebrow">Stop 2 · Houses &amp; Villas</div>
+        <h2>Homes made for <em>family</em> life.</h2>
+        <p>Ready-to-move independent houses, kothis and villas, matched to your budget and the neighbourhood you want.</p>
+        <div class="tags"><span class="lg">Buy</span><span class="lg">Sell</span><span class="lg">Rent</span></div>
+      </div>
+    </div>
+
+    <div class="chapter c3" data-ch="3">
+      <div class="wrap">
+        <div class="eyebrow">Stop 3 · Flats &amp; Apartments</div>
+        <h2>City living, <em>a few floors up</em>.</h2>
+        <p>Apartments for families and working professionals, to buy or to rent.</p>
+        <div class="tags"><span class="lg">Buy</span><span class="lg">Rent</span></div>
+      </div>
+    </div>
+
+    <div class="chapter c4" data-ch="4">
+      <div class="wrap">
+        <div class="eyebrow">Stop 4 · Commercial</div>
+        <h2>Space for your <em>business</em> to grow.</h2>
+        <p>Showrooms, shops and warehouses in high-visibility locations, to buy, rent or lease.</p>
+        <div class="tags"><span class="lg">Buy</span><span class="lg">Rent</span><span class="lg">Lease</span></div>
+      </div>
+    </div>
+
+    <div class="chapter c5" data-ch="5">
+      <div class="wrap">
+        <div class="eyebrow">Stop 5 · Visit us</div>
+        <h2>Come say <em>namaste</em>.</h2>
+        <p>RT 4, Ridhi Sidhi Enclave, opposite Ridhi Sidhi Mall, Sri Ganganagar. Call +91 94140 15140.</p>
+        <div class="actions">
+          <a href="https://maps.app.goo.gl/hk3vCFJWgRSwP8T1A" target="_blank" rel="noopener" class="btn lg lg-tint">Get Directions</a>
+          <a href="#" class="btn lg js-tel">Call Now</a>
+        </div>
+      </div>
+    </div>
+
+    <nav class="rail-nav lg lg-dark" id="railNav" aria-label="3D tour stops">
+      <button class="on" data-go="0" aria-label="Start"></button>
+      <button data-go="1" aria-label="Plots and farmhouses"></button>
+      <button data-go="2" aria-label="Houses and villas"></button>
+      <button data-go="3" aria-label="Flats and apartments"></button>
+      <button data-go="4" aria-label="Commercial"></button>
+      <button data-go="5" aria-label="Visit us"></button>
+    </nav>
   </div>
 </div>
 
-<!-- ======= INTRO ======= -->
-<section class="intro">
-  <div class="wrap intro-grid">
-    <div>
-      <div class="eyebrow reveal">About us</div>
-      <h2 class="reveal d1" style="margin:14px 0 20px">Local roots. <em>Honest</em> advice. The right property.</h2>
-      <p class="lead reveal d2">Kanha Properties is a real estate consultancy at Ridhi Sidhi Enclave, opposite Ridhi Sidhi Mall. For over a decade we have helped families and businesses in Sri Ganganagar find, sell and rent property, from a first plot to a full commercial space.</p>
-      <ul class="checks">
-        <li class="reveal d1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m8 12 3 3 5-6"/></svg>Deep knowledge of Sri Ganganagar colonies and markets</li>
-        <li class="reveal d2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m8 12 3 3 5-6"/></svg>Residential and commercial, to buy, sell or rent</li>
-        <li class="reveal d3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m8 12 3 3 5-6"/></svg>Property valuation to help you price it right</li>
-      </ul>
-    </div>
-    <div class="intro-img reveal d2">
-      <img loading="lazy" src="https://images.unsplash.com/photo-1724582586458-a51791349977?auto=format&fit=crop&w=900&q=70" alt="Bright modern living room">
-    </div>
+<div class="stats">
+  <div class="wrap stats-grid">
+    <div class="stat reveal"><b data-count="2012">2012</b><span>Serving since</span></div>
+    <div class="stat reveal"><b>4.8★</b><span>Customer rating</span></div>
+    <div class="stat reveal"><b data-count="83">83</b><span>Ratings on Justdial</span></div>
+    <div class="stat reveal"><b>6</b><span>Property categories</span></div>
   </div>
-</section>
+</div>
 
-<!-- ======= PROPERTY TYPES ======= -->
-<section class="types" id="properties">
+<section id="properties">
   <div class="wrap">
     <div class="section-head">
-      <div>
-        <div class="eyebrow reveal">What we deal in</div>
-        <h2 class="reveal d1" style="margin-top:12px">Properties for every need</h2>
-      </div>
-      <p class="lead reveal d2">Tell us what you need and your budget. We will shortlist options and arrange site visits.</p>
+      <div><div class="eyebrow reveal">What we deal in</div><h2 class="reveal" style="margin-top:12px">Properties for every need</h2></div>
+      <p class="lead reveal">Tell us what you need and your budget. We shortlist options and arrange site visits.</p>
     </div>
-    <div class="rail">
-      <a href="#enquire" class="card reveal" data-type="Residential Plot"><img loading="lazy" src="https://images.unsplash.com/photo-1622300650085-75a45d99a256?auto=format&fit=crop&w=800&q=70" alt="Open land under blue sky"><span class="tag">Buy · Sell</span><div class="body"><h3>Residential Plots</h3><p>Plots in established and upcoming colonies</p></div></a>
-      <a href="#enquire" class="card reveal d1" data-type="Independent House"><img loading="lazy" src="https://images.unsplash.com/photo-1766603636483-84b2a2b8ee89?auto=format&fit=crop&w=800&q=70" alt="Modern independent house"><span class="tag">Buy · Sell · Rent</span><div class="body"><h3>Independent Houses</h3><p>Ready-to-move family homes and kothis</p></div></a>
-      <a href="#enquire" class="card reveal d2" data-type="Flat"><img loading="lazy" src="https://images.unsplash.com/photo-1632398461186-37c76a70062f?auto=format&fit=crop&w=800&q=70" alt="Apartment buildings"><span class="tag">Buy · Rent</span><div class="body"><h3>Flats</h3><p>Apartments for families and working professionals</p></div></a>
-      <a href="#enquire" class="card reveal" data-type="Farmhouse"><img loading="lazy" src="https://images.unsplash.com/photo-1658568494930-ced18b37e5e4?auto=format&fit=crop&w=800&q=70" alt="House surrounded by green fields"><span class="tag">Buy · Sell</span><div class="body"><h3>Farmhouses</h3><p>Green, open spaces just outside the city</p></div></a>
-      <a href="#enquire" class="card reveal d1" data-type="Showroom / Shop"><img loading="lazy" src="https://images.unsplash.com/photo-1763971052610-de1850d1a6d5?auto=format&fit=crop&w=800&q=70" alt="Commercial building with glass front"><span class="tag">Buy · Rent · Lease</span><div class="body"><h3>Showrooms &amp; Shops</h3><p>High-visibility commercial spaces</p></div></a>
-      <a href="#enquire" class="card reveal d2" data-type="Warehouse"><img loading="lazy" src="https://images.unsplash.com/photo-1630060041646-3ba002aa7d37?auto=format&fit=crop&w=800&q=70" alt="Large commercial building"><span class="tag">Rent · Lease</span><div class="body"><h3>Warehouses</h3><p>Storage and godown space for your business</p></div></a>
+    <div class="cards" id="cards">
+      <a href="#enquire" class="card" data-type="Residential Plot"><img loading="lazy" src="img/plots.jpg" alt="Open land under a blue sky"><div class="shine"></div><span class="tag lg">Buy · Sell</span><div class="body"><h3>Residential Plots</h3><p>Established and upcoming colonies</p></div></a>
+      <a href="#enquire" class="card" data-type="Independent House"><img loading="lazy" src="img/house.jpg" alt="Modern independent house"><div class="shine"></div><span class="tag lg">Buy · Sell · Rent</span><div class="body"><h3>Independent Houses</h3><p>Ready-to-move family homes and kothis</p></div></a>
+      <a href="#enquire" class="card" data-type="Flat"><img loading="lazy" src="img/flats.jpg" alt="Apartment buildings"><div class="shine"></div><span class="tag lg">Buy · Rent</span><div class="body"><h3>Flats</h3><p>For families and working professionals</p></div></a>
+      <a href="#enquire" class="card" data-type="Farmhouse"><img loading="lazy" src="img/farm.jpg" alt="House among green fields"><div class="shine"></div><span class="tag lg">Buy · Sell</span><div class="body"><h3>Farmhouses</h3><p>Open green space outside the city</p></div></a>
+      <a href="#enquire" class="card" data-type="Showroom / Shop"><img loading="lazy" src="img/showroom.jpg" alt="Commercial building with a glass front"><div class="shine"></div><span class="tag lg">Buy · Rent · Lease</span><div class="body"><h3>Showrooms &amp; Shops</h3><p>High-visibility commercial spaces</p></div></a>
+      <a href="#enquire" class="card" data-type="Warehouse"><img loading="lazy" src="img/warehouse.jpg" alt="Large commercial building"><div class="shine"></div><span class="tag lg">Rent · Lease</span><div class="body"><h3>Warehouses</h3><p>Storage and godown space</p></div></a>
     </div>
-    <div class="rail-hint"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>Swipe to see more</div>
+    <div class="swipe"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>Swipe to see more</div>
   </div>
 </section>
 
-<!-- ======= SHOWCASE ======= -->
-<section class="showcase">
-  <img class="parallax" loading="lazy" src="https://images.unsplash.com/photo-1660361339436-ddd4b85372da?auto=format&fit=crop&w=1600&q=70" alt="White modern villa">
-  <div class="wrap">
-    <div class="eyebrow reveal">Homes</div>
-    <h2 class="reveal d1">Live where<br>you belong.</h2>
-    <p class="reveal d2">From compact family homes to spacious villas, we match you with homes that fit your life and your budget.</p>
-    <a href="#enquire" class="btn btn-light reveal d3">Find my home</a>
-  </div>
-</section>
-
-<!-- ======= SERVICES ======= -->
-<section id="services">
+<section class="services" id="services">
   <div class="wrap">
     <div class="section-head">
-      <div>
-        <div class="eyebrow reveal">Our services</div>
-        <h2 class="reveal d1" style="margin-top:12px">How we help you</h2>
-      </div>
-      <p class="lead reveal d2">One trusted partner for every step of your property journey.</p>
+      <div><div class="eyebrow reveal">Our services</div><h2 class="reveal" style="margin-top:12px">How we help you</h2></div>
+      <p class="lead reveal">One trusted partner for every step of your property journey.</p>
     </div>
     <div class="stack">
-      <article class="stack-card">
-        <div><div class="num">01</div><h3>Buy a property</h3><p>Share your requirement and budget. We shortlist the right plots, homes or shops and take you on site visits.</p></div>
-        <div class="thumb"><img loading="lazy" src="https://images.unsplash.com/photo-1564078516393-cf04bd966897?auto=format&fit=crop&w=900&q=70" alt="Living room by a window"></div>
-      </article>
-      <article class="stack-card">
-        <div><div class="num">02</div><h3>Sell your property</h3><p>We bring genuine buyers to your plot, house or commercial space and help you close the deal smoothly.</p></div>
-        <div class="thumb"><img loading="lazy" src="https://images.unsplash.com/photo-1653502626104-2b6effaa58ca?auto=format&fit=crop&w=900&q=70" alt="Modern villa exterior"></div>
-      </article>
-      <article class="stack-card">
-        <div><div class="num">03</div><h3>Rent &amp; lease</h3><p>Houses, flats, showrooms and warehouses on rent. We connect owners with reliable tenants.</p></div>
-        <div class="thumb"><img loading="lazy" src="https://images.unsplash.com/photo-1663985139222-6af2f8646104?auto=format&fit=crop&w=900&q=70" alt="Apartment tower"></div>
-      </article>
-      <article class="stack-card">
-        <div><div class="num">04</div><h3>Property valuation</h3><p>Know the fair market value of your property before you buy or sell, based on local market knowledge.</p></div>
-        <div class="thumb"><img loading="lazy" src="https://images.unsplash.com/photo-1705321963943-de94bb3f0dd3?auto=format&fit=crop&w=900&q=70" alt="Modern living room interior"></div>
-      </article>
+      <article class="stack-card"><div><div class="k">Buying</div><h3>Buy a property</h3><p>Share your requirement and budget. We shortlist the right plots, homes or shops and take you on site visits.</p></div><div class="thumb"><img loading="lazy" src="img/interior2.jpg" alt="Living room by a window"></div></article>
+      <article class="stack-card"><div><div class="k">Selling</div><h3>Sell your property</h3><p>We bring genuine buyers to your plot, house or commercial space and help you close the deal smoothly.</p></div><div class="thumb"><img loading="lazy" src="img/villa.jpg" alt="White modern villa"></div></article>
+      <article class="stack-card"><div><div class="k">Renting</div><h3>Rent &amp; lease</h3><p>Houses, flats, showrooms and warehouses on rent. We connect owners with reliable tenants.</p></div><div class="thumb"><img loading="lazy" src="img/tower.jpg" alt="Apartment tower"></div></article>
+      <article class="stack-card"><div><div class="k">Valuation</div><h3>Property valuation</h3><p>Know the fair market value of your property before you buy or sell, based on local market knowledge.</p></div><div class="thumb"><img loading="lazy" src="img/interior3.jpg" alt="Modern living room"></div></article>
     </div>
   </div>
 </section>
 
-<!-- ======= TRUST ======= -->
 <section class="trust">
   <div class="wrap">
-    <div class="stars reveal" aria-label="4.8 out of 5 stars">
-      <svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3 6.9 7.5.6-5.7 4.9 1.8 7.3L12 17.8 5.4 21.7l1.8-7.3L1.5 9.5 9 8.9Z"/></svg>
-      <svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3 6.9 7.5.6-5.7 4.9 1.8 7.3L12 17.8 5.4 21.7l1.8-7.3L1.5 9.5 9 8.9Z"/></svg>
-      <svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3 6.9 7.5.6-5.7 4.9 1.8 7.3L12 17.8 5.4 21.7l1.8-7.3L1.5 9.5 9 8.9Z"/></svg>
-      <svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3 6.9 7.5.6-5.7 4.9 1.8 7.3L12 17.8 5.4 21.7l1.8-7.3L1.5 9.5 9 8.9Z"/></svg>
-      <svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3 6.9 7.5.6-5.7 4.9 1.8 7.3L12 17.8 5.4 21.7l1.8-7.3L1.5 9.5 9 8.9Z"/></svg>
+    <div class="stars reveal" role="img" aria-label="4.8 out of 5 stars">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3 6.9 7.5.6-5.7 4.9 1.8 7.3L12 17.8 5.4 21.7l1.8-7.3L1.5 9.5 9 8.9Z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3 6.9 7.5.6-5.7 4.9 1.8 7.3L12 17.8 5.4 21.7l1.8-7.3L1.5 9.5 9 8.9Z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3 6.9 7.5.6-5.7 4.9 1.8 7.3L12 17.8 5.4 21.7l1.8-7.3L1.5 9.5 9 8.9Z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3 6.9 7.5.6-5.7 4.9 1.8 7.3L12 17.8 5.4 21.7l1.8-7.3L1.5 9.5 9 8.9Z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3 6.9 7.5.6-5.7 4.9 1.8 7.3L12 17.8 5.4 21.7l1.8-7.3L1.5 9.5 9 8.9Z"/></svg>
     </div>
-    <div class="big reveal d1">4.8</div>
-    <p class="reveal d2">Rated 4.8 out of 5 by 83 customers on Justdial. Families and businesses in Sri Ganganagar trust us with one of the biggest decisions of their lives.</p>
+    <div class="big reveal">4.8</div>
+    <p class="reveal">Rated 4.8 out of 5 by 83 customers on Justdial. Families and businesses in Sri Ganganagar trust us with one of the biggest decisions of their lives.</p>
     <div class="trust-row">
       <div class="trust-item reveal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/></svg><div><b>Since 2012</b><span>Over a decade in local real estate</span></div></div>
-      <div class="trust-item reveal d1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 21h18M5 21V8l7-5 7 5v13M9 21v-6h6v6"/></svg><div><b>Residential &amp; commercial</b><span>Plots, homes, shops, warehouses</span></div></div>
-      <div class="trust-item reveal d2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg><div><b>Right in the city</b><span>Opp. Ridhi Sidhi Mall</span></div></div>
+      <div class="trust-item reveal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 21h18M5 21V8l7-5 7 5v13M9 21v-6h6v6"/></svg><div><b>Residential &amp; commercial</b><span>Plots, homes, shops, warehouses</span></div></div>
+      <div class="trust-item reveal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg><div><b>Right in the city</b><span>Opp. Ridhi Sidhi Mall</span></div></div>
     </div>
   </div>
 </section>
 
-<!-- ======= GALLERY ======= -->
-<section id="gallery">
+<section id="gallery" style="padding-top:0">
   <div class="wrap">
     <div class="section-head">
-      <div>
-        <div class="eyebrow reveal">Gallery</div>
-        <h2 class="reveal d1" style="margin-top:12px">Spaces we love</h2>
-      </div>
-      <p class="lead reveal d2">A look at the kind of homes and spaces we help our clients find.</p>
+      <div><div class="eyebrow reveal">Gallery</div><h2 class="reveal" style="margin-top:12px">Spaces we love</h2></div>
+      <p class="lead reveal">The kind of homes and spaces we help our clients find.</p>
     </div>
     <div class="gallery-grid">
-      <figure class="tall reveal"><img loading="lazy" src="https://images.unsplash.com/photo-1663231659579-b28d7e2b924b?auto=format&fit=crop&w=700&q=70" alt="Residential apartment complex"></figure>
-      <figure class="reveal d1"><img loading="lazy" src="https://images.unsplash.com/photo-1724582586529-62622e50c0b3?auto=format&fit=crop&w=600&q=70" alt="Living room with a large window"></figure>
-      <figure class="reveal d2"><img loading="lazy" src="https://images.unsplash.com/photo-1605640214887-5f1f80e46cd4?auto=format&fit=crop&w=600&q=70" alt="Residential building under blue sky"></figure>
-      <figure class="reveal"><img loading="lazy" src="https://images.unsplash.com/photo-1724582586495-d050726cf354?auto=format&fit=crop&w=600&q=70" alt="Living room with couch"></figure>
-      <figure class="reveal d1"><img loading="lazy" src="https://images.unsplash.com/photo-1560559383-338dc7faf062?auto=format&fit=crop&w=600&q=70" alt="Green open field"></figure>
+      <figure class="tall reveal"><img loading="lazy" src="img/complex.jpg" alt="Residential apartment complex"></figure>
+      <figure class="reveal"><img loading="lazy" src="img/interior1.jpg" alt="Living room with a large window"></figure>
+      <figure class="reveal"><img loading="lazy" src="img/pink.jpg" alt="Residential building under a blue sky"></figure>
+      <figure class="reveal"><img loading="lazy" src="img/interior3.jpg" alt="Living room with a sofa"></figure>
+      <figure class="reveal"><img loading="lazy" src="img/farm.jpg" alt="Farmhouse in green fields"></figure>
     </div>
   </div>
 </section>
 
-<!-- ======= LOCATION ======= -->
 <section id="location" style="padding-top:0">
   <div class="wrap">
-    <div class="section-head">
-      <div>
-        <div class="eyebrow reveal">Visit us</div>
-        <h2 class="reveal d1" style="margin-top:12px">Location</h2>
-      </div>
-    </div>
+    <div class="section-head"><div><div class="eyebrow reveal">Visit us</div><h2 class="reveal" style="margin-top:12px">Contact &amp; location</h2></div></div>
     <div class="loc-grid">
       <div class="map reveal">
-        <iframe title="Kanha Properties on Google Maps" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
-          src="https://maps.google.com/maps?q=Kanha+Properties,+Ridhi+Sidhi+Enclave,+Sri+Ganganagar,+Rajasthan+335001&z=16&output=embed"></iframe>
+        <iframe title="Kanha Properties on Google Maps" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=Kanha+Properties,+Ridhi+Sidhi+Enclave,+Sri+Ganganagar,+Rajasthan+335001&z=16&output=embed"></iframe>
       </div>
-      <div class="addr reveal d1">
+      <div class="addr reveal">
         <div class="addr-row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg><div><b>Office</b><span>RT 4, Ridhi Sidhi Enclave, Opp. Ridhi Sidhi Mall, Sri Ganganagar, Rajasthan 335001</span></div></div>
-        <div class="addr-row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z"/></svg><div><b>Phone</b><span><a href="#" class="js-tel js-phone-text">+91 XXXXX XXXXX</a></span></div></div>
-        <div class="addr-row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><div><b>Visiting hours</b><span>Call or WhatsApp before visiting</span></div></div>
+        <div class="addr-row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z"/></svg><div><b>Phone / WhatsApp</b><a href="tel:+919414015140" class="js-tel">+91 94140 15140</a></div></div>
+        <div class="addr-row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><div><b>Email</b><a href="mailto:daadeepak3@gmail.com">daadeepak3@gmail.com</a></div></div>
+        <div class="addr-row"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H7.8v3h2.6V21h3.1Z"/></svg><div><b>Facebook</b><a href="https://www.facebook.com/752945908169133/posts/2400366566760384/" target="_blank" rel="noopener">Kanha Properties on Facebook</a></div></div>
         <div class="btns">
-          <a class="btn btn-primary" href="https://maps.app.goo.gl/hk3vCFJWgRSwP8T1A" target="_blank" rel="noopener">Get Directions</a>
-          <a class="btn js-tel" style="border-color:var(--line)" href="#">Call Now</a>
+          <a class="btn lg lg-tint" href="https://maps.app.goo.gl/hk3vCFJWgRSwP8T1A" target="_blank" rel="noopener">Get Directions</a>
+          <a class="btn lg js-tel" href="tel:+919414015140">Call Now</a>
         </div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ======= ENQUIRY ======= -->
 <section class="enquire" id="enquire">
   <div class="wrap" style="max-width:820px">
     <div class="eyebrow reveal" style="text-align:center">Get in touch</div>
-    <h2 class="reveal d1" style="text-align:center;margin-top:12px">Tell us what you're looking for</h2>
-    <p class="lead reveal d2" style="text-align:center;margin:16px auto 0">Fill in a few details and send them straight to us on WhatsApp. We usually reply quickly.</p>
-    <form class="form reveal d2" id="enquiryForm" novalidate>
+    <h2 class="reveal" style="text-align:center;margin-top:12px">Tell us what you're looking for</h2>
+    <p class="lead reveal" style="text-align:center;margin:16px auto 0">Fill in a few details and send them straight to us on WhatsApp.</p>
+    <form class="form reveal" id="enquiryForm" novalidate>
       <div class="row">
         <div class="input"><label for="fName">Your name</label><input id="fName" name="name" autocomplete="name" placeholder="e.g. Rohit Sharma" required></div>
         <div class="input"><label for="fPhone">Mobile number</label><input id="fPhone" name="phone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="10-digit mobile" maxlength="14"></div>
       </div>
       <div class="input">
-        <label>I want to</label>
-        <div class="chips">
+        <span class="lbl" id="dealLbl">I want to</span>
+        <div class="seg" role="radiogroup" aria-labelledby="dealLbl">
+          <span class="thumb lg lg-tint" aria-hidden="true"></span>
           <input type="radio" name="deal" id="dBuy" value="Buy" checked><label for="dBuy">Buy</label>
           <input type="radio" name="deal" id="dSell" value="Sell"><label for="dSell">Sell</label>
           <input type="radio" name="deal" id="dRent" value="Rent"><label for="dRent">Rent</label>
-          <input type="radio" name="deal" id="dVal" value="Get a valuation"><label for="dVal">Valuation</label>
+          <input type="radio" name="deal" id="dVal" value="Get a valuation"><label for="dVal">Value</label>
         </div>
       </div>
       <div class="row">
         <div class="input"><label for="fType">Property type</label>
-          <select id="fType" name="type"><option>Residential Plot</option><option>Independent House</option><option>Flat</option><option>Farmhouse</option><option>Showroom / Shop</option><option>Warehouse</option></select>
-        </div>
+          <select id="fType" name="type"><option>Residential Plot</option><option>Independent House</option><option>Flat</option><option>Farmhouse</option><option>Showroom / Shop</option><option>Warehouse</option></select></div>
         <div class="input"><label for="fBudget">Budget</label>
-          <select id="fBudget" name="budget"><option>Not decided</option><option>Under ₹25 Lakh</option><option>₹25 – 50 Lakh</option><option>₹50 Lakh – 1 Cr</option><option>Above ₹1 Cr</option></select>
-        </div>
+          <select id="fBudget" name="budget"><option>Not decided</option><option>Under ₹25 Lakh</option><option>₹25 – 50 Lakh</option><option>₹50 Lakh – 1 Cr</option><option>Above ₹1 Cr</option></select></div>
       </div>
-      <div class="input"><label for="fMsg">Message (optional)</label><textarea id="fMsg" name="msg" placeholder="Preferred area, size, timeline..."></textarea></div>
-      <button class="btn btn-primary" type="submit" style="width:100%">
-        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.3.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l2 .9c.3.1.5.2.5.3.1.2.1.7-.1 1.1Z"/></svg>
-        Send on WhatsApp
-      </button>
-      <p class="form-note">Your details go only to Kanha Properties.</p>
+      <div class="input"><label for="fMsg">Message (optional)</label><textarea id="fMsg" name="msg" placeholder="Preferred area, size, timeline…"></textarea></div>
+      <button class="btn lg lg-wa" type="submit" style="width:100%"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.3.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l2 .9c.3.1.5.2.5.3.1.2.1.7-.1 1.1Z"/></svg>Send on WhatsApp</button>
+      <p class="form-note">Prefer email? Write to daadeepak3@gmail.com</p>
     </form>
   </div>
 </section>
 
 </main>
 
-<!-- ======= FOOTER ======= -->
 <footer>
   <div class="wrap">
     <div class="foot-top">
-      <div class="foot-brand">
-        <div class="logo"><b>Kanha Properties</b><small>Real Estate Consultant</small></div>
+      <div class="foot-brand"><div class="logo"><b>Kanha Properties</b><small>Real Estate Consultant</small></div>
         <p>Buy, sell and rent residential and commercial property in Sri Ganganagar. Serving the city since 2012.</p>
+        <div class="socials">
+          <a class="lg" href="https://www.facebook.com/752945908169133/posts/2400366566760384/" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H7.8v3h2.6V21h3.1Z"/></svg></a>
+          <a class="lg js-wa" href="#" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.3.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l2 .9c.3.1.5.2.5.3.1.2.1.7-.1 1.1Z"/></svg></a>
+          <a class="lg" href="mailto:daadeepak3@gmail.com" aria-label="Email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></a>
+        </div>
       </div>
       <div class="foot-grid">
         <div><h4>Explore</h4><a href="#properties">Properties</a><a href="#services">Services</a><a href="#gallery">Gallery</a><a href="#enquire">Enquire</a></div>
         <div><h4>Properties</h4><span>Plots</span><span>Houses &amp; Flats</span><span>Farmhouses</span><span>Commercial</span></div>
-        <div><h4>Contact</h4><a href="#" class="js-tel js-phone-text">+91 XXXXX XXXXX</a><a href="#" class="js-wa">WhatsApp</a><span>Ridhi Sidhi Enclave, Sri Ganganagar 335001</span></div>
+        <div><h4>Contact</h4><a href="tel:+919414015140" class="js-tel">+91 94140 15140</a><a href="mailto:daadeepak3@gmail.com">daadeepak3@gmail.com</a><span>Ridhi Sidhi Enclave, Sri Ganganagar 335001</span></div>
       </div>
     </div>
-    <div class="foot-bottom">
-      <span>© <span id="yr">2026</span> Kanha Properties. All rights reserved.</span>
-      <span>Sri Ganganagar, Rajasthan</span>
-    </div>
+    <div class="foot-bottom"><span>© <span id="yr">2026</span> Kanha Properties. All rights reserved.</span><span>Sri Ganganagar, Rajasthan</span></div>
   </div>
 </footer>
 
-<!-- ======= MOBILE ACTION BAR ======= -->
-<div class="actionbar" id="actionbar">
-  <a href="#" class="call js-tel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z"/></svg>Call</a>
-  <a href="#" class="wa js-wa"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.3.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l2 .9c.3.1.5.2.5.3.1.2.1.7-.1 1.1Z"/></svg>WhatsApp</a>
+<div class="actionbar lg lg-dark" id="actionbar">
+  <a href="tel:+919414015140" class="lg js-tel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z"/></svg>Call</a>
+  <a href="#" class="lg lg-wa js-wa"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.3.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l2 .9c.3.1.5.2.5.3.1.2.1.7-.1 1.1Z"/></svg>WhatsApp</a>
 </div>
 
+<script src="https://cdn.jsdelivr.net/npm/three@0.149.0/build/three.min.js"></script>
 <script>
-/* =========================================================
-   CONTACT SETTINGS: put the real number here (country code, digits only)
-   e.g. "919876543210". Every Call / WhatsApp button uses it.
-   ========================================================= */
-const PHONE = "91XXXXXXXXXX";
-const PHONE_DISPLAY = "+91 XXXXX XXXXX";
+/* CONTACT SETTINGS: country code + number, digits only */
+const PHONE = "919414015140";
 
 (function(){
-  const go = (url) => { const a = document.createElement("a"); a.href = url; a.target = "_blank"; a.rel = "noopener"; document.body.appendChild(a); a.click(); a.remove(); };
-  const waLink = (msg) => "https://wa.me/" + PHONE + "?text=" + encodeURIComponent(msg);
+  "use strict";
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const touch = matchMedia("(pointer: coarse)").matches;
+  const go = url => { const a = document.createElement("a"); a.href = url; a.target = "_blank"; a.rel = "noopener"; document.body.appendChild(a); a.click(); a.remove(); };
+  const waLink = msg => "https://wa.me/" + PHONE + "?text=" + encodeURIComponent(msg);
   const defaultMsg = "Namaste Kanha Properties, mujhe property ke baare me jaankari chahiye.";
 
   document.querySelectorAll(".js-tel").forEach(a => a.href = "tel:+" + PHONE);
-  document.querySelectorAll(".js-phone-text").forEach(a => a.textContent = PHONE_DISPLAY);
-  document.querySelectorAll(".js-wa").forEach(a => {
-    a.href = waLink(a.dataset.msg || defaultMsg); a.target = "_blank"; a.rel = "noopener";
-  });
+  document.querySelectorAll(".js-wa").forEach(a => { a.href = waLink(defaultMsg); a.target = "_blank"; a.rel = "noopener"; });
   document.getElementById("yr").textContent = new Date().getFullYear();
 
-  /* Nav background on scroll + mobile action bar */
-  const nav = document.getElementById("nav"), bar = document.getElementById("actionbar");
-  let ticking = false;
-  const onScroll = () => {
-    const y = window.scrollY;
-    nav.classList.toggle("scrolled", y > 40);
-    bar.classList.toggle("show", y > window.innerHeight * 0.6);
-    parallax();
-    ticking = false;
-  };
-  window.addEventListener("scroll", () => { if(!ticking){ requestAnimationFrame(onScroll); ticking = true; } }, {passive:true});
+  /* Liquid glass: refraction on desktop Chromium, moving highlight everywhere */
+  const ua = navigator.userAgent;
+  if (/Chrome\//.test(ua) && !/Mobile|Android/.test(ua) && !touch) document.documentElement.classList.add("refract");
+  const setSpec = (el, x, y) => { const r = el.getBoundingClientRect(); el.style.setProperty("--mx", ((x - r.left) / r.width * 100) + "%"); el.style.setProperty("--my", ((y - r.top) / r.height * 100) + "%"); };
+  const onPtr = e => { const el = e.target.closest && e.target.closest(".lg"); if (el) setSpec(el, e.clientX, e.clientY); };
+  document.addEventListener("pointermove", onPtr, {passive:true});
+  document.addEventListener("pointerdown", onPtr, {passive:true});
 
-  /* Mobile menu */
+  /* Menu */
   const burger = document.getElementById("burger"), menu = document.getElementById("menu");
-  const setMenu = (open) => {
-    document.body.classList.toggle("menu-open", open);
-    burger.setAttribute("aria-expanded", open); menu.setAttribute("aria-hidden", !open);
-    document.body.style.overflow = open ? "hidden" : "";
-  };
+  const setMenu = open => { document.body.classList.toggle("menu-open", open); burger.setAttribute("aria-expanded", open); menu.setAttribute("aria-hidden", !open); document.body.style.overflow = open ? "hidden" : ""; };
   burger.addEventListener("click", () => setMenu(!document.body.classList.contains("menu-open")));
   menu.querySelectorAll("a").forEach(a => a.addEventListener("click", () => setMenu(false)));
-  document.addEventListener("keydown", e => { if(e.key === "Escape") setMenu(false); });
+  document.addEventListener("keydown", e => { if (e.key === "Escape") setMenu(false); });
 
-  /* Reveal on scroll */
-  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  /* Reveal only for things below the first screen */
   if ("IntersectionObserver" in window && !reduce) {
-    const io = new IntersectionObserver(entries => entries.forEach(en => {
-      if (en.isIntersecting) { en.target.classList.remove("pending"); io.unobserve(en.target); }
-    }), {threshold:.12, rootMargin:"0px 0px -40px 0px"});
-    document.querySelectorAll(".reveal").forEach(el => {
-      if (el.getBoundingClientRect().top > innerHeight) { el.classList.add("pending"); io.observe(el); }
-    });
-  }
-
-  /* Gentle parallax on showcase image */
-  const px = document.querySelector(".parallax");
-  function parallax(){
-    if (!px || reduce) return;
-    const r = px.parentElement.getBoundingClientRect();
-    if (r.bottom < 0 || r.top > innerHeight) return;
-    const p = (r.top + r.height/2 - innerHeight/2) / innerHeight;
-    px.style.transform = "translate3d(0," + (p * -60 - 40) + "px,0)";
-  }
-  onScroll();
-
-  /* Count-up numbers */
-  if (!reduce && "IntersectionObserver" in window) {
-    const co = new IntersectionObserver(entries => entries.forEach(en => {
-      if (!en.isIntersecting) return;
-      const el = en.target, end = +el.dataset.count, start = end > 1000 ? end - 40 : 0, t0 = performance.now();
-      const step = t => { const k = Math.min(1,(t - t0)/1400), e = 1 - Math.pow(1-k,3);
-        el.textContent = Math.round(start + (end-start)*e); if (k < 1) requestAnimationFrame(step); };
+    const io = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { en.target.classList.remove("pending"); io.unobserve(en.target); } }), {threshold:.12, rootMargin:"0px 0px -40px 0px"});
+    document.querySelectorAll(".reveal").forEach(el => { if (el.getBoundingClientRect().top > innerHeight) { el.classList.add("pending"); io.observe(el); } });
+    const co = new IntersectionObserver(es => es.forEach(en => {
+      if (!en.isIntersecting) return; const el = en.target, end = +el.dataset.count, start = end > 1000 ? end - 40 : 0, t0 = performance.now();
+      const step = t => { const k = Math.min(1, (t - t0) / 1400), e = 1 - Math.pow(1 - k, 3); el.textContent = Math.round(start + (end - start) * e); if (k < 1) requestAnimationFrame(step); };
       requestAnimationFrame(step); co.unobserve(el);
     }), {threshold:.6});
     document.querySelectorAll("[data-count]").forEach(el => co.observe(el));
   }
 
-  /* Property cards pre-select the type in the form */
+  /* Property cards: 3D coverflow on phones, tilt on desktop */
+  const cardsEl = document.getElementById("cards"), cards = [...cardsEl.querySelectorAll(".card")];
   const fType = document.getElementById("fType");
-  document.querySelectorAll(".card[data-type]").forEach(c => c.addEventListener("click", () => { fType.value = c.dataset.type; }));
-
-  /* Hero quick search -> WhatsApp */
-  document.getElementById("quickSearch").addEventListener("submit", e => {
-    e.preventDefault();
-    const t = document.getElementById("qType").value, d = document.getElementById("qDeal").value;
-    go(waLink("Namaste Kanha Properties, I want to " + d.toLowerCase() + " a " + t + ". Please share options."));
+  cards.forEach(c => c.addEventListener("click", () => { fType.value = c.dataset.type; }));
+  const coverflow = () => {
+    if (innerWidth >= 1024 || reduce) { cards.forEach(c => { if (!c.matches(":hover")) c.style.transform = ""; }); return; }
+    const mid = cardsEl.getBoundingClientRect().left + cardsEl.clientWidth / 2;
+    cards.forEach(c => { const r = c.getBoundingClientRect(); const d = Math.max(-1.5, Math.min(1.5, (r.left + r.width / 2 - mid) / r.width));
+      c.style.transform = "rotateY(" + (-d * 28) + "deg) translateZ(" + (-Math.abs(d) * 90) + "px) scale(" + (1 - Math.abs(d) * .06) + ")";
+      c.style.setProperty("--sx", (50 - d * 40) + "%"); });
+  };
+  cardsEl.addEventListener("scroll", () => requestAnimationFrame(coverflow), {passive:true});
+  addEventListener("resize", coverflow); coverflow();
+  cards.forEach(c => {
+    c.addEventListener("pointermove", e => { if (innerWidth < 1024 || reduce || e.pointerType !== "mouse") return;
+      const r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+      c.style.transform = "rotateY(" + (x * 14) + "deg) rotateX(" + (-y * 14) + "deg) translateZ(10px)";
+      c.style.setProperty("--sx", (x + .5) * 100 + "%"); c.style.setProperty("--sy", (y + .5) * 100 + "%"); });
+    c.addEventListener("pointerleave", () => { if (innerWidth >= 1024) c.style.transform = ""; });
   });
 
-  /* Enquiry form -> WhatsApp */
+  /* Segmented control thumb */
+  const seg = document.querySelector(".seg"), thumb = seg.querySelector(".thumb"), radios = [...seg.querySelectorAll("input")];
+  const moveThumb = () => { const i = radios.findIndex(r => r.checked); thumb.style.transform = "translateX(calc(" + i * 100 + "% + " + i * 4 + "px))"; };
+  radios.forEach(r => r.addEventListener("change", moveThumb)); moveThumb();
+
+  /* Enquiry -> WhatsApp */
   document.getElementById("enquiryForm").addEventListener("submit", e => {
-    e.preventDefault();
-    const f = e.target, g = n => f.elements.namedItem(n), name = g("name").value.trim();
-    if (!name) { g("name").focus(); g("name").style.borderColor = "#c0392b"; return; }
-    const lines = [
-      "Namaste Kanha Properties,",
-      "Name: " + name,
-      g("phone").value.trim() ? "Mobile: " + g("phone").value.trim() : "",
-      "I want to: " + g("deal").value,
-      "Property: " + g("type").value,
-      "Budget: " + g("budget").value,
-      g("msg").value.trim() ? "Message: " + g("msg").value.trim() : ""
-    ].filter(Boolean);
+    e.preventDefault(); const f = e.target, g = n => f.elements.namedItem(n), nm = g("name");
+    if (!nm.value.trim()) { nm.focus(); nm.style.borderColor = "#e5675a"; nm.placeholder = "Please enter your name"; return; }
+    const lines = ["Namaste Kanha Properties,", "Name: " + nm.value.trim(), g("phone").value.trim() ? "Mobile: " + g("phone").value.trim() : "",
+      "I want to: " + f.querySelector("input[name=deal]:checked").value, "Property: " + g("type").value, "Budget: " + g("budget").value,
+      g("msg").value.trim() ? "Message: " + g("msg").value.trim() : ""].filter(Boolean);
     go(waLink(lines.join("\n")));
   });
+
+  /* Story progress, chapters, action bar */
+  const story = document.getElementById("story"), stage = document.getElementById("stage");
+  const chapters = [...stage.querySelectorAll(".chapter")], dots = [...document.querySelectorAll("#railNav button")];
+  const bar = document.getElementById("actionbar");
+  const N = chapters.length - 1;
+  let P = 0;
+  const readScroll = () => {
+    const total = story.offsetHeight - innerHeight;
+    P = Math.max(0, Math.min(1, (scrollY - story.offsetTop) / total)) * N;
+    const active = Math.round(P);
+    chapters.forEach((c, i) => c.classList.toggle("on", i === active));
+    dots.forEach((d, i) => d.classList.toggle("on", i === active));
+    bar.classList.toggle("show", scrollY > story.offsetTop + story.offsetHeight - innerHeight * .6);
+  };
+  addEventListener("scroll", readScroll, {passive:true}); addEventListener("resize", readScroll); readScroll();
+  dots.forEach(d => d.addEventListener("click", () => {
+    const total = story.offsetHeight - innerHeight;
+    scrollTo({top: story.offsetTop + total * (+d.dataset.go / N), behavior: reduce ? "auto" : "smooth"});
+  }));
+
+  /* ================= 3D CITY ================= */
+  const canvas = document.getElementById("scene"), loader = document.getElementById("loader");
+  if (!window.THREE) { stage.classList.add("no3d"); loader.classList.add("done"); return; }
+  let renderer;
+  try {
+    renderer = new THREE.WebGLRenderer({canvas, antialias: !(touch && devicePixelRatio > 1.5), alpha: true, powerPreference: "high-performance"});
+  } catch (err) { stage.classList.add("no3d"); loader.classList.add("done"); return; }
+  renderer.setPixelRatio(Math.min(devicePixelRatio, touch ? 1.5 : 2));
+  renderer.outputEncoding = THREE.sRGBEncoding;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
+
+  const scene = new THREE.Scene();
+  scene.fog = new THREE.Fog(0x3a2b50, 70, 210);
+  const camera = new THREE.PerspectiveCamera(45, 1, 0.5, 600);
+
+  scene.add(new THREE.HemisphereLight(0x9fb2ff, 0x2a1d1a, 0.75));
+  const sun = new THREE.DirectionalLight(0xffb27a, 1.5); sun.position.set(-60, 40, 30); scene.add(sun);
+  const fill = new THREE.DirectionalLight(0x7f8cff, 0.35); fill.position.set(50, 30, -40); scene.add(fill);
+
+  let seed = 11; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  const M = (color, o = {}) => new THREE.MeshStandardMaterial(Object.assign({color, roughness: .8, metalness: 0}, o));
+  const box = (w, h, d, mat, x, y, z, parent = scene) => { const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat); m.position.set(x, y, z); parent.add(m); return m; };
+
+  // ground + roads
+  const ground = new THREE.Mesh(new THREE.PlaneGeometry(500, 500), M(0x1c2027, {roughness: 1}));
+  ground.rotation.x = -Math.PI / 2; scene.add(ground);
+  const roadM = M(0x0e1015, {roughness: .95});
+  box(160, .06, 5, roadM, 0, .03, -2);
+  box(5, .06, 120, roadM, 2, .03, 0);
+  const dashes = new THREE.InstancedMesh(new THREE.BoxGeometry(1.6, .02, .18), new THREE.MeshBasicMaterial({color: 0xbfae8a}), 80); let di = 0;
+  const dm = new THREE.Object3D();
+  for (let x = -78; x <= 78 && di < 80; x += 4) { if (Math.abs(x - 2) < 4) continue; dm.position.set(x, .08, -2); dm.rotation.set(0, 0, 0); dm.updateMatrix(); dashes.setMatrixAt(di++, dm.matrix); }
+  for (let z = -58; z <= 58 && di < 80; z += 4) { if (Math.abs(z + 2) < 4) continue; dm.position.set(2, .08, z); dm.rotation.set(0, Math.PI / 2, 0); dm.updateMatrix(); dashes.setMatrixAt(di++, dm.matrix); }
+  dashes.count = di; scene.add(dashes);
+
+  const winTex = (cols, rows, litRatio) => {
+    const c = document.createElement("canvas"); c.width = cols * 8; c.height = rows * 8; const g = c.getContext("2d");
+    g.fillStyle = "#151b2b"; g.fillRect(0, 0, c.width, c.height);
+    for (let r = 0; r < rows; r++) for (let k = 0; k < cols; k++) {
+      const lit = rnd() < litRatio; g.fillStyle = lit ? (rnd() < .7 ? "#ffcf86" : "#fff0d2") : "#23304a";
+      g.fillRect(k * 8 + 1.5, r * 8 + 2, 5, 4.5);
+    }
+    const t = new THREE.CanvasTexture(c); t.encoding = THREE.sRGBEncoding; t.anisotropy = 4; return t;
+  };
+  const roofM = M(0x2a2e38);
+
+  // Zone 1: plots + farm
+  const plotLineM = new THREE.LineBasicMaterial({color: 0xf0c36e, transparent: true, opacity: .55});
+  const plotGroundM = M(0x262b22, {roughness: 1});
+  const plotFills = [];
+  for (let cx = 0; cx < 3; cx++) for (let rz = 0; rz < 4; rz++) {
+    const x = -34 + cx * 8, z = 4 + rz * 6.4, w = 7, d = 5.6;
+    box(w, .05, d, plotGroundM, x, .05, z);
+    const pts = [new THREE.Vector3(-w/2,0,-d/2), new THREE.Vector3(w/2,0,-d/2), new THREE.Vector3(w/2,0,d/2), new THREE.Vector3(-w/2,0,d/2), new THREE.Vector3(-w/2,0,-d/2)];
+    const line = new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), plotLineM); line.position.set(x, .12, z); scene.add(line);
+    const f = new THREE.Mesh(new THREE.PlaneGeometry(w - .3, d - .3), new THREE.MeshBasicMaterial({color: 0xe2b86a, transparent: true, opacity: 0, depthWrite: false}));
+    f.rotation.x = -Math.PI / 2; f.position.set(x, .11, z); f.userData.ph = rnd() * 6; scene.add(f); plotFills.push(f);
+  }
+  const postM = M(0xd9c7a0);
+  for (let cx = 0; cx < 4; cx++) for (let rz = 0; rz < 5; rz++) box(.18, .7, .18, postM, -37.5 + cx * 8, .35, 1.2 + rz * 6.4);
+  const fieldCols = [0x2f4a2a, 0x3a5a2e, 0x2a4226, 0x46663a];
+  for (let i = 0; i < 6; i++) box(22, .04, 3.2, M(fieldCols[i % 4], {roughness: 1}), -42, .04, -10 - i * 3.6);
+  const farm = new THREE.Group(); farm.position.set(-30, 0, -24); scene.add(farm);
+  box(6, 2.6, 4.5, M(0xd8cdb9), 0, 1.3, 0, farm);
+  const farmRoof = new THREE.Mesh(new THREE.ConeGeometry(4.6, 2, 4), M(0x7a4a32)); farmRoof.rotation.y = Math.PI / 4; farmRoof.scale.set(1, 1, .75); farmRoof.position.y = 3.6; farm.add(farmRoof);
+
+  // Zone 2: villas
+  const wallM = M(0xebe5da, {roughness: .7}), darkWallM = M(0x3b3530, {roughness: .7});
+  const glowM = new THREE.MeshStandardMaterial({color: 0x2a2015, emissive: 0xffc47a, emissiveIntensity: 1.25, roughness: .3});
+  const poolM = new THREE.MeshStandardMaterial({color: 0x0b3d52, emissive: 0x2fd0ff, emissiveIntensity: .9, roughness: .1});
+  const makeVilla = (x, z, rot, alt) => {
+    const v = new THREE.Group(); v.position.set(x, 0, z); v.rotation.y = rot; scene.add(v);
+    box(9, .3, 8, M(0x2a3324, {roughness: 1}), 0, .15, 0, v);
+    box(6.5, 2.6, 4.6, alt ? darkWallM : wallM, -.6, 1.6, -.8, v);
+    box(4.6, 2.3, 4.2, alt ? wallM : darkWallM, .4, 4.05, -1.0, v);
+    box(7.4, .25, 5.6, roofM, -.4, 2.95, -.6, v);
+    box(5.4, .22, 5, roofM, .4, 5.3, -1, v);
+    box(4.2, 1.6, .08, glowM, -.9, 1.5, 1.52, v);
+    box(2.6, 1.3, .08, glowM, .6, 4.0, 1.12, v);
+    box(.08, 1.3, 2, glowM, 2.72, 4.0, -1.2, v);
+    box(3.4, .14, 1.6, poolM, 1.6, .32, 2.8, v);
+  };
+  makeVilla(10, 8, 0, false); makeVilla(21, 8, -.08, true); makeVilla(10, 19, .05, true); makeVilla(21, 19, 0, false); makeVilla(32, 13, -.4, false);
+
+  // Zone 3: towers
+  const towers = [];
+  const makeTower = (x, z, w, d, h) => {
+    const tex = winTex(Math.round(w * 1.4), Math.round(h * .9), .5);
+    const side = new THREE.MeshStandardMaterial({map: tex, emissive: 0xffffff, emissiveMap: tex, emissiveIntensity: .85, roughness: .55});
+    const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), [side, side, roofM, roofM, side, side]);
+    m.position.set(x, h / 2, z); scene.add(m); towers.push(side);
+    box(w + .6, .6, d + .6, roofM, x, h + .3, z);
+    const beacon = new THREE.Mesh(new THREE.SphereGeometry(.25, 8, 8), new THREE.MeshBasicMaterial({color: 0xff5a4a})); beacon.position.set(x, h + 1.2, z); scene.add(beacon);
+  };
+  makeTower(-6, -14, 7, 7, 30); makeTower(5, -18, 6, 6, 22); makeTower(-16, -20, 6, 8, 17); makeTower(13, -12, 5, 5, 14);
+
+  // Zone 4: commercial
+  const signs = [];
+  const makeShop = (x, z, w, h, d, signColor) => {
+    const tex = winTex(Math.round(w * 1.6), Math.round(h * 1.1), .8);
+    const glass = new THREE.MeshStandardMaterial({map: tex, emissive: 0xffffff, emissiveMap: tex, emissiveIntensity: .6, roughness: .25, metalness: .3});
+    const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), [glass, glass, roofM, roofM, glass, glass]); m.position.set(x, h / 2, z); scene.add(m);
+    const sm = new THREE.MeshStandardMaterial({color: 0x111111, emissive: signColor, emissiveIntensity: 1.6});
+    box(w * .8, .55, .12, sm, x, h - .7, z + d / 2 + .08); signs.push(sm);
+  };
+  makeShop(20, -10, 6.5, 6, 6, 0xffc36a); makeShop(28, -11, 7.5, 9, 7, 0xe2b86a); makeShop(36, -9.5, 6, 5, 5, 0x6ae0ff); makeShop(44, -11, 8, 7, 8, 0xffffff);
+
+  // Kanha Properties pin over the office
+  const pin = new THREE.Group(); pin.position.set(28, 12, -11); scene.add(pin);
+  const pinM = new THREE.MeshStandardMaterial({color: 0xe2b86a, emissive: 0xc98a2e, emissiveIntensity: .7, metalness: .6, roughness: .25});
+  const head = new THREE.Mesh(new THREE.SphereGeometry(1.5, 24, 16), pinM); head.position.y = 2.2; pin.add(head);
+  const tip = new THREE.Mesh(new THREE.ConeGeometry(1.25, 2.8, 24), pinM); tip.rotation.x = Math.PI; tip.position.y = .3; pin.add(tip);
+  const dot = new THREE.Mesh(new THREE.SphereGeometry(.6, 16, 12), new THREE.MeshBasicMaterial({color: 0x1a1206})); dot.position.set(0, 2.2, 1.15); pin.add(dot);
+  const ring = new THREE.Mesh(new THREE.RingGeometry(1.4, 1.75, 48), new THREE.MeshBasicMaterial({color: 0xf5d9a3, transparent: true, opacity: .8, side: THREE.DoubleSide, depthWrite: false}));
+  ring.rotation.x = -Math.PI / 2; ring.position.set(28, 9.15, -11); scene.add(ring);
+
+  // trees
+  const zones = [[-39,-9,1,26],[4,37,2,26],[-20,16,-24,-8],[16,49,-16,-5],[-54,-30,-30,-7],[-1,5,-60,60],[-80,80,-5,1]];
+  const inZone = (x, z) => zones.some(q => x > q[0] && x < q[1] && z > q[2] && z < q[3]);
+  const treeG = new THREE.ConeGeometry(1, 3, 7); treeG.translate(0, 1.9, 0);
+  const trees = new THREE.InstancedMesh(treeG, M(0x2c4a34, {roughness: .9}), 220); let ti = 0;
+  const tm = new THREE.Object3D();
+  while (ti < 220) { const x = (rnd() - .5) * 140, z = (rnd() - .5) * 120; if (inZone(x, z)) continue;
+    const s = .6 + rnd() * .8; tm.position.set(x, 0, z); tm.scale.set(s, s * (.9 + rnd() * .5), s); tm.updateMatrix(); trees.setMatrixAt(ti++, tm.matrix); }
+  scene.add(trees);
+
+  // cars
+  const carGeo = new THREE.BoxGeometry(1.6, .7, .9);
+  const cars = [];
+  for (let i = 0; i < 16; i++) {
+    const lane = i % 2, alongX = i < 10;
+    const mat = new THREE.MeshStandardMaterial({color: 0x222222, emissive: lane ? 0xff4636 : 0xfff2c8, emissiveIntensity: 1.4});
+    const c = new THREE.Mesh(carGeo, mat); scene.add(c);
+    cars.push({m: c, alongX, dir: lane ? 1 : -1, off: rnd() * 150, speed: 6 + rnd() * 5, lane});
+  }
+
+  // camera path: one stop per chapter
+  const V = (x, y, z) => new THREE.Vector3(x, y, z);
+  const stops = [
+    {pos: V(58, 46, 70),  tgt: V(2, 0, -2)},
+    {pos: V(-16, 16, 40), tgt: V(-28, 0, 10)},
+    {pos: V(34, 9, 36),   tgt: V(16, 2, 12)},
+    {pos: V(-22, 30, 4),  tgt: V(0, 14, -15)},
+    {pos: V(46, 11, 8),   tgt: V(30, 4, -10)},
+    {pos: V(40, 21, 14),  tgt: V(28, 11, -11)}
+  ];
+  const curPos = stops[0].pos.clone(), curTgt = stops[0].tgt.clone();
+  const desPos = new THREE.Vector3(), desTgt = new THREE.Vector3(), tmp = new THREE.Vector3();
+  const smooth = t => t * t * (3 - 2 * t);
+  let yaw = 0, dragging = false, lastX = 0;
+  const desired = (p, time) => {
+    const i = Math.min(N - 1, Math.floor(p)), f = p - i;
+    const e = smooth(Math.max(0, Math.min(1, (f - .15) / .7)));
+    desPos.copy(stops[i].pos).lerp(stops[i + 1].pos, e);
+    desTgt.copy(stops[i].tgt).lerp(stops[i + 1].tgt, e);
+    const orbit = (reduce ? 0 : time * .045) * Math.max(0, 1 - p * 2.5);
+    const drift = reduce ? 0 : Math.sin(time * .25) * .06;
+    const a = orbit + drift + yaw;
+    tmp.copy(desPos).sub(desTgt);
+    const ca = Math.cos(a), sa = Math.sin(a), x = tmp.x * ca - tmp.z * sa, z = tmp.x * sa + tmp.z * ca;
+    desPos.set(desTgt.x + x, desPos.y, desTgt.z + z);
+  };
+
+  canvas.addEventListener("pointerdown", e => { dragging = true; lastX = e.clientX; });
+  addEventListener("pointermove", e => { if (!dragging) return; yaw -= (e.clientX - lastX) * .005; lastX = e.clientX; yaw = Math.max(-1.2, Math.min(1.2, yaw)); }, {passive:true});
+  addEventListener("pointerup", () => dragging = false); addEventListener("pointercancel", () => dragging = false);
+  let px = 0, py = 0; addEventListener("pointermove", e => { if (e.pointerType === "mouse") { px = e.clientX / innerWidth - .5; py = e.clientY / innerHeight - .5; } }, {passive:true});
+
+  const resize = () => {
+    const w = stage.clientWidth, h = stage.clientHeight;
+    renderer.setSize(w, h, false); camera.aspect = w / h; camera.fov = w / h < .8 ? 58 : 44; camera.updateProjectionMatrix();
+  };
+  addEventListener("resize", resize); resize();
+
+  let visible = true;
+  new IntersectionObserver(es => { visible = es[0].isIntersecting; }, {threshold: 0}).observe(stage);
+
+  const clock = new THREE.Clock(); let first = true;
+  const frame = () => {
+    requestAnimationFrame(frame);
+    if (!visible || document.hidden) { clock.getDelta(); return; }
+    const dt = Math.min(clock.getDelta(), .05), t = clock.elapsedTime;
+    if (!dragging) yaw *= Math.pow(.15, dt);
+    desired(P, t);
+    const k = 1 - Math.exp(-dt * (reduce ? 30 : 3.2));
+    curPos.lerp(desPos, k); curTgt.lerp(desTgt, k);
+    camera.position.set(curPos.x + px * 3, curPos.y - py * 2, curPos.z);
+    camera.lookAt(curTgt);
+
+    const near = n => Math.max(0, 1 - Math.abs(P - n) * 1.4);
+    const h1 = near(1), h3 = near(3), h4 = near(4), h5 = near(5);
+    plotLineM.opacity = .45 + h1 * .5;
+    plotFills.forEach(f => f.material.opacity = h1 * (.1 + .12 * Math.sin(t * 2 + f.userData.ph)));
+    towers.forEach(m => m.emissiveIntensity = .75 + h3 * .6);
+    signs.forEach(m => m.emissiveIntensity = 1.4 + h4 * 1.2);
+    glowM.emissiveIntensity = 1.1 + near(2) * .6;
+    pin.position.y = 12 + Math.sin(t * 2) * .5; pin.rotation.y = t * .8;
+    const rp = (t * .6) % 1; ring.scale.setScalar(1 + rp * 2.2 + h5); ring.material.opacity = (1 - rp) * (.5 + h5 * .5);
+    if (!reduce) cars.forEach(c => {
+      const s = ((c.off + t * c.speed * c.dir) % 150 + 150) % 150 - 75;
+      if (c.alongX) c.m.position.set(s, .45, -2 + (c.lane ? -1.1 : 1.1)); else { c.m.position.set(2 + (c.lane ? 1.1 : -1.1), .45, s * .8); c.m.rotation.y = Math.PI / 2; }
+    });
+    renderer.render(scene, camera);
+    if (first) { first = false; loader.classList.add("done"); }
+  };
+  frame();
 })();
 </script>
 </body>
