@@ -1,0 +1,612 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blend Cutz Admin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#cfe6fb;            /* light blue page */
+  --bg-2:#b9dbf8;
+  --panel:#eaf4fe;         /* main glass panel */
+  --card:#f6fbff;
+  --card-edge:#ffffff;
+  --ink:#10233b;
+  --ink-2:#4d6684;
+  --ink-3:#8299b4;
+  --dark:#14304f;          /* skeuo dark bars */
+  --dark-2:#0c2240;
+  --accent:#ff6a4d;        /* coral accent like the reference */
+  --accent-2:#ff8f6b;
+  --blue:#2f80ed;
+  --green:#1fa971;
+  --red:#e5484d;
+  --amber:#e0a000;
+  --shadow: 0 1px 0 rgba(255,255,255,.9) inset, 0 10px 24px -12px rgba(20,48,79,.35), 0 2px 6px rgba(20,48,79,.08);
+  --shadow-lg: 0 1px 0 rgba(255,255,255,.9) inset, 0 30px 60px -30px rgba(20,48,79,.45), 0 8px 20px -10px rgba(20,48,79,.18);
+  --radius:18px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{min-height:100%;background:linear-gradient(180deg,#e3f1fd 0%,#cfe6fb 40%,#b9dbf8 100%) #cfe6fb}
+body{
+  font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;
+  color:var(--ink);
+  background:transparent;
+  min-height:100vh;
+  -webkit-font-smoothing:antialiased;
+}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+input,select{font:inherit;color:inherit}
+
+/* ---------- top bar ---------- */
+.topbar{
+  position:sticky;top:12px;z-index:30;
+  margin:12px auto 0;max-width:1320px;width:calc(100% - 24px);
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:8px 10px 8px 8px;border-radius:999px;
+  background:linear-gradient(180deg,#1d3d61,var(--dark-2));
+  box-shadow:0 1px 0 rgba(255,255,255,.18) inset,0 -2px 0 rgba(0,0,0,.35) inset,0 14px 30px -12px rgba(12,34,64,.6);
+  color:#eaf4fe;
+}
+.who{display:flex;align-items:center;gap:10px;font-weight:600;font-size:14px;white-space:nowrap}
+.logo{
+  width:38px;height:38px;border-radius:50%;display:grid;place-items:center;
+  background:linear-gradient(145deg,#fff,#cfe2f5);color:var(--dark);font-weight:800;font-size:13px;letter-spacing:-.5px;
+  box-shadow:0 2px 6px rgba(0,0,0,.35),0 0 0 2px rgba(255,255,255,.25);
+}
+.cmd{
+  flex:1;max-width:460px;display:flex;align-items:center;gap:10px;
+  background:rgba(0,0,0,.28);border-radius:999px;padding:7px 14px 7px 8px;
+  box-shadow:0 1px 3px rgba(0,0,0,.4) inset;
+}
+.orb{width:22px;height:22px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#9cc8ff 35%,#5a6cff 70%,#2a2f80);box-shadow:0 0 12px rgba(120,160,255,.7)}
+.cmd input{flex:1;background:none;border:0;outline:0;color:#dbeafe;font-family:"JetBrains Mono",monospace;font-size:12.5px}
+.cmd input::placeholder{color:#8fb1d6}
+.top-right{display:flex;align-items:center;gap:8px}
+.round{
+  width:38px;height:38px;border-radius:50%;display:grid;place-items:center;position:relative;
+  background:linear-gradient(145deg,#f7fbff,#cddff2);color:var(--dark);
+  box-shadow:0 2px 6px rgba(0,0,0,.35);
+}
+.round .dot{position:absolute;top:7px;right:8px;width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 2px #f2f8ff}
+
+/* ---------- layout ---------- */
+.shell{max-width:1320px;margin:18px auto 0;padding:0 12px 110px;display:flex;gap:16px;align-items:flex-start}
+.rail{
+  position:sticky;top:96px;flex:none;width:52px;padding:10px 0;border-radius:999px;
+  display:flex;flex-direction:column;align-items:center;gap:6px;
+  background:linear-gradient(180deg,#1d3d61,var(--dark-2));
+  box-shadow:0 1px 0 rgba(255,255,255,.18) inset,0 14px 30px -12px rgba(12,34,64,.6);
+}
+.rail button{
+  width:36px;height:36px;border-radius:50%;display:grid;place-items:center;color:#a9c6e6;position:relative;transition:.2s;
+}
+.rail button:hover{color:#fff;background:rgba(255,255,255,.08)}
+.rail button.on{background:linear-gradient(145deg,#ffffff,#cfe2f5);color:var(--dark);box-shadow:0 3px 8px rgba(0,0,0,.4)}
+.rail button .tip{
+  position:absolute;left:46px;top:50%;transform:translateY(-50%) scale(.9);opacity:0;pointer-events:none;
+  background:var(--card);color:var(--ink);font-size:11.5px;font-weight:600;padding:5px 9px;border-radius:8px;white-space:nowrap;
+  box-shadow:var(--shadow);transition:.15s;
+}
+.rail button:hover .tip{opacity:1;transform:translateY(-50%) scale(1)}
+.rail hr{width:22px;border:0;border-top:1px solid rgba(255,255,255,.12);margin:4px 0}
+
+.stage{
+  flex:1;min-width:0;border-radius:28px;padding:30px 28px 34px;
+  background:linear-gradient(180deg,rgba(255,255,255,.75),var(--panel) 30%,#e1eefb);
+  box-shadow:var(--shadow-lg);border:1px solid rgba(255,255,255,.8);
+  min-height:calc(100vh - 140px);
+}
+.page{display:none;animation:fade .35s ease}
+.page.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:22px}
+.head h1{font-size:34px;font-weight:600;letter-spacing:-1px}
+.head p{color:var(--ink-2);font-size:13.5px;margin-top:6px}
+.actions{display:flex;gap:8px;flex-wrap:wrap}
+.btn{
+  display:inline-flex;align-items:center;gap:7px;padding:9px 16px;border-radius:999px;font-size:13px;font-weight:600;
+  background:linear-gradient(180deg,#fff,#e6f0fa);box-shadow:var(--shadow);transition:.15s;
+}
+.btn:hover{transform:translateY(-1px)}
+.btn.dark{background:linear-gradient(180deg,#23476f,var(--dark-2));color:#fff;box-shadow:0 1px 0 rgba(255,255,255,.2) inset,0 8px 18px -8px rgba(12,34,64,.7)}
+
+/* ---------- cards ---------- */
+.grid{display:grid;gap:14px}
+.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g-main{grid-template-columns:minmax(0,1.7fr) minmax(0,1fr)}
+.card{
+  background:linear-gradient(180deg,var(--card-edge),var(--card));
+  border-radius:var(--radius);padding:18px;box-shadow:var(--shadow);border:1px solid rgba(255,255,255,.9);
+  transition:transform .2s, box-shadow .2s;min-width:0;
+}
+.card.lift:hover{transform:translateY(-3px);box-shadow:var(--shadow-lg)}
+.card h3{font-size:14px;font-weight:600}
+.card .sub{font-size:12px;color:var(--ink-3)}
+.stat .top{display:flex;align-items:center;gap:9px;font-size:13px;color:var(--ink-2);font-weight:500}
+.ico{width:28px;height:28px;border-radius:9px;display:grid;place-items:center;flex:none;box-shadow:0 1px 0 #fff inset,0 2px 5px rgba(20,48,79,.12)}
+.ico.b{background:#dcebff;color:var(--blue)}
+.ico.g{background:#d9f4e8;color:var(--green)}
+.ico.o{background:#ffe3dc;color:var(--accent)}
+.ico.y{background:#fdf0cf;color:var(--amber)}
+.ico.p{background:#ece4ff;color:#7a5af8}
+.stat .val{font-size:27px;font-weight:700;letter-spacing:-.8px;margin:12px 0 6px}
+.chip{display:inline-flex;align-items:center;gap:3px;font-size:11px;font-weight:600;padding:2px 7px;border-radius:999px}
+.chip.up{background:#d9f4e8;color:var(--green)}
+.chip.dn{background:#fde0e1;color:var(--red)}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.mt{margin-top:14px}
+
+/* bars */
+.bars{display:flex;align-items:flex-end;gap:14px;height:calc(100% - 40px);min-height:200px;padding:18px 4px 0}
+.bar{flex:1;display:flex;flex-direction:column;align-items:center;gap:8px;height:100%;justify-content:flex-end}
+.bar .col{
+  width:100%;max-width:34px;border-radius:12px 12px 8px 8px;position:relative;
+  background:linear-gradient(90deg,#c9d9ea,#f4f9ff 45%,#d2e1f1);
+  box-shadow:0 1px 0 #fff inset,0 6px 12px -6px rgba(20,48,79,.35);transition:height .8s cubic-bezier(.2,.8,.2,1);
+}
+.bar.hot .col{background:linear-gradient(90deg,#e8553a,#ff9a80 45%,#ec5d42)}
+.bar span{font-size:11px;color:var(--ink-3)}
+.bar .col:hover::after{content:attr(data-v);position:absolute;top:-24px;left:50%;transform:translateX(-50%);font-size:11px;font-weight:600;background:var(--dark);color:#fff;padding:2px 6px;border-radius:6px;white-space:nowrap}
+
+.progress{height:8px;border-radius:99px;background:#dbe7f3;box-shadow:0 1px 2px rgba(20,48,79,.15) inset;overflow:hidden}
+.progress i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--accent),var(--accent-2))}
+
+/* list rows */
+.list{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+.li{display:flex;align-items:center;gap:11px;padding:10px;border-radius:13px;background:rgba(255,255,255,.6);box-shadow:0 1px 0 #fff inset,0 1px 3px rgba(20,48,79,.08)}
+.li .t{flex:1;min-width:0}
+.li .t b{display:block;font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.li .t small{font-size:11.5px;color:var(--ink-3)}
+.av{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:700;color:#fff;flex:none;box-shadow:0 2px 5px rgba(20,48,79,.25)}
+.time{font-family:"JetBrains Mono",monospace;font-size:12px;color:var(--ink-2);background:#e6f0fa;padding:3px 8px;border-radius:8px}
+
+/* toggles */
+.tog{width:38px;height:22px;border-radius:99px;background:#cdd9e6;position:relative;flex:none;box-shadow:0 1px 3px rgba(20,48,79,.3) inset;transition:.2s}
+.tog::after{content:"";position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:linear-gradient(180deg,#fff,#e8eef5);box-shadow:0 1px 3px rgba(0,0,0,.3);transition:.2s}
+.tog.on{background:linear-gradient(90deg,#e8553a,#ff8f6b)}
+.tog.on::after{left:19px}
+
+/* rings */
+.ring{position:relative;width:96px;height:96px;margin:14px auto 10px}
+.ring svg{transform:rotate(-90deg)}
+.ring .lbl{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
+.ring .lbl b{font-size:19px;font-weight:700}
+.ring .lbl small{font-size:10.5px;color:var(--ink-3)}
+.barber{text-align:center}
+.barber .row{justify-content:space-between}
+.barber h4{font-size:14px;font-weight:600}
+.barber .meta{font-size:12px;color:var(--ink-3);margin:3px 0 12px}
+.tag{font-size:11px;font-weight:600;padding:3px 8px;border-radius:999px;background:#e6f0fa;color:var(--ink-2)}
+.add-card{display:grid;place-content:center;text-align:center;gap:8px;border:2px dashed #b9cfe6;background:rgba(255,255,255,.35);box-shadow:none;cursor:pointer;min-height:240px}
+.add-card .plus{width:42px;height:42px;border-radius:50%;margin:0 auto;display:grid;place-items:center;background:linear-gradient(180deg,#fff,#e6f0fa);box-shadow:var(--shadow);font-size:20px}
+
+/* tabs / table */
+.filters{display:flex;gap:4px;padding:4px;border-radius:999px;background:#e3edf8;box-shadow:0 1px 3px rgba(20,48,79,.15) inset;flex-wrap:wrap}
+.filters button{padding:6px 12px;border-radius:999px;font-size:12px;font-weight:500;color:var(--ink-2);display:flex;align-items:center;gap:6px}
+.filters button em{font-style:normal;font-size:10.5px;background:#fff;padding:0 6px;border-radius:99px}
+.filters button.on{background:linear-gradient(180deg,#fff,#eef5fc);color:var(--ink);box-shadow:var(--shadow)}
+.filters button.on em{background:var(--dark);color:#fff}
+.search{display:flex;align-items:center;gap:8px;padding:7px 12px;border-radius:999px;background:#fff;box-shadow:0 1px 3px rgba(20,48,79,.15) inset;min-width:0}
+.search input{border:0;outline:0;background:none;font-size:12.5px;width:150px;max-width:100%}
+.tbl-wrap{overflow-x:auto;margin-top:14px}
+table{width:100%;border-collapse:separate;border-spacing:0 6px;font-size:13px;min-width:600px}
+th{text-align:left;font-size:11.5px;font-weight:500;color:var(--ink-3);padding:4px 12px}
+td{white-space:nowrap;padding:11px 12px;background:rgba(255,255,255,.65)}
+td:first-child{border-radius:12px 0 0 12px}
+td:last-child{border-radius:0 12px 12px 0}
+tr.r td{box-shadow:0 1px 0 #fff inset}
+.cust{white-space:nowrap;display:flex;align-items:center;gap:9px;font-weight:600}
+.cust .av{width:28px;height:28px;font-size:11px}
+.st{font-size:11.5px;font-weight:600;padding:3px 9px;border-radius:999px;white-space:nowrap}
+.st.Confirmed{background:#dcebff;color:var(--blue)}
+.st.Pending{background:#fdf0cf;color:#a87400}
+.st.Completed{background:#d9f4e8;color:var(--green)}
+.st.Cancelled{background:#fde0e1;color:var(--red)}
+.mono{font-family:"JetBrains Mono",monospace;font-size:12px}
+
+/* live feed */
+.feed .li{animation:fade .4s ease}
+
+/* line chart */
+.chart svg{width:100%;height:220px;display:block}
+
+/* bottom nav */
+.dock{
+  position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:40;
+  display:flex;align-items:center;gap:4px;padding:6px;border-radius:999px;max-width:calc(100% - 24px);
+  background:linear-gradient(180deg,#1d3d61,var(--dark-2));
+  box-shadow:0 1px 0 rgba(255,255,255,.18) inset,0 18px 36px -12px rgba(12,34,64,.7);
+  overflow-x:auto;scrollbar-width:none;
+}
+.dock::-webkit-scrollbar{display:none}
+.dock button{padding:9px 16px;border-radius:999px;font-size:13px;color:#bcd4ee;font-weight:500;white-space:nowrap;transition:.2s}
+.dock button:hover{color:#fff}
+.dock button.on{background:linear-gradient(180deg,#fff,#d8e7f6);color:var(--dark);font-weight:600;box-shadow:0 3px 8px rgba(0,0,0,.4)}
+.dock .fab{width:36px;height:36px;padding:0;display:grid;place-items:center;background:linear-gradient(145deg,#fff,#cfe2f5);color:var(--dark);flex:none;font-size:20px;margin-left:4px}
+
+/* modal */
+.scrim{position:fixed;inset:0;background:rgba(16,35,59,.35);backdrop-filter:blur(4px);display:none;place-items:center;z-index:60;padding:16px}
+.scrim.on{display:grid}
+.modal{width:100%;max-width:420px;background:linear-gradient(180deg,#fff,var(--card));border-radius:22px;padding:22px;box-shadow:var(--shadow-lg);animation:fade .25s ease}
+.modal h3{font-size:18px;margin-bottom:14px}
+.field{display:flex;flex-direction:column;gap:5px;margin-bottom:11px}
+.field label{font-size:12px;color:var(--ink-2);font-weight:500}
+.field input,.field select{padding:10px 12px;border-radius:12px;border:1px solid #d5e3f1;background:#f4f9ff;outline:0;font-size:13.5px}
+.field input:focus,.field select:focus{border-color:var(--blue)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+
+.toast{position:fixed;top:84px;left:50%;transform:translateX(-50%) translateY(-10px);opacity:0;z-index:70;background:var(--dark);color:#fff;padding:10px 16px;border-radius:999px;font-size:13px;box-shadow:0 10px 24px -8px rgba(12,34,64,.6);transition:.25s;pointer-events:none}
+.toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* responsive */
+@media (max-width:1100px){
+  .g4{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .g-main{grid-template-columns:1fr}
+  .g3{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:720px){
+  .rail{display:none}
+  .shell{padding:0 16px 100px}
+  .stage{padding:20px 14px 24px;border-radius:22px}
+  .head h1{font-size:26px}
+  .cmd{display:none}
+  .g4,.g3,.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .stat .val{font-size:21px}
+  .bars{gap:8px}
+  .topbar{width:calc(100% - 32px)}
+}
+@media (max-width:440px){
+  .g3,.g2{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="who"><div class="logo">BC</div><span>Welcome, Blend Cutz</span></div>
+  <label class="cmd"><span class="orb"></span><input id="cmd" placeholder="Book a fade for Rahul at 5:30 pm…"></label>
+  <div class="top-right">
+    <button class="round" title="Notifications" onclick="toast('3 new bookings today')">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+      <span class="dot"></span>
+    </button>
+  </div>
+</header>
+
+<div class="shell">
+  <nav class="rail" id="rail"></nav>
+
+  <main class="stage">
+    <!-- OVERVIEW -->
+    <section class="page" data-page="overview">
+      <div class="head">
+        <div><h1 id="greet">Good morning, Blend Cutz</h1><p>Here’s how the shop is doing today.</p></div>
+        <div class="actions"><button class="btn" onclick="go('reports')">View reports</button><button class="btn dark" onclick="openModal()">+ New booking</button></div>
+      </div>
+      <div class="grid g4" id="ovStats"></div>
+      <div class="grid g-main mt">
+        <div class="card">
+          <div class="row"><div><h3>Weekly revenue</h3><div class="sub">Earnings per day this week</div></div><span class="tag" id="wkTotal"></span></div>
+          <div class="bars" id="bars"></div>
+        </div>
+        <div class="card">
+          <div class="row"><h3>Today’s chairs</h3><span class="chip up">● Live</span></div>
+          <div class="list" id="chairs"></div>
+        </div>
+      </div>
+      <div class="grid g2 mt">
+        <div class="card">
+          <div class="row"><h3>Up next</h3><button class="tag" onclick="go('bookings')">See all →</button></div>
+          <div class="list" id="upnext"></div>
+        </div>
+        <div class="card">
+          <div class="row"><h3>Monthly target</h3><span class="tag">November</span></div>
+          <div style="font-size:30px;font-weight:700;letter-spacing:-1px;margin:14px 0 4px">₹3,84,250</div>
+          <div class="sub" style="margin-bottom:12px">of ₹5,00,000 goal</div>
+          <div class="progress"><i style="width:77%"></i></div>
+          <div class="list">
+            <div class="li"><div class="ico o">✂</div><div class="t"><b>Haircuts</b><small>612 services</small></div><b class="mono">₹2,14,200</b></div>
+            <div class="li"><div class="ico b">◐</div><div class="t"><b>Beard & shave</b><small>388 services</small></div><b class="mono">₹97,000</b></div>
+            <div class="li"><div class="ico g">✦</div><div class="t"><b>Products</b><small>146 sold</small></div><b class="mono">₹73,050</b></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BOOKINGS -->
+    <section class="page" data-page="bookings">
+      <div class="head">
+        <div><h1>Bookings</h1><p>Every appointment and walk-in — searchable, filterable, all in one place.</p></div>
+        <div class="actions"><button class="btn" onclick="exportCsv()">↓ Export</button><button class="btn dark" onclick="openModal()">+ New booking</button></div>
+      </div>
+      <div class="grid g4" id="bkStats"></div>
+      <div class="grid g-main mt">
+        <div class="card">
+          <div class="row" style="flex-wrap:wrap">
+            <div class="filters" id="filters"></div>
+            <label class="search"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" placeholder="Search client or barber"></label>
+          </div>
+          <div class="tbl-wrap"><table>
+            <thead><tr><th>Client</th><th>Service</th><th>Barber</th><th>Time</th><th>Amount</th><th>Status</th></tr></thead>
+            <tbody id="tbody"></tbody>
+          </table></div>
+        </div>
+        <div class="card feed">
+          <div class="row"><h3>Live feed</h3><span class="chip up">● Live</span></div>
+          <div class="list" id="feed"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BARBERS -->
+    <section class="page" data-page="barbers">
+      <div class="head">
+        <div><h1>Barbers</h1><p>Track each barber’s monthly target and chair performance.</p></div>
+        <div class="actions"><button class="btn dark" onclick="toast('Invite sent to new barber')">+ Add barber</button></div>
+      </div>
+      <div class="grid g4" id="barbers"></div>
+    </section>
+
+    <!-- SERVICES -->
+    <section class="page" data-page="services">
+      <div class="head">
+        <div><h1>Services</h1><p>Set prices, durations and which services clients can book online.</p></div>
+        <div class="actions"><button class="btn dark" onclick="toast('New service draft created')">+ New service</button></div>
+      </div>
+      <div class="grid g-main">
+        <div class="card">
+          <div class="row"><h3>Menu</h3><span class="tag" id="svcOn"></span></div>
+          <div class="list" id="services"></div>
+        </div>
+        <div class="card">
+          <div class="row"><h3>Shop settings</h3><span class="tag">Auto</span></div>
+          <div class="list" id="settings"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CUSTOMERS -->
+    <section class="page" data-page="customers">
+      <div class="head">
+        <div><h1>Customers</h1><p>Your regulars, their visits and loyalty points.</p></div>
+        <div class="actions"><button class="btn" onclick="toast('Offer sent to 248 customers')">Send offer</button></div>
+      </div>
+      <div class="grid g4" id="cuStats"></div>
+      <div class="card mt">
+        <div class="tbl-wrap" style="margin-top:0"><table>
+          <thead><tr><th>Customer</th><th>Phone</th><th>Visits</th><th>Last visit</th><th>Favourite</th><th>Points</th></tr></thead>
+          <tbody id="cubody"></tbody>
+        </table></div>
+      </div>
+    </section>
+
+    <!-- REPORTS -->
+    <section class="page" data-page="reports">
+      <div class="head">
+        <div><h1>Reports</h1><p>Revenue, bookings and growth across the last 6 months.</p></div>
+        <div class="filters" id="range"><button class="on">6M</button><button>3M</button><button>1M</button></div>
+      </div>
+      <div class="grid g4" id="rpStats"></div>
+      <div class="grid g-main mt">
+        <div class="card chart">
+          <div class="row"><div><h3>Revenue trend</h3><div class="sub">Total monthly earnings</div></div><span class="chip up">▲ 18%</span></div>
+          <div id="line"></div>
+        </div>
+        <div class="card">
+          <h3>Service mix</h3><div class="sub">Share of bookings</div>
+          <div class="list" id="mix"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<nav class="dock" id="dock"></nav>
+
+<div class="scrim" id="scrim" onclick="if(event.target===this)closeModal()">
+  <form class="modal" id="form">
+    <h3>New booking</h3>
+    <div class="field"><label>Client name</label><input name="name" required placeholder="e.g. Rahul Sharma"></div>
+    <div class="two">
+      <div class="field"><label>Service</label><select name="svc" id="svcSel"></select></div>
+      <div class="field"><label>Barber</label><select name="barber" id="barSel"></select></div>
+    </div>
+    <div class="field"><label>Time</label><input name="time" type="time" value="17:30" required></div>
+    <div class="actions" style="justify-content:flex-end;margin-top:6px">
+      <button type="button" class="btn" onclick="closeModal()">Cancel</button>
+      <button class="btn dark">Save booking</button>
+    </div>
+  </form>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+const I = {
+  home:'<path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/>',
+  cal:'<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/>',
+  scis:'<circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.1 15.9M14.5 14.5 20 20M8.1 8.1 12 12"/>',
+  list:'<path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/>',
+  users:'<circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0 1 14 0"/><path d="M16 3.5a4 4 0 0 1 0 9M22 21a7 7 0 0 0-4-6.3"/>',
+  chart:'<path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 6-6"/>',
+  gear:'<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>',
+  out:'<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/>'
+};
+const svg=(k,s=17)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${I[k]}</svg>`;
+
+const PAGES=[
+  ['overview','Overview','home'],['bookings','Bookings','cal'],['barbers','Barbers','scis'],
+  ['services','Services','list'],['customers','Customers','users'],['reports','Reports','chart']
+];
+const COLORS=['#2f80ed','#ff6a4d','#1fa971','#7a5af8','#e0a000','#0ea5b7','#d9467a','#14304f'];
+const ini=n=>n.split(' ').map(w=>w[0]).join('').slice(0,2).toUpperCase();
+const col=n=>COLORS[[...n].reduce((a,c)=>a+c.charCodeAt(0),0)%COLORS.length];
+const inr=n=>'₹'+n.toLocaleString('en-IN');
+
+const BARBERS=[
+  {n:'Arjun Mehta',r:'Senior Barber',pct:82,earn:96400,cuts:142,rate:4.9,status:'Busy'},
+  {n:'Imran Khan',r:'Fade Specialist',pct:74,earn:88200,cuts:131,rate:4.8,status:'Free'},
+  {n:'Vikram Singh',r:'Beard Expert',pct:61,earn:71500,cuts:118,rate:4.7,status:'Busy'},
+  {n:'Rohit Verma',r:'Stylist',pct:48,earn:56300,cuts:96,rate:4.6,status:'Break'},
+  {n:'Sameer Ali',r:'Junior Barber',pct:35,earn:41200,cuts:84,rate:4.5,status:'Free'},
+  {n:'Karan Joshi',r:'Colorist',pct:66,earn:30650,cuts:52,rate:4.8,status:'Busy'},
+  {n:'Dev Patel',r:'Kids Specialist',pct:29,earn:22100,cuts:61,rate:4.7,status:'Off'}
+];
+const SERVICES=[
+  {n:'Classic Haircut',d:30,p:350,on:true},{n:'Skin Fade',d:45,p:500,on:true},
+  {n:'Beard Trim & Shape',d:20,p:250,on:true},{n:'Hot Towel Shave',d:30,p:400,on:true},
+  {n:'Hair + Beard Combo',d:60,p:750,on:true},{n:'Hair Colour',d:60,p:1200,on:false},
+  {n:'Kids Cut',d:20,p:250,on:true},{n:'Head Massage',d:15,p:200,on:false}
+];
+let BOOKINGS=[
+  ['Rahul Sharma','Skin Fade','Imran Khan','10:00',500,'Completed'],
+  ['Aman Gupta','Hair + Beard Combo','Arjun Mehta','10:30',750,'Completed'],
+  ['Neeraj Yadav','Beard Trim & Shape','Vikram Singh','11:15',250,'Completed'],
+  ['Kabir Malhotra','Classic Haircut','Rohit Verma','12:00',350,'Confirmed'],
+  ['Saurabh Jain','Hot Towel Shave','Vikram Singh','12:30',400,'Confirmed'],
+  ['Mohit Chauhan','Skin Fade','Imran Khan','13:00',500,'Pending'],
+  ['Arif Shaikh','Hair Colour','Karan Joshi','13:45',1200,'Confirmed'],
+  ['Yash Agarwal','Kids Cut','Dev Patel','14:30',250,'Pending'],
+  ['Deepak Rawat','Classic Haircut','Sameer Ali','15:00',350,'Cancelled'],
+  ['Harsh Tiwari','Hair + Beard Combo','Arjun Mehta','16:00',750,'Confirmed'],
+  ['Nikhil Bansal','Skin Fade','Imran Khan','17:00',500,'Pending']
+].map(([c,s,b,t,a,st],i)=>({id:i,c,s,b,t,a,st}));
+const CUSTOMERS=[
+  ['Rahul Sharma','98•••• 2310',34,'Today','Skin Fade',1240],
+  ['Aman Gupta','97•••• 8841',28,'Today','Combo',1080],
+  ['Kabir Malhotra','99•••• 1029',22,'3 days ago','Classic Haircut',760],
+  ['Arif Shaikh','88•••• 5512',19,'1 week ago','Hair Colour',940],
+  ['Saurabh Jain','90•••• 7734',17,'5 days ago','Hot Towel Shave',610],
+  ['Harsh Tiwari','95•••• 4420',15,'2 weeks ago','Combo',580],
+  ['Neeraj Yadav','70•••• 9910',12,'Today','Beard Trim',420],
+  ['Mohit Chauhan','81•••• 3305',9,'1 month ago','Skin Fade',310]
+];
+
+/* ---------- nav ---------- */
+const rail=document.getElementById('rail'), dock=document.getElementById('dock');
+rail.innerHTML=PAGES.map(([id,l,ic])=>`<button data-go="${id}">${svg(ic)}<span class="tip">${l}</span></button>`).join('')
+  +`<hr><button onclick="toast('Settings opened')">${svg('gear')}<span class="tip">Settings</span></button><button onclick="toast('Logged out (demo)')">${svg('out')}<span class="tip">Log out</span></button>`;
+dock.innerHTML=PAGES.map(([id,l])=>`<button data-go="${id}">${l}</button>`).join('')+`<button class="fab" title="New booking" onclick="openModal()">+</button>`;
+document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go));
+function go(id){
+  document.querySelectorAll('.page').forEach(p=>p.classList.toggle('on',p.dataset.page===id));
+  document.querySelectorAll('[data-go]').forEach(b=>b.classList.toggle('on',b.dataset.go===id));
+  try{localStorage.setItem('bc-page',id)}catch(e){}
+  if(id==='overview')animateBars();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+/* ---------- helpers ---------- */
+const stat=(ic,cls,label,val,chg,up=true)=>`<div class="card stat lift"><div class="top"><div class="ico ${cls}">${ic}</div>${label}</div><div class="val">${val}</div><span class="chip ${up?'up':'dn'}">${up?'▲':'▼'} ${chg}</span> <span class="sub">vs last week</span></div>`;
+function toast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('on'),2200)}
+
+/* ---------- overview ---------- */
+const h=new Date().getHours();
+document.getElementById('greet').textContent=(h<12?'Good morning':h<17?'Good afternoon':'Good evening')+', Blend Cutz';
+function renderOverview(){
+  const done=BOOKINGS.filter(b=>b.st==='Completed');
+  document.getElementById('ovStats').innerHTML=
+    stat('₹','g','Today’s revenue',inr(done.reduce((a,b)=>a+b.a,0)+11250),'12%')+
+    stat('✂','o','Appointments',BOOKINGS.filter(b=>b.st!=='Cancelled').length,'8%')+
+    stat('+','b','New clients','7','3%')+
+    stat('★','y','Avg. rating','4.8','0.1',true);
+  const up=BOOKINGS.filter(b=>b.st==='Confirmed'||b.st==='Pending').slice(0,4);
+  document.getElementById('upnext').innerHTML=up.map(b=>`<div class="li"><div class="av" style="background:${col(b.c)}">${ini(b.c)}</div><div class="t"><b>${b.c}</b><small>${b.s} · ${b.b}</small></div><span class="time">${b.t}</span></div>`).join('');
+  document.getElementById('chairs').innerHTML=BARBERS.slice(0,5).map(b=>{
+    const c={Busy:'o',Free:'g',Break:'y',Off:'b'}[b.status];
+    return `<div class="li"><div class="av" style="background:${col(b.n)}">${ini(b.n)}</div><div class="t"><b>${b.n}</b><small>${b.r}</small></div><span class="st ${c==='g'?'Completed':c==='o'?'Cancelled':c==='y'?'Pending':'Confirmed'}">${b.status}</span></div>`}).join('');
+}
+const WEEK=[['Mon',14200],['Tue',11800],['Wed',16400],['Thu',13900],['Fri',19800],['Sat',26500],['Sun',22300]];
+document.getElementById('wkTotal').textContent=inr(WEEK.reduce((a,w)=>a+w[1],0));
+document.getElementById('bars').innerHTML=WEEK.map(([d,v])=>`<div class="bar ${v===26500?'hot':''}"><div class="col" data-v="${inr(v)}" data-h="${v/26500*100}" style="height:0"></div><span>${d}</span></div>`).join('');
+function animateBars(){document.querySelectorAll('#bars .col').forEach(c=>{c.style.height='0';requestAnimationFrame(()=>requestAnimationFrame(()=>c.style.height=c.dataset.h+'%'))})}
+
+/* ---------- bookings ---------- */
+let filter='All';
+function renderBookings(){
+  const cnt=s=>s==='All'?BOOKINGS.length:BOOKINGS.filter(b=>b.st===s).length;
+  document.getElementById('bkStats').innerHTML=
+    stat('◷','b','Total today',BOOKINGS.length,'14%')+
+    stat('✓','g','Completed',cnt('Completed'),'9%')+
+    stat('…','y','Pending',cnt('Pending'),'2%',false)+
+    stat('✕','o','Cancelled',cnt('Cancelled'),'1%',false);
+  document.getElementById('filters').innerHTML=['All','Confirmed','Pending','Completed','Cancelled'].map(s=>`<button class="${s===filter?'on':''}" data-f="${s}">${s} <em>${cnt(s)}</em></button>`).join('');
+  document.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{filter=b.dataset.f;renderBookings()});
+  const q=document.getElementById('q').value.toLowerCase();
+  const rows=BOOKINGS.filter(b=>(filter==='All'||b.st===filter)&&(b.c+b.b+b.s).toLowerCase().includes(q));
+  document.getElementById('tbody').innerHTML=rows.length?rows.map(b=>`<tr class="r"><td><div class="cust"><div class="av" style="background:${col(b.c)}">${ini(b.c)}</div>${b.c}</div></td><td>${b.s}</td><td>${b.b}</td><td><span class="time">${b.t}</span></td><td class="mono">${inr(b.a)}</td><td><button class="st ${b.st}" title="Click to change status" onclick="cycle(${b.id})">${b.st}</button></td></tr>`).join('')
+    :`<tr><td colspan="6" style="text-align:center;color:var(--ink-3);padding:30px">No bookings match.</td></tr>`;
+}
+function cycle(id){const o=['Pending','Confirmed','Completed','Cancelled'];const b=BOOKINGS.find(x=>x.id===id);b.st=o[(o.indexOf(b.st)+1)%o.length];renderAll();toast(`${b.c} → ${b.st}`)}
+document.getElementById('q').oninput=renderBookings;
+const FEED=[['Walk-in','Classic Haircut · waiting','o'],['Payment','₹750 received via UPI','g'],['Review','★★★★★ “Best fade in town”','y'],['Booking','Online · Skin Fade 6:00 pm','b'],['Payment','₹500 received via Cash','g']];
+let fi=0;
+function pushFeed(){const [a,b,c]=FEED[fi++%FEED.length];const el=document.getElementById('feed');el.insertAdjacentHTML('afterbegin',`<div class="li"><div class="ico ${c}">${a[0]}</div><div class="t"><b>${a}</b><small>${b}</small></div><span class="sub">now</span></div>`);while(el.children.length>6)el.lastChild.remove()}
+for(let i=0;i<4;i++)pushFeed();setInterval(pushFeed,5000);
+
+/* ---------- barbers ---------- */
+function ring(p,c='#ff6a4d'){const r=40,L=2*Math.PI*r;return `<div class="ring"><svg width="96" height="96"><circle cx="48" cy="48" r="${r}" stroke="#dde8f3" stroke-width="9" fill="none"/><circle cx="48" cy="48" r="${r}" stroke="${c}" stroke-width="9" fill="none" stroke-linecap="round" stroke-dasharray="${L}" stroke-dashoffset="${L*(1-p/100)}" style="filter:drop-shadow(0 2px 3px rgba(229,72,77,.35))"/></svg><div class="lbl"><b>${p}%</b><small>target</small></div></div>`}
+document.getElementById('barbers').innerHTML=BARBERS.map(b=>`<div class="card lift barber"><div class="row"><div class="av" style="background:${col(b.n)};width:30px;height:30px;font-size:11px">${ini(b.n)}</div><span class="tag">★ ${b.rate}</span></div>${ring(b.pct)}<h4>${b.n}</h4><div class="meta">${b.r} · ${b.cuts} cuts</div><div class="row"><span class="mono">${inr(b.earn)}</span><button class="btn" style="padding:6px 12px;font-size:12px" onclick="toast('Schedule opened for ${b.n}')">Schedule</button></div></div>`).join('')
+ +`<div class="card add-card" onclick="toast('Invite sent to new barber')"><div class="plus">+</div><b>Add barber</b><span class="sub">Invite someone to your team</span></div>`;
+
+/* ---------- services ---------- */
+function renderServices(){
+  document.getElementById('services').innerHTML=SERVICES.map((s,i)=>`<div class="li"><div class="ico ${['o','b','g','y','p'][i%5]}">✂</div><div class="t"><b>${s.n}</b><small>${s.d} min · ${s.on?'Online booking on':'Hidden from online'}</small></div><b class="mono">${inr(s.p)}</b><button class="tog ${s.on?'on':''}" aria-label="Toggle ${s.n}" onclick="SERVICES[${i}].on=!SERVICES[${i}].on;renderServices()"></button></div>`).join('');
+  document.getElementById('svcOn').textContent=SERVICES.filter(s=>s.on).length+' live';
+}
+const SET=[['WhatsApp reminders','Send a reminder 1 hour before each booking',true],['Auto-confirm online','Confirm bookings without manual review',true],['Walk-in queue','Show live queue on the shop screen',false],['Loyalty points','1 point for every ₹10 spent',true],['Weekend surge pricing','+10% on Saturday & Sunday',false]];
+function renderSettings(){document.getElementById('settings').innerHTML=SET.map((s,i)=>`<div class="li"><div class="t"><b>${s[0]}</b><small>${s[1]}</small></div><button class="tog ${s[2]?'on':''}" aria-label="${s[0]}" onclick="SET[${i}][2]=!SET[${i}][2];renderSettings()"></button></div>`).join('')}
+
+/* ---------- customers ---------- */
+document.getElementById('cuStats').innerHTML=stat('◎','b','Total customers','1,284','6%')+stat('↻','g','Returning','72%','4%')+stat('+','o','New this month','96','11%')+stat('★','y','Loyalty members','248','9%');
+document.getElementById('cubody').innerHTML=CUSTOMERS.map(([n,p,v,l,f,pt])=>`<tr class="r"><td><div class="cust"><div class="av" style="background:${col(n)}">${ini(n)}</div>${n}</div></td><td class="mono">${p}</td><td>${v}</td><td>${l}</td><td>${f}</td><td><span class="tag">${pt} pts</span></td></tr>`).join('');
+
+/* ---------- reports ---------- */
+document.getElementById('rpStats').innerHTML=stat('₹','g','Revenue (6M)','₹20.8L','18%')+stat('✂','o','Total services','4,912','12%')+stat('◷','b','Avg. ticket','₹424','5%')+stat('✕','y','No-show rate','3.2%','0.6%',false);
+const MONTHS=[['Jun',298000],['Jul',312000],['Aug',341000],['Sep',336000],['Oct',369000],['Nov',384250]];
+function line(data){
+  const W=600,H=220,p=28,max=Math.max(...data.map(d=>d[1]))*1.1,min=Math.min(...data.map(d=>d[1]))*.85;
+  const pts=data.map((d,i)=>[p+i*(W-2*p)/(data.length-1),H-p-(d[1]-min)/(max-min)*(H-2*p)]);
+  const path=pts.map((q,i)=>(i?'L':'M')+q[0].toFixed(1)+' '+q[1].toFixed(1)).join(' ');
+  document.getElementById('line').innerHTML=`<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none"><defs><linearGradient id="lg" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#ff6a4d" stop-opacity=".28"/><stop offset="1" stop-color="#ff6a4d" stop-opacity="0"/></linearGradient></defs>
+  ${[0,1,2,3].map(i=>`<line x1="${p}" x2="${W-p}" y1="${p+i*(H-2*p)/3}" y2="${p+i*(H-2*p)/3}" stroke="#d6e3f0" stroke-dasharray="3 5"/>`).join('')}
+  <path d="${path} L${pts.at(-1)[0]} ${H-p} L${pts[0][0]} ${H-p}Z" fill="url(#lg)"/>
+  <path d="${path}" fill="none" stroke="#ff6a4d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  ${pts.map((q,i)=>`<circle cx="${q[0]}" cy="${q[1]}" r="5" fill="#fff" stroke="#ff6a4d" stroke-width="2.5"><title>${data[i][0]}: ${inr(data[i][1])}</title></circle><text x="${q[0]}" y="${H-6}" font-size="11" fill="#8299b4" text-anchor="middle">${data[i][0]}</text>`).join('')}</svg>`;
+}
+line(MONTHS);
+document.querySelectorAll('#range button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#range button').forEach(x=>x.classList.toggle('on',x===b));line(MONTHS.slice(-({'6M':6,'3M':3,'1M':2}[b.textContent])))});
+document.getElementById('mix').innerHTML=[['Haircuts',44,'#ff6a4d'],['Fades',22,'#2f80ed'],['Beard & shave',19,'#1fa971'],['Colour',9,'#7a5af8'],['Kids',6,'#e0a000']].map(([n,v,c])=>`<div><div class="row" style="font-size:13px;margin-bottom:6px"><b style="font-weight:600">${n}</b><span class="mono">${v}%</span></div><div class="progress"><i style="width:${v}%;background:${c}"></i></div></div>`).join('');
+
+/* ---------- modal ---------- */
+document.getElementById('svcSel').innerHTML=SERVICES.map(s=>`<option>${s.n}</option>`).join('');
+document.getElementById('barSel').innerHTML=BARBERS.map(b=>`<option>${b.n}</option>`).join('');
+function openModal(){document.getElementById('scrim').classList.add('on');setTimeout(()=>document.querySelector('[name=name]').focus(),50)}
+function closeModal(){document.getElementById('scrim').classList.remove('on')}
+document.getElementById('form').onsubmit=e=>{
+  e.preventDefault();const f=new FormData(e.target);
+  const s=SERVICES.find(x=>x.n===f.get('svc'));
+  BOOKINGS.push({id:BOOKINGS.length,c:f.get('name'),s:s.n,b:f.get('barber'),t:f.get('time'),a:s.p,st:'Confirmed'});
+  BOOKINGS.sort((a,b)=>a.t.localeCompare(b.t));
+  e.target.reset();closeModal();renderAll();toast('Booking saved');
+};
+document.getElementById('cmd').onkeydown=e=>{if(e.key==='Enter'&&e.target.value.trim()){toast('Got it: '+e.target.value.trim());e.target.value=''}};
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
+
+function exportCsv(){
+  const csv='Client,Service,Barber,Time,Amount,Status\n'+BOOKINGS.map(b=>[b.c,b.s,b.b,b.t,b.a,b.st].join(',')).join('\n');
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='blend-cutz-bookings.csv';a.click();
+}
+
+function renderAll(){renderOverview();renderBookings()}
+renderAll();renderServices();renderSettings();
+let start='overview';try{start=localStorage.getItem('bc-page')||start}catch(e){}
+go(PAGES.some(p=>p[0]===start)?start:'overview');
+</script>
+</body>
+</html>
