@@ -35,14 +35,14 @@
   const DPR_MAX = Math.min(devicePixelRatio || 1, touch ? 1.3 : 1.75);
   let dpr = DPR_MAX; renderer.setPixelRatio(dpr);
   renderer.outputEncoding = THREE.sRGBEncoding;
-  renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.0;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 0.82;
 
   const scene = new THREE.Scene();
-  scene.fog = new THREE.Fog(0x3b2b4c, 230, 720);
+  scene.fog = new THREE.Fog(0xc4d6e8, 320, 1150);
   const camera = new THREE.PerspectiveCamera(45, 1, 1, 1600);
-  scene.add(new THREE.HemisphereLight(0x8fa2ff, 0x2a1d1a, 0.7));
-  const sun = new THREE.DirectionalLight(0xffa86e, 1.4); sun.position.set(-200, 120, 80); scene.add(sun);
-  const fillL = new THREE.DirectionalLight(0x6f7cff, 0.3); fillL.position.set(150, 90, -120); scene.add(fillL);
+  scene.add(new THREE.HemisphereLight(0xd6e6ff, 0x5f6a45, 0.8));
+  const sun = new THREE.DirectionalLight(0xfff0d8, 1.55); sun.position.set(-160, 230, 120); scene.add(sun);
+  const fillL = new THREE.DirectionalLight(0xbcd2ff, 0.35); fillL.position.set(150, 90, -120); scene.add(fillL);
 
   const S = D.n * D.block, ROAD = D.road;
   let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
@@ -52,19 +52,20 @@
   const G = 2048, EXT = S + 30, WORLD = EXT * 2;
   const gc = document.createElement("canvas"); gc.width = gc.height = G; const g = gc.getContext("2d");
   const px = v => (v + EXT) / WORLD * G;
-  g.fillStyle = "#151920"; g.fillRect(0, 0, G, G);
+  g.fillStyle = "#6f8f4a"; g.fillRect(0, 0, G, G);
   const rectW = (x, z, w, d, c) => { g.fillStyle = c; g.fillRect(px(x - w / 2), px(z - d / 2), w / WORLD * G, d / WORLD * G); };
   for (let bx = -D.n; bx < D.n; bx++) for (let bz = -D.n; bz < D.n; bz++) {
     const cx = bx * D.block + 15, cz = bz * D.block + 15;
-    if (cx < -95 && cz < 0) for (let i = 0; i < 5; i++) rectW(cx, bz * D.block + 5 + i * 4.8, 24, 3.6, ["#24361f", "#2d4424", "#203019", "#35502a", "#283d22"][i]);
-    else if (cx > 15 && cz > 45) rectW(cx, cz, 24, 24, "#1c261b");
+    if (cx < -95 && cz < 0) for (let i = 0; i < 5; i++) rectW(cx, bz * D.block + 5 + i * 4.8, 24, 3.6, ["#8fae5a", "#a8b865", "#7c9c4c", "#c4b76a", "#93ad58"][i]);
+    else if (cx > 15 && cz > 45) rectW(cx, cz, 24, 24, "#6e9a48");
+    else if (!(cx < -95)) rectW(cx, cz, 24, 24, "#a7a693");
   }
-  D.parks.forEach(p => rectW(p[0], p[1], p[2], p[2], "#1d3020"));
-  D.plots.forEach(p => rectW(p[0], p[1], p[2], p[3], "#2c2620"));
+  D.parks.forEach(p => rectW(p[0], p[1], p[2], p[2], "#5f913f"));
+  D.plots.forEach(p => rectW(p[0], p[1], p[2], p[3], "#c2a47c"));
   for (let k = -D.n; k <= D.n; k++) {
-    const p = k * D.block; rectW(p, 0, ROAD, S * 2 + 40, "#0a0c10"); rectW(0, p, S * 2 + 40, ROAD, "#0a0c10");
+    const p = k * D.block; rectW(p, 0, ROAD, S * 2 + 40, "#45484e"); rectW(0, p, S * 2 + 40, ROAD, "#45484e");
   }
-  g.strokeStyle = "rgba(205,185,140,.55)"; g.lineWidth = 1.2; g.setLineDash([6, 8]);
+  g.strokeStyle = "rgba(255,255,255,.7)"; g.lineWidth = 1.2; g.setLineDash([6, 8]);
   for (let k = -D.n; k <= D.n; k++) {
     const p = px(k * D.block);
     g.beginPath(); g.moveTo(p, 0); g.lineTo(p, G); g.stroke();
@@ -73,7 +74,7 @@
   const gtex = new THREE.CanvasTexture(gc); gtex.encoding = THREE.sRGBEncoding; gtex.anisotropy = renderer.capabilities.getMaxAnisotropy();
   const ground = new THREE.Mesh(new THREE.PlaneGeometry(WORLD, WORLD), new THREE.MeshStandardMaterial({ map: gtex, roughness: .95 }));
   ground.rotation.x = -Math.PI / 2; scene.add(ground);
-  const outer = new THREE.Mesh(new THREE.PlaneGeometry(6000, 6000), new THREE.MeshStandardMaterial({ color: 0x151920, roughness: 1 }));
+  const outer = new THREE.Mesh(new THREE.PlaneGeometry(6000, 6000), new THREE.MeshStandardMaterial({ color: 0x6f8f4a, roughness: 1 }));
   outer.rotation.x = -Math.PI / 2; outer.position.y = -.05; scene.add(outer);
 
   /* ---------- buildings: one instanced mesh, windows drawn in the shader ---------- */
@@ -94,16 +95,16 @@
         "float aa = 1.0 - smoothstep(0.22, 0.55, max(fwidth(fc.x), fwidth(fc.y)));",
         "win = mix(wall * 0.3, win, aa); lit = mix(0.42, lit, aa);",
         "float near = 1.0 - smoothstep(uHLR * 0.55, uHLR, distance(vWP.xz, uHL.xz));",
-        "vec3 wcol = mix(vec3(1.0, .52, .2), vec3(1.0, .78, .45), h21(cell * 1.7 + 3.0));",
-        "diffuseColor.rgb = mix(diffuseColor.rgb * mix(0.4, 1.0, wall), vec3(.03, .04, .06), win);",
-        "totalEmissiveRadiance += win * lit * wcol * (1.05 + near * 1.3);"
+        "vec3 sky = mix(vec3(.16, .24, .34), vec3(.42, .55, .68), h21(cell * 1.7 + 3.0));",
+        "diffuseColor.rgb = mix(diffuseColor.rgb * mix(0.62, 1.0, wall), vec3(.05, .07, .1), win);",
+        "totalEmissiveRadiance += win * sky * (0.35 + lit * 0.25 + near * 0.25);"
       ].join("\n"));
   };
   const crowns = D.buildings.filter(b => b[5] === 0 && rnd() < .6);
   const bCount = D.buildings.length + crowns.length;
   const box = new THREE.BoxGeometry(1, 1, 1); box.translate(0, .5, 0);
   const bMesh = new THREE.InstancedMesh(box, bMat, bCount);
-  const tones = { 0: ["#3f4656", "#55483f", "#363c4a", "#5d5047"], 1: ["#6b5e51", "#77665a", "#57534f", "#7a6252", "#605848"], 2: ["#3d4b5c", "#465366", "#55535b"] };
+  const tones = { 0: ["#c4baa9", "#9fabba", "#d3c9b8", "#b09f8b", "#8f9cab"], 1: ["#dfd2bc", "#d1b48f", "#b97a58", "#e6dcca", "#c4ab88", "#a5603f"], 2: ["#8ea4ba", "#a9b6c4", "#c9c2b5"] };
   let bi = 0;
   D.buildings.forEach(([x, z, w, d, h, t]) => {
     dummy.position.set(x, 0, z); dummy.scale.set(w, h, d); dummy.updateMatrix(); bMesh.setMatrixAt(bi, dummy.matrix);
@@ -111,13 +112,13 @@
   });
   crowns.forEach(([x, z, w, d, h]) => {
     dummy.position.set(x, h, z); dummy.scale.set(w * .7, 3 + rnd() * 5, d * .7); dummy.updateMatrix(); bMesh.setMatrixAt(bi, dummy.matrix);
-    bMesh.setColorAt(bi++, col.set("#4b5263"));
+    bMesh.setColorAt(bi++, col.set("#cfc8bb"));
   });
   scene.add(bMesh);
 
   /* shop signs */
   const shops = D.buildings.filter(b => b[5] === 2);
-  const signMat = new THREE.MeshBasicMaterial({ color: 0xffc56e });
+  const signMat = new THREE.MeshBasicMaterial({ color: 0xd9a24a });
   const signs = new THREE.InstancedMesh(box, signMat, shops.length);
   shops.forEach(([x, z, w, d, h], i) => { dummy.position.set(x, h - 1.2, z + d / 2 + .1); dummy.scale.set(w * .8, .6, .15); dummy.updateMatrix(); signs.setMatrixAt(i, dummy.matrix); });
   scene.add(signs);
@@ -125,13 +126,13 @@
   /* ---------- villas + farmhouses ---------- */
   const V = D.villas, F = D.farmhouses;
   const vBody = new THREE.InstancedMesh(box, new THREE.MeshStandardMaterial({ roughness: .6 }), V.length * 2 + F.length);
-  const vSlab = new THREE.InstancedMesh(box, new THREE.MeshStandardMaterial({ color: 0x23252b, roughness: .7 }), V.length * 3 + F.length);
-  const vGlow = new THREE.InstancedMesh(box, new THREE.MeshBasicMaterial({ color: 0xffb46a }), V.length * 2);
-  const vPool = new THREE.InstancedMesh(box, new THREE.MeshBasicMaterial({ color: 0x3fd6ff }), V.length);
+  const vSlab = new THREE.InstancedMesh(box, new THREE.MeshStandardMaterial({ color: 0x8d8b88, roughness: .7 }), V.length * 3 + F.length);
+  const vGlow = new THREE.InstancedMesh(box, new THREE.MeshStandardMaterial({ color: 0x23384f, roughness: .15, metalness: .4 }), V.length * 2);
+  const vPool = new THREE.InstancedMesh(box, new THREE.MeshBasicMaterial({ color: 0x46c3ea }), V.length);
   const put = (mesh, i, x, y, z, sx, sy, sz, c) => { dummy.position.set(x, y, z); dummy.scale.set(sx, sy, sz); dummy.updateMatrix(); mesh.setMatrixAt(i, dummy.matrix); if (c) mesh.setColorAt(i, col.set(c)); };
   let a = 0, s = 0, gl = 0;
   V.forEach(([x, z, alt], i) => {
-    const w1 = alt ? "#3b3530" : "#e9e3d8", w2 = alt ? "#e9e3d8" : "#3b3530";
+    const w1 = alt ? "#8a5a3c" : "#f3eee6", w2 = alt ? "#f3eee6" : "#8a5a3c";
     put(vBody, a++, x - .6, .12, z - .6, 6.2, 2.6, 4.2, w1);
     put(vBody, a++, x + .4, 2.85, z - .8, 4.4, 2.3, 3.8, w2);
     put(vSlab, s++, x, 0, z, 10, .12, 6.6); put(vSlab, s++, x - .4, 2.72, z - .5, 7.2, .22, 5.2); put(vSlab, s++, x + .4, 5.15, z - .8, 5.2, .22, 4.6);
@@ -148,33 +149,26 @@
     for (let i = 0; i < 4; i++) { const p1 = c[i], p2 = c[(i + 1) % 4]; lp.push(p1[0], .15, p1[1], p2[0], .15, p2[1]); }
   });
   const lgeo = new THREE.BufferGeometry(); lgeo.setAttribute("position", new THREE.Float32BufferAttribute(lp, 3));
-  const plotMat = new THREE.LineBasicMaterial({ color: 0xf0c36e, transparent: true, opacity: .5 });
+  const plotMat = new THREE.LineBasicMaterial({ color: 0xffffff, transparent: true, opacity: .6 });
   scene.add(new THREE.LineSegments(lgeo, plotMat));
 
-  /* ---------- trees ---------- */
-  const cone = new THREE.ConeGeometry(1.1, 3.4, 6); cone.translate(0, 2.1, 0);
-  const trees = new THREE.InstancedMesh(cone, new THREE.MeshStandardMaterial({ roughness: .9 }), D.trees.length);
-  D.trees.forEach(([x, z, sc], i) => { put(trees, i, x, 0, z, sc, sc * (.9 + rnd() * .4), sc, ["#2c4a34", "#355a3a", "#26402d"][i % 3]); });
-  scene.add(trees);
-
-  /* ---------- street lights: soft glowing points ---------- */
-  const sc = document.createElement("canvas"); sc.width = sc.height = 64; const sg = sc.getContext("2d");
-  const grd = sg.createRadialGradient(32, 32, 0, 32, 32, 32); grd.addColorStop(0, "rgba(255,230,180,1)"); grd.addColorStop(.25, "rgba(255,180,100,.6)"); grd.addColorStop(1, "rgba(255,150,80,0)");
-  sg.fillStyle = grd; sg.fillRect(0, 0, 64, 64);
-  const lampPos = [];
-  for (let k = -D.n; k <= D.n; k++) { const p = k * D.block;
-    for (let t = -S; t < S; t += 10) { if (t % 30 === 0) continue; for (const sd of [-1, 1]) { lampPos.push(p + sd * (ROAD / 2 - .4), 4.2, t, t, 4.2, p + sd * (ROAD / 2 - .4)); } } }
-  const lampGeo = new THREE.BufferGeometry(); lampGeo.setAttribute("position", new THREE.Float32BufferAttribute(lampPos, 3));
-  scene.add(new THREE.Points(lampGeo, new THREE.PointsMaterial({ size: 3.2, map: new THREE.CanvasTexture(sc), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, color: 0xffc890 })));
+  /* ---------- trees: round canopies on trunks ---------- */
+  const canopyG = new THREE.IcosahedronGeometry(2.1, 1); canopyG.scale(1, 1.15, 1); canopyG.translate(0, 3.4, 0);
+  const trunkG = new THREE.CylinderGeometry(.22, .3, 2.2, 5); trunkG.translate(0, 1.1, 0);
+  const trees = new THREE.InstancedMesh(canopyG, new THREE.MeshStandardMaterial({ roughness: .85, flatShading: true }), D.trees.length);
+  const trunks = new THREE.InstancedMesh(trunkG, new THREE.MeshStandardMaterial({ color: 0x6b4a2f, roughness: .9 }), D.trees.length);
+  D.trees.forEach(([x, z, sc], i) => { const hy = sc * (.9 + rnd() * .3);
+    put(trees, i, x, 0, z, sc, hy, sc, ["#4f7d3a", "#5d8f43", "#41703a", "#6a9a4a"][i % 4]); put(trunks, i, x, 0, z, sc, hy, sc); });
+  scene.add(trees, trunks);
 
   /* ---------- traffic ---------- */
   const CARS = touch ? 140 : 220;
-  const carMesh = new THREE.InstancedMesh(new THREE.BoxGeometry(1.8, .6, .9), new THREE.MeshBasicMaterial(), CARS);
+  const carMesh = new THREE.InstancedMesh(new THREE.BoxGeometry(2, .8, 1), new THREE.MeshStandardMaterial({ roughness: .35, metalness: .4 }), CARS);
   const cars = [];
   for (let i = 0; i < CARS; i++) {
     const k = Math.floor(rnd() * (D.n * 2 + 1)) - D.n, alongX = rnd() < .5, dir = rnd() < .5 ? 1 : -1;
     cars.push({ p: k * D.block, alongX, dir, off: rnd() * S * 2, speed: 7 + rnd() * 6 });
-    carMesh.setColorAt(i, col.set(dir > 0 ? "#fff1cf" : "#ff5a46"));
+    carMesh.setColorAt(i, col.set(["#f2f2f2", "#c9ccd1", "#b3261e", "#2b4c7e", "#1d1d1f", "#f2f2f2"][i % 6]));
   }
   scene.add(carMesh);
   const moveCars = (t) => {
@@ -244,8 +238,8 @@
     curPos.lerp(desPos, k); curTgt.lerp(desTgt, k);
     camera.position.set(curPos.x + mx * 6, curPos.y - my * 4, curPos.z); camera.lookAt(curTgt);
     const near = n => Math.max(0, 1 - Math.abs(P - n) * 1.4);
-    plotMat.opacity = .35 + near(1) * .6;
-    signMat.color.setHSL(.1, .9, .6 + near(4) * .2);
+    plotMat.opacity = .45 + near(1) * .55;
+    signMat.color.setHSL(.1, .75, .5 + near(4) * .15);
     pin.position.y = oh + 9 + Math.sin(t * 2) * .8; pin.rotation.y = t * .8;
     const rp = (t * .6) % 1; ring.scale.setScalar(1 + rp * 2.5 + near(5)); ring.material.opacity = (1 - rp) * (.45 + near(5) * .5);
     if (!reduce) moveCars(t);
