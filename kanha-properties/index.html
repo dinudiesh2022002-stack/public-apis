@@ -1,0 +1,652 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kanha Properties | Real Estate in Sri Ganganagar</title>
+<meta name="description" content="Kanha Properties, Ridhi Sidhi Enclave, Sri Ganganagar. Residential plots, houses, flats, farmhouses, showrooms and warehouses to buy, sell or rent. Trusted since 2012.">
+<meta name="theme-color" content="#14120f">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://images.unsplash.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#f5f1ea; --bg-2:#ece6dc; --surface:#ffffff; --ink:#1b1916; --ink-2:#4a453e; --muted:#7b746a;
+    --line:rgba(27,25,22,.12); --accent:#9a7546; --accent-ink:#ffffff; --dark:#14120f; --dark-2:#1f1c18;
+    --serif:"Cormorant Garamond", Georgia, serif; --sans:"Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --radius:18px; --gutter:20px; --max:1200px; --nav-h:64px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+  img{display:block;max-width:100%;height:auto}
+  a{color:inherit;text-decoration:none}
+  button,input,select,textarea{font:inherit;color:inherit}
+  .wrap{width:100%;max-width:var(--max);margin:0 auto;padding:0 var(--gutter)}
+  .eyebrow{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);font-weight:600}
+  h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.05;letter-spacing:-.01em}
+  h2{font-size:clamp(36px,8.5vw,64px)}
+  h3{font-size:clamp(26px,6vw,34px)}
+  .lead{color:var(--ink-2);font-size:17px;max-width:560px}
+  section{padding:80px 0}
+  section[id]{scroll-margin-top:calc(var(--nav-h) - 1px)}
+  @media (max-width:359px){.hero-actions{grid-template-columns:1fr}.logo b{font-size:23px}.logo small{letter-spacing:.14em}}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 24px;border-radius:999px;font-weight:600;font-size:15px;border:1px solid transparent;cursor:pointer;transition:transform .2s ease, background .2s ease, color .2s ease;-webkit-tap-highlight-color:transparent}
+  .btn:active{transform:scale(.97)}
+  .btn-primary{background:var(--ink);color:#fff}
+  .btn-primary:hover{background:var(--accent)}
+  .btn-light{background:#fff;color:var(--ink)}
+  .btn-ghost{border-color:rgba(255,255,255,.55);color:#fff;background:rgba(255,255,255,.08);backdrop-filter:blur(6px)}
+  .btn svg{width:18px;height:18px}
+
+  /* ---------- NAV ---------- */
+  .nav{position:fixed;inset:0 0 auto 0;z-index:50;height:var(--nav-h);display:flex;align-items:center;transition:background .3s ease, box-shadow .3s ease, color .3s ease;color:#fff;padding-top:env(safe-area-inset-top)}
+  .nav.scrolled{background:rgba(245,241,234,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);color:var(--ink);box-shadow:0 1px 0 var(--line)}
+  .nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px}
+  .logo{display:flex;flex-direction:column;line-height:1}
+  .logo b{font-family:var(--serif);font-size:26px;font-weight:600;letter-spacing:.01em}
+  .logo small{font-size:9.5px;letter-spacing:.24em;white-space:nowrap;text-transform:uppercase;opacity:.75;margin-top:4px}
+  .nav-links{display:none;gap:32px;font-size:14px;font-weight:500}
+  .nav-links a{opacity:.85;transition:opacity .2s}
+  .nav-links a:hover{opacity:1}
+  .nav-cta{display:none}
+  .burger{width:44px;height:44px;border:0;background:transparent;display:grid;place-items:center;cursor:pointer}
+  .burger span{display:block;width:22px;height:1.5px;background:currentColor;position:relative;transition:transform .3s}
+  .burger span::before,.burger span::after{content:"";position:absolute;left:0;width:22px;height:1.5px;background:currentColor;transition:transform .3s, top .3s}
+  .burger span::before{top:-7px}.burger span::after{top:7px}
+  body.menu-open .burger span{background:transparent}
+  body.menu-open .burger span::before{top:0;transform:rotate(45deg)}
+  body.menu-open .burger span::after{top:0;transform:rotate(-45deg)}
+  .menu{position:fixed;inset:0;z-index:45;background:var(--dark);color:#fff;display:flex;flex-direction:column;justify-content:center;padding:var(--nav-h) 28px 40px;opacity:0;visibility:hidden;transition:opacity .35s ease, visibility .35s}
+  body.menu-open .menu{opacity:1;visibility:visible}
+  body.menu-open .nav{color:#fff;background:transparent;box-shadow:none}
+  .menu a{font-family:var(--serif);font-size:42px;line-height:1.25;opacity:0;transform:translateY(16px);transition:opacity .4s ease, transform .4s ease}
+  body.menu-open .menu a{opacity:1;transform:none}
+  body.menu-open .menu a:nth-child(2){transition-delay:.05s}
+  body.menu-open .menu a:nth-child(3){transition-delay:.1s}
+  body.menu-open .menu a:nth-child(4){transition-delay:.15s}
+  body.menu-open .menu a:nth-child(5){transition-delay:.2s}
+  .menu .menu-foot{margin-top:40px;font-size:14px;color:rgba(255,255,255,.6)}
+
+  /* ---------- HERO ---------- */
+  .hero{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;color:#fff;overflow:hidden;padding:calc(var(--nav-h) + 28px + env(safe-area-inset-top)) 0 0}
+  .hero-media{position:absolute;inset:0}
+  .hero-media img{width:100%;height:100%;object-fit:cover;transform:scale(1.08);animation:heroZoom 14s ease-out forwards}
+  @keyframes heroZoom{to{transform:scale(1)}}
+  .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.45) 0%,rgba(0,0,0,.05) 30%,rgba(0,0,0,.25) 55%,rgba(0,0,0,.82) 100%)}
+  .hero-content{position:relative;z-index:2;padding-bottom:28px}
+  .hero .eyebrow{color:#e8d6b8}
+  @media (max-height:700px) and (max-width:699px){.hero-eyebrow{display:none}.hero p{font-size:15px}}
+  .hero h1{font-size:clamp(40px,10.6vw,96px);margin:14px 0 16px;max-width:900px}
+  .hero h1 em{font-style:italic;color:#ecd9b9}
+  .hero p{max-width:520px;color:rgba(255,255,255,.85);font-size:16px}
+  .hero-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:24px}
+  .hero-actions .btn{padding:0 14px}
+  .search{position:relative;z-index:2;margin:0 var(--gutter) calc(20px + env(safe-area-inset-bottom));background:rgba(255,255,255,.96);color:var(--ink);border-radius:var(--radius);padding:14px;display:grid;grid-template-columns:1fr 1fr;gap:10px;box-shadow:0 20px 50px rgba(0,0,0,.25)}
+  .field{display:flex;flex-direction:column;gap:2px;padding:6px 10px;border-radius:12px;background:var(--bg)}
+  .field label{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:600}
+  .field select{border:0;background:transparent;font-weight:500;font-size:15px;padding:2px 0;outline:none;appearance:none;-webkit-appearance:none;cursor:pointer}
+  .search .btn{grid-column:1 / -1}
+
+  /* ---------- STATS ---------- */
+  .stats{padding:56px 0;border-bottom:1px solid var(--line)}
+  .stats-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px 16px}
+  .stat b{display:block;font-family:var(--serif);font-size:48px;font-weight:500;line-height:1}
+  .stat span{font-size:13px;color:var(--muted)}
+
+  /* ---------- INTRO ---------- */
+  .intro-grid{display:grid;gap:36px}
+  .intro h2 em{font-style:italic;color:var(--accent)}
+  .intro-img{border-radius:var(--radius);overflow:hidden;aspect-ratio:4/5}
+  .intro-img img{width:100%;height:100%;object-fit:cover}
+  .checks{list-style:none;display:grid;gap:14px;margin-top:28px}
+  .checks li{display:flex;gap:12px;align-items:flex-start;color:var(--ink-2)}
+  .checks svg{flex:none;width:22px;height:22px;color:var(--accent);margin-top:1px}
+
+  /* ---------- PROPERTY TYPES (horizontal scroll on mobile) ---------- */
+  .types{background:var(--bg-2)}
+  .section-head{display:flex;flex-direction:column;gap:14px;margin-bottom:36px}
+  .rail{display:grid;grid-auto-flow:column;grid-auto-columns:78%;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 var(--gutter) 8px;margin:0 calc(var(--gutter) * -1);scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+  .rail::-webkit-scrollbar{display:none}
+  .card{scroll-snap-align:start;position:relative;border-radius:var(--radius);overflow:hidden;aspect-ratio:3/4;color:#fff;background:#222;isolation:isolate}
+  .card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s ease;z-index:-2}
+  .card::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 40%,rgba(0,0,0,.78));z-index:-1}
+  .card:hover img{transform:scale(1.06)}
+  .card .tag{position:absolute;top:14px;left:14px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;background:rgba(255,255,255,.92);color:var(--ink);padding:6px 10px;border-radius:999px;font-weight:600}
+  .card .body{position:absolute;left:18px;right:18px;bottom:18px}
+  .card h3{font-size:30px}
+  .card p{font-size:14px;color:rgba(255,255,255,.82);margin-top:4px}
+  .rail-hint{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted);margin-top:16px}
+
+  /* ---------- SHOWCASE ---------- */
+  .showcase{padding:0;position:relative;color:#fff;min-height:88svh;display:flex;align-items:flex-end;overflow:hidden}
+  .showcase img{position:absolute;inset:0;width:100%;height:115%;object-fit:cover;will-change:transform}
+  .showcase::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.1) 30%,rgba(0,0,0,.8))}
+  .showcase .wrap{position:relative;z-index:2;padding-top:80px;padding-bottom:56px}
+  .showcase .eyebrow{color:#ecd9b9}
+  .showcase h2{font-size:clamp(48px,13vw,110px);margin:10px 0 14px}
+  .showcase p{max-width:480px;color:rgba(255,255,255,.85)}
+  .showcase .btn{margin-top:24px}
+
+  /* ---------- SERVICES (sticky stacked cards) ---------- */
+  .stack{display:grid;gap:18px;margin-top:8px}
+  .stack-card{position:sticky;top:calc(var(--nav-h) + 16px);background:var(--surface);border-radius:var(--radius);padding:28px 24px;box-shadow:0 -10px 30px rgba(0,0,0,.06), 0 1px 0 var(--line);display:grid;gap:20px;min-height:260px}
+  .stack-card:nth-child(2){top:calc(var(--nav-h) + 30px)}
+  .stack-card:nth-child(3){top:calc(var(--nav-h) + 44px)}
+  .stack-card:nth-child(4){top:calc(var(--nav-h) + 58px)}
+  .stack-card .num{font-family:var(--serif);font-size:15px;color:var(--accent);font-style:italic}
+  .stack-card h3{margin:6px 0 10px}
+  .stack-card p{color:var(--ink-2);font-size:15px}
+  .stack-card .thumb{border-radius:12px;overflow:hidden;aspect-ratio:16/10}
+  .stack-card .thumb img{width:100%;height:100%;object-fit:cover}
+
+  /* ---------- RATING / TRUST ---------- */
+  .trust{background:var(--dark);color:#fff;text-align:center}
+  .stars{display:flex;justify-content:center;gap:6px;color:#e2b864;margin-bottom:18px}
+  .stars svg{width:26px;height:26px}
+  .trust .big{font-family:var(--serif);font-size:clamp(80px,22vw,150px);line-height:.9}
+  .trust p{color:rgba(255,255,255,.7);max-width:520px;margin:16px auto 0}
+  .trust .btn{margin-top:28px}
+  .trust-row{display:grid;grid-template-columns:1fr;gap:12px;margin-top:48px;text-align:left}
+  .trust-item{border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:18px 20px;display:flex;gap:14px;align-items:center}
+  .trust-item svg{flex:none;width:26px;height:26px;color:#e2b864}
+  .trust-item b{display:block;font-weight:600}
+  .trust-item span{font-size:14px;color:rgba(255,255,255,.65)}
+
+  /* ---------- GALLERY ---------- */
+  .gallery-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .gallery-grid figure{border-radius:14px;overflow:hidden;aspect-ratio:1}
+  .gallery-grid figure.tall{grid-row:span 2;aspect-ratio:auto}
+  .gallery-grid img{width:100%;height:100%;object-fit:cover;transition:transform .8s ease}
+  .gallery-grid figure:hover img{transform:scale(1.05)}
+
+  /* ---------- LOCATION ---------- */
+  .loc-grid{display:grid;gap:24px}
+  .map{border-radius:var(--radius);overflow:hidden;aspect-ratio:4/3;background:var(--bg-2);border:1px solid var(--line)}
+  .map iframe{width:100%;height:100%;border:0;filter:grayscale(.35) contrast(1.05)}
+  .addr{background:var(--surface);border-radius:var(--radius);padding:26px 22px;display:grid;gap:18px;border:1px solid var(--line)}
+  .addr-row{display:flex;gap:14px}
+  .addr-row svg{flex:none;width:22px;height:22px;color:var(--accent);margin-top:2px}
+  .addr-row b{display:block;font-weight:600;font-size:14px;letter-spacing:.04em}
+  .addr-row span{color:var(--ink-2);font-size:15px}
+  .addr .btns{display:grid;gap:10px;margin-top:6px}
+
+  /* ---------- ENQUIRY ---------- */
+  .enquire{background:var(--bg-2)}
+  .form{background:var(--surface);border-radius:var(--radius);padding:24px 20px;display:grid;gap:14px;margin-top:32px;box-shadow:0 20px 50px rgba(27,25,22,.06)}
+  .form .row{display:grid;gap:14px}
+  .input{display:flex;flex-direction:column;gap:6px}
+  .input label{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+  .input input,.input select,.input textarea{width:100%;min-height:50px;border:1px solid var(--line);border-radius:12px;background:var(--bg);padding:12px 14px;font-size:16px;outline:none;transition:border-color .2s, background .2s}
+  .input textarea{min-height:100px;resize:vertical}
+  .input input:focus,.input select:focus,.input textarea:focus{border-color:var(--accent);background:#fff}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chips{position:relative}
+  .chips input{position:absolute;opacity:0;pointer-events:none;width:1px;height:1px;min-height:0;padding:0;border:0;left:0;top:0}
+  .chips label{cursor:pointer;border:1px solid var(--line);border-radius:999px;padding:10px 16px;font-size:14px;font-weight:500;text-transform:none;letter-spacing:0;color:var(--ink);background:var(--bg);transition:all .2s;min-height:44px;display:inline-flex;align-items:center}
+  .chips input:checked + label{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .chips input:focus-visible + label{outline:2px solid var(--accent);outline-offset:2px}
+  .form-note{font-size:13px;color:var(--muted);text-align:center}
+
+  /* ---------- FOOTER ---------- */
+  footer{background:var(--dark);color:rgba(255,255,255,.75);padding:64px 0 calc(110px + env(safe-area-inset-bottom))}
+  .foot-brand .logo b{font-size:34px;color:#fff}
+  .foot-brand p{margin-top:14px;max-width:380px;font-size:15px}
+  .foot-grid{display:grid;grid-template-columns:1fr 1fr;gap:32px 20px;margin-top:44px}
+  .foot-grid h4{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#fff;margin-bottom:14px;font-weight:600}
+  .foot-grid a,.foot-grid span{display:block;font-size:15px;padding:4px 0}
+  .foot-grid a:hover{color:#fff}
+  .foot-bottom{border-top:1px solid rgba(255,255,255,.1);margin-top:44px;padding-top:24px;font-size:13px;display:flex;flex-direction:column;gap:6px}
+
+  /* ---------- MOBILE ACTION BAR ---------- */
+  .actionbar{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:40;display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:8px;background:rgba(20,18,15,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-radius:999px;box-shadow:0 12px 40px rgba(0,0,0,.3);transform:translateY(140%);transition:transform .4s cubic-bezier(.2,.8,.2,1)}
+  .actionbar.show{transform:none}
+  .actionbar a{min-height:48px;border-radius:999px;display:flex;align-items:center;justify-content:center;gap:8px;font-weight:600;font-size:15px;color:#fff}
+  .actionbar .wa{background:#1fa855}
+  .actionbar .call{background:rgba(255,255,255,.1)}
+  .actionbar svg{width:20px;height:20px}
+
+  /* ---------- REVEAL ANIMATION ---------- */
+  .reveal{opacity:0;transform:translateY(28px);transition:opacity .9s cubic-bezier(.2,.7,.2,1), transform .9s cubic-bezier(.2,.7,.2,1)}
+  .reveal.in{opacity:1;transform:none}
+  .reveal.d1{transition-delay:.08s}.reveal.d2{transition-delay:.16s}.reveal.d3{transition-delay:.24s}
+
+  /* ---------- TABLET / DESKTOP ---------- */
+  @media (min-width:700px){
+    :root{--gutter:32px}
+    section{padding:110px 0}
+    .stats-grid{grid-template-columns:repeat(4,1fr)}
+    .rail{grid-auto-columns:42%}
+    .gallery-grid{grid-template-columns:repeat(3,1fr)}
+    .form .row{grid-template-columns:1fr 1fr}
+    .trust-row{grid-template-columns:repeat(3,1fr)}
+    .addr .btns{grid-template-columns:1fr 1fr}
+    .foot-grid{grid-template-columns:repeat(3,1fr)}
+    .search{grid-template-columns:1fr 1fr auto;max-width:var(--max);margin-left:auto;margin-right:auto;width:calc(100% - 2 * var(--gutter))}
+    .search .btn{grid-column:auto}
+    .hero-actions{display:flex}
+  }
+  @media (min-width:1024px){
+    :root{--nav-h:76px}
+    .nav-links{display:flex}
+    .nav-cta{display:inline-flex}
+    .burger,.menu{display:none}
+    .hero-content{padding-bottom:40px}
+    .intro-grid{grid-template-columns:1.05fr 1fr;align-items:center;gap:80px}
+    .section-head{flex-direction:row;justify-content:space-between;align-items:flex-end}
+    .rail{grid-auto-flow:row;grid-template-columns:repeat(3,1fr);grid-auto-columns:auto;overflow:visible;margin:0;padding:0}
+    .rail-hint{display:none}
+    .stack-card{grid-template-columns:1fr 1.1fr;align-items:center;padding:40px;gap:48px;min-height:340px}
+    .loc-grid{grid-template-columns:1.4fr 1fr}
+    .map{aspect-ratio:auto;min-height:440px}
+    .form{padding:36px}
+    .actionbar{display:none}
+    footer{padding-bottom:48px}
+    .foot-top{display:grid;grid-template-columns:1fr 1.4fr;gap:60px}
+    .foot-grid{margin-top:0}
+    .foot-bottom{flex-direction:row;justify-content:space-between}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+    .reveal{opacity:1;transform:none}
+  }
+</style>
+</head>
+<body>
+
+<!-- ======= NAV ======= -->
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a href="#top" class="logo" aria-label="Kanha Properties home"><b>Kanha Properties</b><small>Sri Ganganagar · Since 2012</small></a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="#properties">Properties</a>
+      <a href="#services">Services</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#location">Location</a>
+    </nav>
+    <a href="#enquire" class="btn btn-light nav-cta">Enquire Now</a>
+    <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><span></span></button>
+  </div>
+</header>
+
+<div class="menu" id="menu" aria-hidden="true">
+  <a href="#properties">Properties</a>
+  <a href="#services">Services</a>
+  <a href="#gallery">Gallery</a>
+  <a href="#location">Location</a>
+  <a href="#enquire">Enquire</a>
+  <div class="menu-foot">RT 4, Ridhi Sidhi Enclave, Sri Ganganagar</div>
+</div>
+
+<main id="top">
+
+<!-- ======= HERO ======= -->
+<section class="hero">
+  <div class="hero-media">
+    <picture>
+      <source media="(min-width:900px)" srcset="https://images.unsplash.com/photo-1653502626104-2b6effaa58ca?auto=format&fit=crop&w=2000&q=70">
+      <img src="https://images.unsplash.com/photo-1657346088167-b982455bf29a?auto=format&fit=crop&w=900&q=70" alt="Modern home at dusk" fetchpriority="high">
+    </picture>
+  </div>
+  <div class="wrap hero-content">
+    <div class="eyebrow reveal hero-eyebrow">Real Estate · Sri Ganganagar</div>
+    <h1 class="reveal d1">In a city that keeps growing, find <em>your place</em> to belong.</h1>
+    <p class="reveal d2">Residential plots, homes, flats, farmhouses and commercial spaces. Buy, sell or rent with a local team Sri Ganganagar has trusted since 2012.</p>
+    <div class="hero-actions reveal d3">
+      <a href="#properties" class="btn btn-light">Explore Properties</a>
+      <a href="#" class="btn btn-ghost js-wa" data-msg="Namaste Kanha Properties, mujhe property ke baare me jaankari chahiye.">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.3.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l2 .9c.3.1.5.2.5.3.1.2.1.7-.1 1.1Z"/></svg>
+        WhatsApp Us
+      </a>
+    </div>
+  </div>
+  <form class="search reveal d3" id="quickSearch" aria-label="Quick property search">
+    <div class="field">
+      <label for="qType">Looking for</label>
+      <select id="qType">
+        <option>Residential Plot</option><option>Independent House</option><option>Flat</option><option>Farmhouse</option><option>Showroom / Shop</option><option>Warehouse</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="qDeal">I want to</label>
+      <select id="qDeal"><option>Buy</option><option>Sell</option><option>Rent</option></select>
+    </div>
+    <button class="btn btn-primary" type="submit">Find on WhatsApp</button>
+  </form>
+</section>
+
+<!-- ======= STATS ======= -->
+<div class="stats">
+  <div class="wrap stats-grid">
+    <div class="stat reveal"><b data-count="2012">2012</b><span>Serving since</span></div>
+    <div class="stat reveal d1"><b>4.8<small style="font-size:24px">★</small></b><span>Customer rating</span></div>
+    <div class="stat reveal d2"><b data-count="83">83</b><span>Ratings on Justdial</span></div>
+    <div class="stat reveal d3"><b>6+</b><span>Property categories</span></div>
+  </div>
+</div>
+
+<!-- ======= INTRO ======= -->
+<section class="intro">
+  <div class="wrap intro-grid">
+    <div>
+      <div class="eyebrow reveal">About us</div>
+      <h2 class="reveal d1" style="margin:14px 0 20px">Local roots. <em>Honest</em> advice. The right property.</h2>
+      <p class="lead reveal d2">Kanha Properties is a real estate consultancy at Ridhi Sidhi Enclave, opposite Ridhi Sidhi Mall. For over a decade we have helped families and businesses in Sri Ganganagar find, sell and rent property, from a first plot to a full commercial space.</p>
+      <ul class="checks">
+        <li class="reveal d1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m8 12 3 3 5-6"/></svg>Deep knowledge of Sri Ganganagar colonies and markets</li>
+        <li class="reveal d2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m8 12 3 3 5-6"/></svg>Residential and commercial, to buy, sell or rent</li>
+        <li class="reveal d3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m8 12 3 3 5-6"/></svg>Property valuation to help you price it right</li>
+      </ul>
+    </div>
+    <div class="intro-img reveal d2">
+      <img loading="lazy" src="https://images.unsplash.com/photo-1724582586458-a51791349977?auto=format&fit=crop&w=900&q=70" alt="Bright modern living room">
+    </div>
+  </div>
+</section>
+
+<!-- ======= PROPERTY TYPES ======= -->
+<section class="types" id="properties">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <div class="eyebrow reveal">What we deal in</div>
+        <h2 class="reveal d1" style="margin-top:12px">Properties for every need</h2>
+      </div>
+      <p class="lead reveal d2">Tell us what you need and your budget. We will shortlist options and arrange site visits.</p>
+    </div>
+    <div class="rail">
+      <a href="#enquire" class="card reveal" data-type="Residential Plot"><img loading="lazy" src="https://images.unsplash.com/photo-1622300650085-75a45d99a256?auto=format&fit=crop&w=800&q=70" alt="Open land under blue sky"><span class="tag">Buy · Sell</span><div class="body"><h3>Residential Plots</h3><p>Plots in established and upcoming colonies</p></div></a>
+      <a href="#enquire" class="card reveal d1" data-type="Independent House"><img loading="lazy" src="https://images.unsplash.com/photo-1766603636483-84b2a2b8ee89?auto=format&fit=crop&w=800&q=70" alt="Modern independent house"><span class="tag">Buy · Sell · Rent</span><div class="body"><h3>Independent Houses</h3><p>Ready-to-move family homes and kothis</p></div></a>
+      <a href="#enquire" class="card reveal d2" data-type="Flat"><img loading="lazy" src="https://images.unsplash.com/photo-1632398461186-37c76a70062f?auto=format&fit=crop&w=800&q=70" alt="Apartment buildings"><span class="tag">Buy · Rent</span><div class="body"><h3>Flats</h3><p>Apartments for families and working professionals</p></div></a>
+      <a href="#enquire" class="card reveal" data-type="Farmhouse"><img loading="lazy" src="https://images.unsplash.com/photo-1658568494930-ced18b37e5e4?auto=format&fit=crop&w=800&q=70" alt="House surrounded by green fields"><span class="tag">Buy · Sell</span><div class="body"><h3>Farmhouses</h3><p>Green, open spaces just outside the city</p></div></a>
+      <a href="#enquire" class="card reveal d1" data-type="Showroom / Shop"><img loading="lazy" src="https://images.unsplash.com/photo-1763971052610-de1850d1a6d5?auto=format&fit=crop&w=800&q=70" alt="Commercial building with glass front"><span class="tag">Buy · Rent · Lease</span><div class="body"><h3>Showrooms &amp; Shops</h3><p>High-visibility commercial spaces</p></div></a>
+      <a href="#enquire" class="card reveal d2" data-type="Warehouse"><img loading="lazy" src="https://images.unsplash.com/photo-1630060041646-3ba002aa7d37?auto=format&fit=crop&w=800&q=70" alt="Large commercial building"><span class="tag">Rent · Lease</span><div class="body"><h3>Warehouses</h3><p>Storage and godown space for your business</p></div></a>
+    </div>
+    <div class="rail-hint"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>Swipe to see more</div>
+  </div>
+</section>
+
+<!-- ======= SHOWCASE ======= -->
+<section class="showcase">
+  <img class="parallax" loading="lazy" src="https://images.unsplash.com/photo-1660361339436-ddd4b85372da?auto=format&fit=crop&w=1600&q=70" alt="White modern villa">
+  <div class="wrap">
+    <div class="eyebrow reveal">Homes</div>
+    <h2 class="reveal d1">Live where<br>you belong.</h2>
+    <p class="reveal d2">From compact family homes to spacious villas, we match you with homes that fit your life and your budget.</p>
+    <a href="#enquire" class="btn btn-light reveal d3">Find my home</a>
+  </div>
+</section>
+
+<!-- ======= SERVICES ======= -->
+<section id="services">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <div class="eyebrow reveal">Our services</div>
+        <h2 class="reveal d1" style="margin-top:12px">How we help you</h2>
+      </div>
+      <p class="lead reveal d2">One trusted partner for every step of your property journey.</p>
+    </div>
+    <div class="stack">
+      <article class="stack-card">
+        <div><div class="num">01</div><h3>Buy a property</h3><p>Share your requirement and budget. We shortlist the right plots, homes or shops and take you on site visits.</p></div>
+        <div class="thumb"><img loading="lazy" src="https://images.unsplash.com/photo-1564078516393-cf04bd966897?auto=format&fit=crop&w=900&q=70" alt="Living room by a window"></div>
+      </article>
+      <article class="stack-card">
+        <div><div class="num">02</div><h3>Sell your property</h3><p>We bring genuine buyers to your plot, house or commercial space and help you close the deal smoothly.</p></div>
+        <div class="thumb"><img loading="lazy" src="https://images.unsplash.com/photo-1653502626104-2b6effaa58ca?auto=format&fit=crop&w=900&q=70" alt="Modern villa exterior"></div>
+      </article>
+      <article class="stack-card">
+        <div><div class="num">03</div><h3>Rent &amp; lease</h3><p>Houses, flats, showrooms and warehouses on rent. We connect owners with reliable tenants.</p></div>
+        <div class="thumb"><img loading="lazy" src="https://images.unsplash.com/photo-1663985139222-6af2f8646104?auto=format&fit=crop&w=900&q=70" alt="Apartment tower"></div>
+      </article>
+      <article class="stack-card">
+        <div><div class="num">04</div><h3>Property valuation</h3><p>Know the fair market value of your property before you buy or sell, based on local market knowledge.</p></div>
+        <div class="thumb"><img loading="lazy" src="https://images.unsplash.com/photo-1705321963943-de94bb3f0dd3?auto=format&fit=crop&w=900&q=70" alt="Modern living room interior"></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ======= TRUST ======= -->
+<section class="trust">
+  <div class="wrap">
+    <div class="stars reveal" aria-label="4.8 out of 5 stars">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3 6.9 7.5.6-5.7 4.9 1.8 7.3L12 17.8 5.4 21.7l1.8-7.3L1.5 9.5 9 8.9Z"/></svg>
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3 6.9 7.5.6-5.7 4.9 1.8 7.3L12 17.8 5.4 21.7l1.8-7.3L1.5 9.5 9 8.9Z"/></svg>
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3 6.9 7.5.6-5.7 4.9 1.8 7.3L12 17.8 5.4 21.7l1.8-7.3L1.5 9.5 9 8.9Z"/></svg>
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3 6.9 7.5.6-5.7 4.9 1.8 7.3L12 17.8 5.4 21.7l1.8-7.3L1.5 9.5 9 8.9Z"/></svg>
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3 6.9 7.5.6-5.7 4.9 1.8 7.3L12 17.8 5.4 21.7l1.8-7.3L1.5 9.5 9 8.9Z"/></svg>
+    </div>
+    <div class="big reveal d1">4.8</div>
+    <p class="reveal d2">Rated 4.8 out of 5 by 83 customers on Justdial. Families and businesses in Sri Ganganagar trust us with one of the biggest decisions of their lives.</p>
+    <div class="trust-row">
+      <div class="trust-item reveal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/></svg><div><b>Since 2012</b><span>Over a decade in local real estate</span></div></div>
+      <div class="trust-item reveal d1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 21h18M5 21V8l7-5 7 5v13M9 21v-6h6v6"/></svg><div><b>Residential &amp; commercial</b><span>Plots, homes, shops, warehouses</span></div></div>
+      <div class="trust-item reveal d2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg><div><b>Right in the city</b><span>Opp. Ridhi Sidhi Mall</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ======= GALLERY ======= -->
+<section id="gallery">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <div class="eyebrow reveal">Gallery</div>
+        <h2 class="reveal d1" style="margin-top:12px">Spaces we love</h2>
+      </div>
+      <p class="lead reveal d2">A look at the kind of homes and spaces we help our clients find.</p>
+    </div>
+    <div class="gallery-grid">
+      <figure class="tall reveal"><img loading="lazy" src="https://images.unsplash.com/photo-1663231659579-b28d7e2b924b?auto=format&fit=crop&w=700&q=70" alt="Residential apartment complex"></figure>
+      <figure class="reveal d1"><img loading="lazy" src="https://images.unsplash.com/photo-1724582586529-62622e50c0b3?auto=format&fit=crop&w=600&q=70" alt="Living room with a large window"></figure>
+      <figure class="reveal d2"><img loading="lazy" src="https://images.unsplash.com/photo-1605640214887-5f1f80e46cd4?auto=format&fit=crop&w=600&q=70" alt="Residential building under blue sky"></figure>
+      <figure class="reveal"><img loading="lazy" src="https://images.unsplash.com/photo-1724582586495-d050726cf354?auto=format&fit=crop&w=600&q=70" alt="Living room with couch"></figure>
+      <figure class="reveal d1"><img loading="lazy" src="https://images.unsplash.com/photo-1560559383-338dc7faf062?auto=format&fit=crop&w=600&q=70" alt="Green open field"></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ======= LOCATION ======= -->
+<section id="location" style="padding-top:0">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <div class="eyebrow reveal">Visit us</div>
+        <h2 class="reveal d1" style="margin-top:12px">Location</h2>
+      </div>
+    </div>
+    <div class="loc-grid">
+      <div class="map reveal">
+        <iframe title="Kanha Properties on Google Maps" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+          src="https://maps.google.com/maps?q=Kanha+Properties,+Ridhi+Sidhi+Enclave,+Sri+Ganganagar,+Rajasthan+335001&z=16&output=embed"></iframe>
+      </div>
+      <div class="addr reveal d1">
+        <div class="addr-row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg><div><b>Office</b><span>RT 4, Ridhi Sidhi Enclave, Opp. Ridhi Sidhi Mall, Sri Ganganagar, Rajasthan 335001</span></div></div>
+        <div class="addr-row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z"/></svg><div><b>Phone</b><span><a href="#" class="js-tel js-phone-text">+91 XXXXX XXXXX</a></span></div></div>
+        <div class="addr-row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><div><b>Visiting hours</b><span>Call or WhatsApp before visiting</span></div></div>
+        <div class="btns">
+          <a class="btn btn-primary" href="https://maps.app.goo.gl/hk3vCFJWgRSwP8T1A" target="_blank" rel="noopener">Get Directions</a>
+          <a class="btn js-tel" style="border-color:var(--line)" href="#">Call Now</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======= ENQUIRY ======= -->
+<section class="enquire" id="enquire">
+  <div class="wrap" style="max-width:820px">
+    <div class="eyebrow reveal" style="text-align:center">Get in touch</div>
+    <h2 class="reveal d1" style="text-align:center;margin-top:12px">Tell us what you're looking for</h2>
+    <p class="lead reveal d2" style="text-align:center;margin:16px auto 0">Fill in a few details and send them straight to us on WhatsApp. We usually reply quickly.</p>
+    <form class="form reveal d2" id="enquiryForm" novalidate>
+      <div class="row">
+        <div class="input"><label for="fName">Your name</label><input id="fName" name="name" autocomplete="name" placeholder="e.g. Rohit Sharma" required></div>
+        <div class="input"><label for="fPhone">Mobile number</label><input id="fPhone" name="phone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="10-digit mobile" maxlength="14"></div>
+      </div>
+      <div class="input">
+        <label>I want to</label>
+        <div class="chips">
+          <input type="radio" name="deal" id="dBuy" value="Buy" checked><label for="dBuy">Buy</label>
+          <input type="radio" name="deal" id="dSell" value="Sell"><label for="dSell">Sell</label>
+          <input type="radio" name="deal" id="dRent" value="Rent"><label for="dRent">Rent</label>
+          <input type="radio" name="deal" id="dVal" value="Get a valuation"><label for="dVal">Valuation</label>
+        </div>
+      </div>
+      <div class="row">
+        <div class="input"><label for="fType">Property type</label>
+          <select id="fType" name="type"><option>Residential Plot</option><option>Independent House</option><option>Flat</option><option>Farmhouse</option><option>Showroom / Shop</option><option>Warehouse</option></select>
+        </div>
+        <div class="input"><label for="fBudget">Budget</label>
+          <select id="fBudget" name="budget"><option>Not decided</option><option>Under ₹25 Lakh</option><option>₹25 – 50 Lakh</option><option>₹50 Lakh – 1 Cr</option><option>Above ₹1 Cr</option></select>
+        </div>
+      </div>
+      <div class="input"><label for="fMsg">Message (optional)</label><textarea id="fMsg" name="msg" placeholder="Preferred area, size, timeline..."></textarea></div>
+      <button class="btn btn-primary" type="submit" style="width:100%">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.3.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l2 .9c.3.1.5.2.5.3.1.2.1.7-.1 1.1Z"/></svg>
+        Send on WhatsApp
+      </button>
+      <p class="form-note">Your details go only to Kanha Properties.</p>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<!-- ======= FOOTER ======= -->
+<footer>
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <div class="logo"><b>Kanha Properties</b><small>Real Estate Consultant</small></div>
+        <p>Buy, sell and rent residential and commercial property in Sri Ganganagar. Serving the city since 2012.</p>
+      </div>
+      <div class="foot-grid">
+        <div><h4>Explore</h4><a href="#properties">Properties</a><a href="#services">Services</a><a href="#gallery">Gallery</a><a href="#enquire">Enquire</a></div>
+        <div><h4>Properties</h4><span>Plots</span><span>Houses &amp; Flats</span><span>Farmhouses</span><span>Commercial</span></div>
+        <div><h4>Contact</h4><a href="#" class="js-tel js-phone-text">+91 XXXXX XXXXX</a><a href="#" class="js-wa">WhatsApp</a><span>Ridhi Sidhi Enclave, Sri Ganganagar 335001</span></div>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© <span id="yr">2026</span> Kanha Properties. All rights reserved.</span>
+      <span>Sri Ganganagar, Rajasthan</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ======= MOBILE ACTION BAR ======= -->
+<div class="actionbar" id="actionbar">
+  <a href="#" class="call js-tel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z"/></svg>Call</a>
+  <a href="#" class="wa js-wa"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.3.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l2 .9c.3.1.5.2.5.3.1.2.1.7-.1 1.1Z"/></svg>WhatsApp</a>
+</div>
+
+<script>
+/* =========================================================
+   CONTACT SETTINGS: put the real number here (country code, digits only)
+   e.g. "919876543210". Every Call / WhatsApp button uses it.
+   ========================================================= */
+const PHONE = "91XXXXXXXXXX";
+const PHONE_DISPLAY = "+91 XXXXX XXXXX";
+
+(function(){
+  const waLink = (msg) => "https://wa.me/" + PHONE + "?text=" + encodeURIComponent(msg);
+  const defaultMsg = "Namaste Kanha Properties, mujhe property ke baare me jaankari chahiye.";
+
+  document.querySelectorAll(".js-tel").forEach(a => a.href = "tel:+" + PHONE);
+  document.querySelectorAll(".js-phone-text").forEach(a => a.textContent = PHONE_DISPLAY);
+  document.querySelectorAll(".js-wa").forEach(a => {
+    a.href = waLink(a.dataset.msg || defaultMsg); a.target = "_blank"; a.rel = "noopener";
+  });
+  document.getElementById("yr").textContent = new Date().getFullYear();
+
+  /* Nav background on scroll + mobile action bar */
+  const nav = document.getElementById("nav"), bar = document.getElementById("actionbar");
+  let ticking = false;
+  const onScroll = () => {
+    const y = window.scrollY;
+    nav.classList.toggle("scrolled", y > 40);
+    bar.classList.toggle("show", y > window.innerHeight * 0.6);
+    parallax();
+    ticking = false;
+  };
+  window.addEventListener("scroll", () => { if(!ticking){ requestAnimationFrame(onScroll); ticking = true; } }, {passive:true});
+
+  /* Mobile menu */
+  const burger = document.getElementById("burger"), menu = document.getElementById("menu");
+  const setMenu = (open) => {
+    document.body.classList.toggle("menu-open", open);
+    burger.setAttribute("aria-expanded", open); menu.setAttribute("aria-hidden", !open);
+    document.body.style.overflow = open ? "hidden" : "";
+  };
+  burger.addEventListener("click", () => setMenu(!document.body.classList.contains("menu-open")));
+  menu.querySelectorAll("a").forEach(a => a.addEventListener("click", () => setMenu(false)));
+  document.addEventListener("keydown", e => { if(e.key === "Escape") setMenu(false); });
+
+  /* Reveal on scroll */
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if ("IntersectionObserver" in window && !reduce) {
+    const io = new IntersectionObserver(entries => entries.forEach(en => {
+      if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); }
+    }), {threshold:.12, rootMargin:"0px 0px -40px 0px"});
+    document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+  } else {
+    document.querySelectorAll(".reveal").forEach(el => el.classList.add("in"));
+  }
+
+  /* Gentle parallax on showcase image */
+  const px = document.querySelector(".parallax");
+  function parallax(){
+    if (!px || reduce) return;
+    const r = px.parentElement.getBoundingClientRect();
+    if (r.bottom < 0 || r.top > innerHeight) return;
+    const p = (r.top + r.height/2 - innerHeight/2) / innerHeight;
+    px.style.transform = "translate3d(0," + (p * -60 - 40) + "px,0)";
+  }
+  onScroll();
+
+  /* Count-up numbers */
+  if (!reduce && "IntersectionObserver" in window) {
+    const co = new IntersectionObserver(entries => entries.forEach(en => {
+      if (!en.isIntersecting) return;
+      const el = en.target, end = +el.dataset.count, start = end > 1000 ? end - 40 : 0, t0 = performance.now();
+      const step = t => { const k = Math.min(1,(t - t0)/1400), e = 1 - Math.pow(1-k,3);
+        el.textContent = Math.round(start + (end-start)*e); if (k < 1) requestAnimationFrame(step); };
+      requestAnimationFrame(step); co.unobserve(el);
+    }), {threshold:.6});
+    document.querySelectorAll("[data-count]").forEach(el => co.observe(el));
+  }
+
+  /* Property cards pre-select the type in the form */
+  const fType = document.getElementById("fType");
+  document.querySelectorAll(".card[data-type]").forEach(c => c.addEventListener("click", () => { fType.value = c.dataset.type; }));
+
+  /* Hero quick search -> WhatsApp */
+  document.getElementById("quickSearch").addEventListener("submit", e => {
+    e.preventDefault();
+    const t = document.getElementById("qType").value, d = document.getElementById("qDeal").value;
+    window.open(waLink("Namaste Kanha Properties, I want to " + d.toLowerCase() + " a " + t + ". Please share options."), "_blank", "noopener");
+  });
+
+  /* Enquiry form -> WhatsApp */
+  document.getElementById("enquiryForm").addEventListener("submit", e => {
+    e.preventDefault();
+    const f = e.target, g = n => f.elements.namedItem(n), name = g("name").value.trim();
+    if (!name) { g("name").focus(); g("name").style.borderColor = "#c0392b"; return; }
+    const lines = [
+      "Namaste Kanha Properties,",
+      "Name: " + name,
+      g("phone").value.trim() ? "Mobile: " + g("phone").value.trim() : "",
+      "I want to: " + g("deal").value,
+      "Property: " + g("type").value,
+      "Budget: " + g("budget").value,
+      g("msg").value.trim() ? "Message: " + g("msg").value.trim() : ""
+    ].filter(Boolean);
+    window.open(waLink(lines.join("\n")), "_blank", "noopener");
+  });
+})();
+</script>
+</body>
+</html>
