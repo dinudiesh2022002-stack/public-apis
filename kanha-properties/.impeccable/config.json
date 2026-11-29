@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "cream-palette",
+        "value": "*",
+        "files": [
+          "kanha-properties/index.html"
+        ],
+        "createdAt": "2026-11-29T11:58:12.799Z",
+        "reason": "Claude: matches the cream/white look of the reference video the user asked to follow"
+      }
+    ]
+  }
+}
