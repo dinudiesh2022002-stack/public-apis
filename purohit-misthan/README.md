@@ -2,7 +2,9 @@
 
 A fast, mobile-first static website for Purohit Misthan Bhandar, Goluwala, plus a printable table menu at `/menu/` and a QR code that points to it.
 
-Stack: Vite + vanilla JS + plain CSS. No framework. The 3D thali is pure CSS 3D and SVG, so it adds no download weight. All text, prices and photos are in one file and are rendered to static HTML at build time.
+Stack: Vite + vanilla JS + plain CSS, plus Three.js for the hero.
+
+**3D thali:** the page first shows a zero-weight CSS/SVG thali. After the page has loaded, phones and laptops with a real GPU swap in a WebGL thali (`src/thali3d.js`, ~138 KB gzipped, loaded lazily): steel plate on a banana leaf, boondi ladoos, samosa with steam, kaju barfi and chutney. It turns slowly, tilts with the mouse, and spins when you swipe it sideways. It is skipped on data-saver, very low-memory phones, devices without a GPU, and when "reduce motion" is on. Add `?3d` to the URL to force it on. All text, prices and photos are in one file and are rendered to static HTML at build time.
 
 ## Run it
 
@@ -81,6 +83,7 @@ page template     index.html, menu/index.html   ({{tokens}} filled from content.
 renderer          src/render.js (runs at build time)
 styles            src/style.css
 interactions      src/main.js (nav, reveal, thali tilt, carousel, map, booking)
+3D hero           src/thali3d.js (Three.js, lazy-loaded)
 booking message   src/booking.js (+ scripts/booking.test.mjs)
 build extras      scripts/postbuild.mjs (QR, robots, sitemap), scripts/optimize-images.mjs
 ```

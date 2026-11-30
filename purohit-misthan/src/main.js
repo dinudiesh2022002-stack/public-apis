@@ -22,7 +22,7 @@ $$('[data-reveal]').forEach((el) => io.observe(el));
 
 /* Hero thali: pointer/touch tilt + scroll shrink */
 const thali = $('#thali');
-const stage = $('.stage');
+const stage = $('.hero__art');
 if (!reduced && thali) {
   const tilt = (x, y) => {
     thali.style.setProperty('--rx', `${(-y * 14).toFixed(1)}deg`);
@@ -41,6 +41,19 @@ if (!reduced && thali) {
       ticking = false;
     });
   }, { passive: true });
+
+  // Upgrade to the WebGL thali after first paint, skipping data-saver and very low-memory phones.
+  // If WebGL fails, the CSS thali above simply stays.
+  // Software-rendered WebGL (no GPU) would freeze the page, so those devices keep the CSS thali. Add ?3d to force it.
+  const gl = document.createElement('canvas').getContext('webgl');
+  const info = gl?.getExtension('WEBGL_debug_renderer_info');
+  const gpu = gl && !/swiftshader|llvmpipe|software/i.test(info ? gl.getParameter(info.UNMASKED_RENDERER_WEBGL) : '');
+  gl?.getExtension('WEBGL_lose_context')?.loseContext();
+  if ((gpu || /[?&]3d\b/.test(location.search)) && !navigator.connection?.saveData && (navigator.deviceMemory ?? 4) >= 2) {
+    const idle = window.requestIdleCallback || ((f) => setTimeout(f, 300));
+    const start = () => idle(() => import('./thali3d.js').then((m) => m.mount(stage)).catch(() => {}));
+    document.readyState === 'complete' ? start() : addEventListener('load', start);
+  }
 }
 
 /* Card pointer tilt (±8°) */

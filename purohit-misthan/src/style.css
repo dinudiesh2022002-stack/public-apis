@@ -267,3 +267,8 @@ svg path, svg circle { vector-effect: non-scaling-stroke; }
   .menu-card, .dish, .photo--main, .photo--small { transform: none !important; }
   .stage { transform: none !important; }
 }
+
+/* WebGL thali (src/thali3d.js) replaces the CSS one once it has rendered */
+.thali3d { position: absolute; inset: 0; width: 100%; height: 100%; transform: scale(var(--ps, 1)); transform-origin: 50% 30%; touch-action: pan-y; cursor: grab; opacity: 0; transition: opacity .6s ease; }
+.has-3d .thali3d { opacity: 1; }
+.has-3d .stage { opacity: 0; visibility: hidden; transition: opacity .6s ease, visibility 0s .6s; }
