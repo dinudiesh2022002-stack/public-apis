@@ -36,7 +36,7 @@ svg path, svg circle { vector-effect: non-scaling-stroke; }
 .btn svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .btn svg .fill { fill: currentColor; stroke: none; }
 .btn:active { transform: scale(.97); }
-.btn--pill { background: var(--gold); color: var(--green-dark); box-shadow: 0 6px 20px rgba(244, 196, 48, .25); }
+.btn--pill { background: var(--gold); color: var(--green-dark); box-shadow: 0 6px 16px rgba(0, 0, 0, .3); }
 .btn--pill:hover { background: #ffd34f; }
 .btn--outline { border-color: var(--gold); color: var(--gold); background: transparent; }
 .btn--outline:hover { background: rgba(244, 196, 48, .1); }
@@ -141,7 +141,7 @@ svg path, svg circle { vector-effect: non-scaling-stroke; }
 .title { font: 400 clamp(2.6rem, 8vw, 4.8rem)/.98 var(--display); text-transform: uppercase; letter-spacing: .01em; }
 .title span { color: var(--gold); }
 .title--dark { color: var(--green-dark); }
-.title--dark span { color: #fff; }
+.title--dark span { color: #7a1f0a; }
 
 /* About */
 .about__in { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 6vw, 80px); align-items: center; }

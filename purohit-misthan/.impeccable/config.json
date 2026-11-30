@@ -11,6 +11,15 @@
         ],
         "createdAt": "2026-11-30T02:43:49.760Z",
         "reason": "assistant: menu .alt link is #f4c430 on #0f3d24 body (~7.6:1); checker did not resolve the inherited page background"
+      },
+      {
+        "rule": "gray-on-color",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-11-30T02:49:16.301Z",
+        "reason": "assistant: only gray is --muted #b9c8b8, a green-tinted tone at ~6.7:1 on #0f3d24"
       }
     ]
   }
