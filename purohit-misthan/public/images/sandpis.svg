@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 240"><defs><radialGradient id="bg" cx=".5" cy=".6" r=".7"><stop offset="0" stop-color="#1d5a36"/><stop offset="1" stop-color="#0b2e1b"/></radialGradient><linearGradient id="t" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7d79a"/><stop offset="1" stop-color="#d9a456"/></linearGradient><pattern id="g" width="8" height="8" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.1" fill="#fff6dc" opacity=".55"/><circle cx="6" cy="6" r="1" fill="#a86b22" opacity=".35"/></pattern><g id="p"><path d="M0 20h70v40H0z" fill="#c78a3c"/><path d="M0 0h70l0 20H0z" fill="url(#t)"/><path d="M0 0h70l0 20H0z" fill="url(#g)"/><path d="M8 6h54" stroke="#d6d6d6" stroke-width="4" opacity=".7"/></g></defs>
+<rect width="320" height="240" fill="url(#bg)"/>
+<path d="M30 168h260l-20 34H50z" fill="#8a5a2b"/><path d="M30 168h260" stroke="#f4c430" stroke-width="3"/>
+
+<use href="#p" x="52" y="110"/><use href="#p" x="128" y="110"/><use href="#p" x="204" y="110"/>
+<use href="#p" x="90" y="70"/><use href="#p" x="166" y="70"/>
+<g fill="#7bbf5a"><circle cx="70" cy="114" r="2"/><circle cx="150" cy="114" r="2"/><circle cx="226" cy="114" r="2"/><circle cx="112" cy="74" r="2"/><circle cx="190" cy="74" r="2"/></g></svg>

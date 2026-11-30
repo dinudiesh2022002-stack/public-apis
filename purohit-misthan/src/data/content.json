@@ -1,0 +1,134 @@
+{
+  "_help": "Sab content yahin badlein. null = abhi pata nahi -> site par 'Call karke poochein' dikhega. Price badalne ke liye sirf number badlein.",
+
+  "siteUrl": "https://purohit-misthan.netlify.app",
+  "madeBy": "[Your Name]",
+  "madeByUrl": null,
+
+  "business": {
+    "name": "Purohit Misthan Bhandar",
+    "nameHi": "पुरोहित मिष्ठान भंडार",
+    "town": "Goluwala",
+    "district": "Hanumangarh",
+    "state": "Rajasthan",
+    "phoneDisplay": "099287 39537",
+    "phoneTel": "+919928739537",
+    "whatsapp": "919928739537",
+    "mapsUrl": "https://maps.app.goo.gl/KUoAYq6DPzMoTs889",
+    "mapsEmbedQuery": "Purohit Misthan Bhandar, Goluwala, Hanumangarh, Rajasthan",
+    "rating": 4.2,
+    "reviewCount": 255,
+    "priceRangeText": "₹1–200 per person (snacks) · ₹800–1,000 family dinner",
+
+    "address": null,
+    "hours": null,
+    "foundedYear": null,
+    "ownerName": null,
+    "instagram": null,
+    "facebook": null
+  },
+
+  "placeholderText": "Call karke poochein",
+
+  "images": {
+    "_help": "Apni photo /public/images/ me daalein aur yahan file ka naam badlein. JPG/PNG daalne ke baad 'npm run images' chalayein, phir .jpg ki jagah .webp likhein.",
+    "counter": { "src": "/images/counter.svg", "alt": "Purohit Misthan Bhandar ka mithai counter, taaza mithai ki trays ke saath" },
+    "interior": { "src": "/images/interior.svg", "alt": "Restaurant ka interior: lakdi ki finishing, booth seating aur Buddha wall panel" },
+    "samosa": { "src": "/images/samosa.svg", "alt": "Garam crispy samosa chutney ke saath" },
+    "dahiBhalla": { "src": "/images/dahi-bhalla.svg", "alt": "Malaidaar dahi ke saath naram dahi bhalla" },
+    "sandpis": { "src": "/images/sandpis.svg", "alt": "Sandpis mithai" },
+    "rajKachori": { "src": "/images/raj-kachori.svg", "alt": "Bhari hui raj kachori" },
+    "shopFront": { "src": "/images/counter.svg", "alt": "Dukaan ka bahar ka nazara" }
+  },
+
+  "whatsappMessages": {
+    "order": "Namaste Purohit Misthan Bhandar! Mujhe order karna hai:\n",
+    "bulk": "Namaste! Mujhe bulk order ke baare me baat karni hai.\nMauka (shaadi/function/tyohar): \nTareekh: \nKitne log / kitne box: ",
+    "general": "Namaste! Mujhe kuch jaankari chahiye."
+  },
+
+  "bestsellers": [
+    { "name": "Samosa", "price": 20, "desc": "Bahar se crispy, andar chatpata aloo. Chutney ke saath.", "image": "samosa" },
+    { "name": "Dahi Bhalla", "price": 60, "desc": "Naram bhalle, malaidaar dahi, meethi-khatti chutney.", "image": "dahiBhalla" },
+    { "name": "Sandpis", "price": null, "desc": "Hamari khaas mithai. Roz taaza banti hai.", "image": "sandpis" },
+    { "name": "Raj Kachori", "price": 80, "desc": "Badi, bhari hui, dahi-chutney se lad-ladi kachori.", "image": "rajKachori" }
+  ],
+
+  "menu": [
+    { "category": "Samosa", "items": [
+      { "name": "Plain Samosa + Chutney", "price": 20 },
+      { "name": "Dahi Samosa", "price": 30 },
+      { "name": "Chhola Samosa", "price": 40 }
+    ]},
+    { "category": "Chaat", "items": [
+      { "name": "Raj Kachori", "price": 80 },
+      { "name": "Papdi Chaat", "price": 70 },
+      { "name": "Dahi Bhalla", "price": 60 },
+      { "name": "Aloo Tikki", "price": 40 },
+      { "name": "Chhola Tikki", "price": 50 }
+    ]},
+    { "category": "Kachori", "items": [
+      { "name": "Onion Kachori", "price": 30 },
+      { "name": "Dal Kachori", "price": 30 },
+      { "name": "Chhola Onion Kachori", "price": 40 }
+    ]},
+    { "category": "Snacks", "items": [
+      { "name": "Mirchi Bada", "price": 30 },
+      { "name": "Paneer Pakoda (1 pc)", "price": 30 },
+      { "name": "Paneer Kofta", "price": 30 },
+      { "name": "Bread Pakoda", "price": 30 },
+      { "name": "Bread Pakoda + Chana", "price": 50 }
+    ]},
+    { "category": "Chowmein", "items": [
+      { "name": "Vegetable", "price": 70 },
+      { "name": "Paneer", "price": 120 },
+      { "name": "Paneer Sweetcorn", "price": 120 },
+      { "name": "Cheese", "price": 150 },
+      { "name": "Paneer Cheese", "price": 180 }
+    ]},
+    { "category": "Manchurian", "items": [
+      { "name": "Dry", "price": 120 },
+      { "name": "Gravy", "price": 140 },
+      { "name": "Manchurian Chowmein Mix", "price": 150 },
+      { "name": "Paneer Manchurian Dry", "price": 160 },
+      { "name": "Paneer Manchurian Gravy", "price": 180 }
+    ]},
+    { "category": "Paneer Chilly & Snacks", "items": [
+      { "name": "Dry Paneer Chilly", "price": 140 },
+      { "name": "Gravy Paneer Chilly", "price": 160 },
+      { "name": "Chilly Potato", "price": 120 },
+      { "name": "French Fry", "price": 80 }
+    ]},
+    { "category": "Pizza", "items": [
+      { "name": "Onion Tomato Capsicum", "price": 200 },
+      { "name": "Paneer Garlic", "price": 260 },
+      { "name": "Loaded", "price": 249 },
+      { "name": "Dry Fruit", "price": 300 },
+      { "name": "Onion", "price": 180 },
+      { "name": "Capsicum", "price": 180 },
+      { "name": "Sweet Corn", "price": 180 }
+    ]},
+    { "category": "Burger", "items": [
+      { "name": "Veg", "price": 50 },
+      { "name": "Paneer", "price": 70 },
+      { "name": "Cheese", "price": 80 },
+      { "name": "Noodle", "price": 80 }
+    ]},
+    { "category": "Sandwich", "items": [
+      { "name": "Cold Veg", "price": 99 },
+      { "name": "Cheese", "price": 119 },
+      { "name": "Veg Paneer", "price": 149 },
+      { "name": "Veg Corn", "price": 120 },
+      { "name": "Paneer Cheese", "price": 160 }
+    ]},
+    { "category": "Mithai & Namkeen", "note": "Per kg bikti hai. Rate ke liye call karein.", "items": [] }
+  ],
+
+  "_reviewsHelp": "stars = Google par us review ki asli rating. Check karke badlein.",
+  "reviews": [
+    { "text": "Best samosa in town! Crispy outside, perfectly spicy.", "author": "Paras S.", "stars": 5 },
+    { "text": "Absolutely loved the Dahi Bhalla here!", "author": "Khetpal K.", "stars": 5 },
+    { "text": "Food is very good, staff is well mannered and service is fast.", "author": "Shyam T.", "stars": 5 },
+    { "text": "Best sweet shop in Goluwala.", "author": "Balram B.", "stars": 5 }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "name": "purohit-misthan-bhandar",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build && node scripts/postbuild.mjs",
+    "preview": "vite preview",
+    "images": "node scripts/optimize-images.mjs",
+    "test": "node scripts/booking.test.mjs"
+  },
+  "devDependencies": {
+    "qrcode": "^1.5.4",
+    "sharp": "^0.35.6",
+    "vite": "^8.4.0"
+  }
+}

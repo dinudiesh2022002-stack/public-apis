@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="hi-Latn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Menu – Purohit Misthan Bhandar Goluwala</title>
+  <meta name="description" content="Purohit Misthan Bhandar, Goluwala ka poora menu aur daam: samosa, chaat, kachori, chowmein, manchurian, pizza, burger, sandwich.">
+  <meta name="theme-color" content="#0f3d24">
+  <link rel="canonical" href="{{siteUrl}}/menu/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <style>
+    :root { --g: #0f3d24; --gd: #082414; --y: #f4c430; --c: #fff6dc; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--g); color: var(--c); font: 16px/1.5 system-ui, sans-serif; }
+    header, main, footer { width: min(760px, 100% - 32px); margin: auto; }
+    header { text-align: center; padding: 28px 0 8px; }
+    h1 { margin: 0; color: var(--y); font: italic 800 2rem/1.1 Georgia, serif; }
+    .hi { margin: 4px 0 0; }
+    .bar { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin: 16px 0; }
+    .bar a, .bar button { min-height: 44px; display: inline-flex; align-items: center; padding: 0 18px; border-radius: 999px; background: var(--y); color: var(--gd); font: 600 1rem system-ui; text-decoration: none; border: 0; cursor: pointer; }
+    .bar .alt { background: transparent; color: var(--y); border: 2px solid var(--y); }
+    main { columns: 2 300px; column-gap: 28px; }
+    .pm-cat { break-inside: avoid; margin: 0 0 18px; padding: 14px 16px; border: 1px solid rgba(244,196,48,.4); border-radius: 12px; }
+    h2 { margin: 0 0 6px; color: var(--y); font: 800 1.3rem Georgia, serif; }
+    ul { list-style: none; margin: 0; padding: 0; }
+    li { display: flex; align-items: baseline; gap: 6px; padding: 3px 0; }
+    i { flex: 1; border-bottom: 2px dotted rgba(244,196,48,.5); }
+    b { white-space: nowrap; color: var(--y); }
+    p { margin: 0; }
+    footer { text-align: center; padding: 8px 0 32px; font-size: .9rem; }
+    a { color: var(--y); }
+    @media print {
+      body { background: #fff; color: #000; font-size: 12px; }
+      h1, h2, b { color: #000; }
+      .pm-cat { border-color: #999; padding: 8px 10px; margin-bottom: 10px; }
+      i { border-color: #999; }
+      .bar { display: none; }
+      a { color: #000; text-decoration: none; }
+      header { padding-top: 0; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>{{name}}</h1>
+    <p class="hi" lang="hi">{{nameHi}} · Goluwala</p>
+    <div class="bar">
+      <a href="tel:{{phoneTel}}">Call {{phoneDisplay}}</a>
+      <a class="alt" href="{{waOrder}}" target="_blank" rel="noopener">WhatsApp order</a>
+      <a class="alt" href="/">Website</a>
+      <button class="alt" type="button" onclick="print()">Print</button>
+    </div>
+  </header>
+  <main>{{printMenu}}</main>
+  <footer>
+    <p>Daam ₹ me. Badal sakte hain. Phone / WhatsApp: <a href="tel:{{phoneTel}}">{{phoneDisplay}}</a></p>
+  </footer>
+</body>
+</html>
