@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gentry &amp; Blade: barbershop</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Serif+Display:ital@0;1&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#18191b;--card:#212225;--fg:#efe9e1;--copper:#c9824f;--mute:#a7a09a}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--fg);font:400 17px/1.6 Inter,sans-serif}
+a{color:inherit;text-decoration:none}
+img{display:block;width:100%;height:100%;object-fit:cover}
+h1,h2{font-family:"Bebas Neue",sans-serif;font-weight:400;line-height:.88;letter-spacing:.01em}
+h3{font-family:"DM Serif Display",serif;font-weight:400}
+.wrap{max-width:1260px;margin:auto;padding:0 40px}
+nav{position:absolute;inset:0 0 auto;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:26px 40px}
+.logo{font:400 30px "Bebas Neue";letter-spacing:.06em}.logo i{font:italic 24px "DM Serif Display";color:var(--copper)}
+nav ul{display:flex;gap:32px;list-style:none;font-size:13px;letter-spacing:.14em;text-transform:uppercase}
+.btn{display:inline-block;background:var(--copper);color:#18191b;padding:16px 30px;font:500 13px Inter;letter-spacing:.16em;text-transform:uppercase;text-decoration:none}
+.btn.line{background:none;color:var(--fg);border:1px solid #57514b}
+.hero{display:grid;grid-template-columns:1.05fr 1fr;min-height:100vh}
+.hero .l{display:flex;flex-direction:column;justify-content:center;padding:140px 40px 80px max(40px,calc((100vw - 1260px)/2 + 40px))}
+.hero h1{font-size:clamp(100px,12vw,210px)}
+.hero h1 em{font:italic 400 .62em "DM Serif Display";color:var(--copper);display:block;letter-spacing:0}
+.hero p{max-width:400px;color:var(--mute);margin:30px 0 40px}
+.hero .r{position:relative;overflow:hidden}
+.hero .r img{animation:kb 15s ease-out both;filter:contrast(1.05) brightness(.85)}
+@keyframes kb{from{transform:scale(1.18)}to{transform:none}}
+.badge{position:absolute;left:-60px;bottom:80px;width:150px;height:150px;border-radius:50%;background:var(--copper);color:#18191b;display:grid;place-items:center;text-align:center;font:400 22px/1 "Bebas Neue";letter-spacing:.06em;animation:spin 20s linear infinite;z-index:2}
+@keyframes spin{to{transform:rotate(360deg)}}
+.hero .r{overflow:visible}.hero .r .ph{height:100%;overflow:hidden}
+section{padding:130px 0}
+.eyebrow{font-size:12px;letter-spacing:.28em;text-transform:uppercase;color:var(--copper);margin-bottom:18px}
+h2{font-size:clamp(70px,8vw,140px);margin-bottom:56px}
+.svc{display:grid;grid-template-columns:repeat(2,1fr);gap:0 70px}
+.s{display:flex;justify-content:space-between;align-items:baseline;gap:20px;padding:30px 0;border-bottom:1px solid #34343a}
+.s h3{font-size:32px}.s p{color:var(--mute);font-size:15px}.s b{font:400 40px "Bebas Neue";color:var(--copper)}
+.band{display:grid;grid-template-columns:1fr 1fr 1fr;gap:20px}
+.band div{height:460px;overflow:hidden}
+.band div:nth-child(2){margin-top:70px}
+.team{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.t{background:var(--card);padding:36px}
+.t b{font:400 54px "Bebas Neue";color:var(--copper)}.t h3{font-size:30px;margin:8px 0}.t p{color:var(--mute);font-size:15px}
+.book{background:var(--copper);color:#18191b;text-align:center}
+.book h2{margin-bottom:28px}.book p{max-width:480px;margin:0 auto 40px}
+.book .btn{background:#18191b;color:var(--fg)}
+.hours{display:flex;justify-content:center;gap:70px;margin-top:50px;font-size:15px}
+.hours strong{display:block;font:400 26px "Bebas Neue";letter-spacing:.06em}
+footer{padding:34px 40px;display:flex;justify-content:space-between;font-size:13px;color:var(--mute)}
+.rv{opacity:0;transform:translateY(50px);transition:.9s cubic-bezier(.2,.7,.2,1)}.rv.in{opacity:1;transform:none}
+@media (max-width:860px){nav ul{display:none}.hero,.svc,.band,.team{grid-template-columns:1fr}.hero .r{height:60vh}.badge{left:20px}.hours{flex-direction:column;gap:20px}}
+</style>
+</head>
+<body>
+<nav><a class="logo" href="#">Gentry <i>&amp;</i> Blade</a><ul><li>Services</li><li>Barbers</li><li>Visit</li></ul><a class="btn line" href="#book">Book</a></nav>
+<header class="hero"><div class="l"><p class="eyebrow">Barbershop · Est. by hand</p><h1>Sharp <em>by design.</em></h1><p>Classic cuts, hot towel shaves and beard work. Book online, sit down, and leave looking like yourself on a good day.</p><div><a class="btn" href="#book">Book a chair</a></div></div>
+<div class="r"><span class="badge">Walk-ins<br>welcome</span><div class="ph"><img src="img/1.jpg" alt="Barber trimming a client's hair"></div></div></header>
+<section><div class="wrap"><p class="eyebrow rv">Menu</p><h2 class="rv">Services</h2>
+<div class="svc">
+<div class="s rv"><div><h3>Signature cut</h3><p>Consultation, cut, wash and style · 45 min</p></div><b>$38</b></div>
+<div class="s rv"><div><h3>Skin fade</h3><p>Foil-finish fade, line-up · 45 min</p></div><b>$42</b></div>
+<div class="s rv"><div><h3>Hot towel shave</h3><p>Straight razor, warm lather, balm · 30 min</p></div><b>$34</b></div>
+<div class="s rv"><div><h3>Beard sculpt</h3><p>Shape, line and oil treatment · 25 min</p></div><b>$24</b></div>
+<div class="s rv"><div><h3>Cut &amp; beard</h3><p>The full service · 70 min</p></div><b>$58</b></div>
+<div class="s rv"><div><h3>Young gents</h3><p>Under 12 · 30 min</p></div><b>$22</b></div>
+</div></div></section>
+<div class="wrap band"><div class="rv"><img src="img/2.jpg" alt="Barber at work"></div><div class="rv"><img src="img/3.jpg" alt="Barbershop entrance"></div><div class="rv"><img src="img/1.jpg" alt="Clipper detail" style="object-position:20%"></div></div>
+<section><div class="wrap"><p class="eyebrow rv">The chairs</p><h2 class="rv">Our barbers</h2>
+<div class="team">
+<div class="t rv"><b>01</b><h3>Marco</h3><p>Scissor work and classic tapers.</p></div>
+<div class="t rv"><b>02</b><h3>Dev</h3><p>Fades, textures and design work.</p></div>
+<div class="t rv"><b>03</b><h3>Sam</h3><p>Straight razor shaves and beards.</p></div>
+</div></div></section>
+<section class="book" id="book"><div class="wrap"><h2 class="rv">Take a seat</h2><p class="rv">Online booking takes thirty seconds. Walk-ins are welcome whenever a chair is free.</p><a class="btn rv" href="#">Book online</a>
+<div class="hours rv"><div><strong>Tue – Fri</strong>10:00 – 20:00</div><div><strong>Saturday</strong>09:00 – 17:00</div><div><strong>Sun – Mon</strong>Closed</div></div></div></section>
+<footer><span>Gentry &amp; Blade · 31 Mercer Street</span><span>Website concept by OTHER.FORM · Photos: Unsplash</span></footer>
+<script>const io=new IntersectionObserver(e=>e.forEach(x=>x.isIntersecting&&x.target.classList.add('in')),{threshold:.15});document.querySelectorAll('.rv').forEach(el=>io.observe(el));</script>
+</body></html>

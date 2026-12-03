@@ -86,6 +86,12 @@ p{margin:0 0 1em;text-wrap:pretty}
 .did li::before{content:"";position:absolute;left:0;top:.62em;width:9px;height:9px;border-radius:50%;background:var(--cobalt)}
 .link{font-weight:600;text-decoration:none;border-bottom:1.5px solid currentColor;padding-bottom:2px}
 .link:hover{color:var(--cobalt)}
+.reels-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:clamp(36px,5vw,56px);margin-bottom:24px}
+.reels-head h3{font-size:clamp(1.6rem,2.6vw,2.2rem);font-stretch:112%}.reels-head p{color:var(--soft);max-width:44ch}
+.reels{display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
+.reel{margin:0}.reel video{display:block;width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:18px;background:#111}
+.reel figcaption{margin-top:12px;font-size:.85rem;color:var(--soft)}.reel figcaption b{display:block;color:var(--ink);font-size:1rem}
+@media (max-width:900px){.reels{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:62%;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}.reel{scroll-snap-align:start}}
 .note{font-size:.85rem;color:var(--soft);margin-top:28px}
 
 /* services */
@@ -225,6 +231,15 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
         </ul>
       </div>
     </article>
+
+    <div class="reels-head rise"><h3>Concept reels</h3><p>Five self-initiated websites for five kinds of local business, each designed, built and filmed on mobile.</p></div>
+    <div class="reels rise">
+      <figure class="reel"><video data-auto muted loop playsinline preload="none" poster="assets/reels/cafe.jpg" aria-label="Phone scroll-through of the Kiln Coffee website concept"><source src="assets/reels/cafe.mp4" type="video/mp4"></video><figcaption><b>Kiln Coffee</b><span>Café website · Concept</span></figcaption></figure>
+      <figure class="reel"><video data-auto muted loop playsinline preload="none" poster="assets/reels/gym.jpg" aria-label="Phone scroll-through of the IRONVALE website concept"><source src="assets/reels/gym.mp4" type="video/mp4"></video><figcaption><b>IRONVALE</b><span>Gym website · Concept</span></figcaption></figure>
+      <figure class="reel"><video data-auto muted loop playsinline preload="none" poster="assets/reels/estate.jpg" aria-label="Phone scroll-through of the Northline Estates website concept"><source src="assets/reels/estate.mp4" type="video/mp4"></video><figcaption><b>Northline Estates</b><span>Real estate website · Concept</span></figcaption></figure>
+      <figure class="reel"><video data-auto muted loop playsinline preload="none" poster="assets/reels/bar.jpg" aria-label="Phone scroll-through of the Velvet Hour website concept"><source src="assets/reels/bar.mp4" type="video/mp4"></video><figcaption><b>Velvet Hour</b><span>Cocktail bar website · Concept</span></figcaption></figure>
+      <figure class="reel"><video data-auto muted loop playsinline preload="none" poster="assets/reels/barber.jpg" aria-label="Phone scroll-through of the Gentry &amp; Blade website concept"><source src="assets/reels/barber.mp4" type="video/mp4"></video><figcaption><b>Gentry &amp; Blade</b><span>Barbershop website · Concept</span></figcaption></figure>
+    </div>
 
     <p class="note">Concept projects are self-initiated designs and were not commissioned by the businesses shown.</p>
   </div>

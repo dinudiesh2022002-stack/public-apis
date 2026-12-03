@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Northline Estates: homes with a point of view</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,400;0,500;1,400&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f4ef;--ink:#16181a;--stone:#6b6a64;--line:#dcd8cf;--gold:#8a6a3b}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.65 Manrope,sans-serif}
+a{color:inherit;text-decoration:none}
+img{display:block;width:100%;height:100%;object-fit:cover}
+h1,h2,h3{font-family:Cormorant,serif;font-weight:400;line-height:1;letter-spacing:-.01em}
+.wrap{max-width:1300px;margin:auto;padding:0 48px}
+nav{position:absolute;inset:0 0 auto;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:30px 48px;color:#fff}
+.logo{font:500 24px Cormorant;letter-spacing:.24em;text-transform:uppercase}
+nav ul{display:flex;gap:40px;list-style:none;font-size:13px;letter-spacing:.12em;text-transform:uppercase}
+.hero{position:relative;height:100vh;min-height:700px;overflow:hidden;color:#fff}
+.hero img{position:absolute;inset:0;filter:brightness(.7);animation:dr 20s ease-out both}
+@keyframes dr{from{transform:scale(1.12) translateY(2%)}to{transform:none}}
+.hero .wrap{position:relative;height:100%;display:flex;flex-direction:column;justify-content:center}
+.hero small{font-size:13px;letter-spacing:.3em;text-transform:uppercase;opacity:.85}
+.hero h1{font-size:clamp(70px,9vw,150px);margin:20px 0 50px;max-width:12ch}
+.hero h1 em{font-style:italic}
+.search{display:grid;grid-template-columns:repeat(3,1fr) auto;background:#fff;color:var(--ink);max-width:880px;box-shadow:0 30px 60px rgba(0,0,0,.25)}
+.search div{padding:20px 26px;border-right:1px solid var(--line)}
+.search label{display:block;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--stone)}
+.search span{font-size:16px;font-weight:500}
+.search button{border:0;background:var(--ink);color:#fff;padding:0 38px;font:600 13px Manrope;letter-spacing:.16em;text-transform:uppercase}
+section{padding:140px 0}
+.head{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:60px;gap:40px}
+.eyebrow{font-size:12px;letter-spacing:.26em;text-transform:uppercase;color:var(--gold);margin-bottom:18px}
+h2{font-size:clamp(48px,5.5vw,88px)}
+h2 em{font-style:italic;color:var(--gold)}
+.head p{max-width:360px;color:var(--stone)}
+.list{display:grid;grid-template-columns:1.25fr 1fr;gap:28px}
+.card .ph{overflow:hidden;aspect-ratio:4/3}
+.card.tall .ph{aspect-ratio:auto;height:640px}
+.card .ph img{transition:transform 1.4s}
+.card:hover .ph img{transform:scale(1.05)}
+.meta{display:flex;justify-content:space-between;align-items:baseline;padding:22px 0 8px;border-bottom:1px solid var(--line)}
+.meta h3{font-size:34px}.meta b{font:500 22px Cormorant;color:var(--gold)}
+.specs{display:flex;gap:24px;padding-top:12px;font-size:13px;color:var(--stone);letter-spacing:.06em}
+.stack{display:grid;gap:28px}
+.dark{background:var(--ink);color:#f1efe9}
+.dark .split{display:grid;grid-template-columns:1fr 1fr;gap:90px;align-items:center}
+.dark .ph{height:620px;overflow:hidden}
+.dark p{color:#b9b6ad;max-width:46ch;margin-bottom:34px}
+.nums{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;border-top:1px solid #34373a;margin-top:40px}
+.nums div{padding-top:24px}.nums b{display:block;font:400 54px Cormorant}.nums span{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#9a978f}
+.btn{display:inline-block;border:1px solid currentColor;padding:16px 30px;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:inherit;text-decoration:none}
+.cta{text-align:center}.cta h2{font-size:clamp(56px,7vw,120px);margin-bottom:40px}
+footer{border-top:1px solid var(--line);padding:36px 48px;font-size:13px;color:var(--stone);display:flex;justify-content:space-between}
+.rv{opacity:0;transform:translateY(50px);transition:1.1s cubic-bezier(.2,.7,.2,1)}.rv.in{opacity:1;transform:none}
+@media (max-width:860px){nav ul{display:none}.search,.list,.dark .split{grid-template-columns:1fr}.head{flex-direction:column;align-items:flex-start}}
+</style>
+</head>
+<body>
+<nav><a class="logo" href="#">Northline</a><ul><li>Listings</li><li>Sell</li><li>Journal</li><li>Contact</li></ul></nav>
+<header class="hero"><img src="img/1.jpg" alt="Modern white house with an illuminated path at dusk">
+<div class="wrap"><small>Northline Estates · Private residences</small><h1>Homes with a <em>point of view.</em></h1>
+<div class="search"><div><label>Location</label><span>Lakeside District</span></div><div><label>Type</label><span>Detached house</span></div><div><label>Budget</label><span>$1.5M – $3M</span></div><button>Search</button></div></div></header>
+<section><div class="wrap">
+<div class="head"><div><p class="eyebrow rv">Featured</p><h2 class="rv">Currently <em>listed</em></h2></div><p class="rv">A small, considered portfolio. Every home is visited, photographed and written up by our own team.</p></div>
+<div class="list">
+<article class="card tall rv"><div class="ph"><img src="img/2.jpg" alt="Modern house with pool and lounge chairs"></div><div class="meta"><h3>The Cove House</h3><b>$2,450,000</b></div><div class="specs"><span>5 beds</span><span>4 baths</span><span>4,800 sq ft</span><span>Pool</span></div></article>
+<div class="stack">
+<article class="card rv"><div class="ph"><img src="img/3.jpg" alt="Modern house with large windows and lawn"></div><div class="meta"><h3>Glasshouse on Elm</h3><b>$1,890,000</b></div><div class="specs"><span>4 beds</span><span>3 baths</span><span>3,200 sq ft</span></div></article>
+<article class="card rv"><div class="ph"><img src="img/1.jpg" alt="White house at dusk" style="object-position:30% 60%"></div><div class="meta"><h3>Lantern Residence</h3><b>$2,100,000</b></div><div class="specs"><span>4 beds</span><span>4 baths</span><span>3,900 sq ft</span></div></article>
+</div></div></div></section>
+<section class="dark"><div class="wrap split">
+<div class="ph rv"><img src="img/3.jpg" alt="Modern home exterior" style="object-position:70%"></div>
+<div class="rv"><p class="eyebrow">Selling with us</p><h2>Fewer listings. <em>Better</em> ones.</h2><p>We take on a handful of homes at a time, so each one gets architectural photography, a film, and an agent who actually knows the house.</p><a class="btn" href="#">Request a valuation</a>
+<div class="nums"><div><b>12</b><span>Homes per agent</span></div><div><b>48h</b><span>Valuation turnaround</span></div><div><b>1</b><span>Point of contact</span></div></div></div>
+</div></section>
+<section class="cta"><div class="wrap"><p class="eyebrow rv">Private viewings</p><h2 class="rv">Let’s find the <em>one.</em></h2><a class="btn rv" href="#">Book a viewing</a></div></section>
+<footer><span>Northline Estates</span><span>Website concept by OTHER.FORM · Photos: Unsplash</span></footer>
+<script>const io=new IntersectionObserver(e=>e.forEach(x=>x.isIntersecting&&x.target.classList.add('in')),{threshold:.12});document.querySelectorAll('.rv').forEach(el=>io.observe(el));</script>
+</body></html>
