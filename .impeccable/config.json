@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "other-form/index.html"
+        ],
+        "createdAt": "2026-12-03T14:38:25.995Z",
+        "reason": "Claude: flagged nodes are mock browser/phone frames where the screen recording intentionally fills the frame edge-to-edge; text pills inside have 12px side padding"
+      }
+    ]
+  }
+}
