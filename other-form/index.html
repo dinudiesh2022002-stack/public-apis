@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OTHER.FORM | Websites, redesigns and motion</title>
+<meta name="description" content="OTHER.FORM designs and builds premium websites, redesigns, motion and branding for businesses that have outgrown their old site.">
+<meta property="og:title" content="OTHER.FORM">
+<meta property="og:description" content="Websites that make good businesses look like the best in town.">
+<meta property="og:image" content="assets/artisan-desktop.jpg">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230d0d0d'/%3E%3Ccircle cx='16' cy='16' r='7' fill='none' stroke='%23fff' stroke-width='3'/%3E%3Ccircle cx='25' cy='25' r='2.5' fill='%232f3cff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE  confident studio, few words, work does the talking
+IDEA   a contact sheet / editing bay: real footage of real builds is the hero
+PICTURE browser + phone frames playing the actual sites
+COLOUR white paper, ink black, one cobalt signal
+TYPE   Archivo, stretched wide for the wordmark, normal width for reading
+LAYOUT full-bleed bands, work first, process and trust after, form last
+*/
+:root{--bg:#fff;--ink:#0d0d0d;--soft:#5d5d66;--line:#e7e7ea;--tint:#f4f4f6;--cobalt:#2f3cff;--r:18px;--f:"Archivo",system-ui,-apple-system,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 var(--f);overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+img,video{display:block;max-width:100%}
+h1,h2,h3{font-weight:700;line-height:1.04;letter-spacing:-.02em;margin:0 0 .45em;text-wrap:balance}
+h2{font-size:clamp(2rem,4.4vw,3.4rem);font-stretch:112%}
+h3{font-size:1.3rem;font-stretch:105%}
+p{margin:0 0 1em;text-wrap:pretty}
+.wrap{width:min(1240px,100% - 40px);margin-inline:auto}
+.band{padding:clamp(72px,10vw,140px) 0}
+.skip{position:absolute;left:12px;top:-60px;background:var(--ink);color:#fff;padding:10px 14px;border-radius:10px;z-index:99}
+.skip:focus{top:12px}
+:focus-visible{outline:2px solid var(--cobalt);outline-offset:3px;border-radius:6px}
+
+/* nav */
+.nav{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.8);backdrop-filter:blur(16px) saturate(1.6);-webkit-backdrop-filter:blur(16px) saturate(1.6);border-bottom:1px solid transparent;transition:border-color .3s}
+.nav.solid{border-color:var(--line)}
+.nav .wrap{height:72px;display:flex;align-items:center;gap:28px}
+.mark{font-weight:800;font-stretch:125%;letter-spacing:-.01em;text-decoration:none;font-size:1.15rem}
+.mark i{font-style:normal;color:var(--cobalt)}
+.nav nav{margin-left:auto}
+.nav ul{display:flex;gap:26px;list-style:none;margin:0;padding:0}
+.nav ul a{text-decoration:none;font-size:.95rem;color:var(--soft);transition:color .2s}
+.nav ul a:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 24px;border-radius:999px;background:var(--ink);color:#fff;text-decoration:none;font-weight:600;font-size:.98rem;border:0;cursor:pointer;transition:transform .3s cubic-bezier(.2,.7,.2,1),background .3s}
+.btn:hover{transform:translateY(-2px);background:var(--cobalt)}
+.btn--ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.btn--ghost:hover{background:var(--ink);color:#fff}
+
+/* hero */
+.hero{padding:clamp(40px,7vw,90px) 0 clamp(60px,8vw,110px)}
+.hero h1{font-size:clamp(2.4rem,4.6vw,4.3rem);font-stretch:115%;font-weight:800;max-width:14ch}
+@media (min-width:1000px){.hero__grid{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:56px;align-items:center}.hero__grid .stage{margin-top:0}}
+.hero h1 em{font-style:normal;color:var(--cobalt)}
+.hero .lede{font-size:clamp(1.05rem,1.5vw,1.25rem);color:var(--soft);max-width:52ch;margin:18px 0 30px}
+.acts{display:flex;flex-wrap:wrap;gap:12px}
+.stage{position:relative;margin-top:clamp(44px,6vw,72px);padding-right:clamp(0px,8vw,120px)}
+.browser{border-radius:var(--r);overflow:hidden;background:#111;box-shadow:0 40px 90px -40px rgba(13,13,13,.45),0 0 0 1px rgba(0,0,0,.06)}
+.browser__bar{height:34px;display:flex;align-items:center;gap:7px;padding:0 14px;background:#f1f1f3;border-bottom:1px solid var(--line)}
+.browser__bar i{width:10px;height:10px;border-radius:50%;background:#d6d6db}
+.browser__bar span{margin-left:12px;font-size:.75rem;color:var(--soft);background:#fff;padding:3px 12px;border-radius:99px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.browser video{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top;background:#eee}
+.phone{position:absolute;right:0;bottom:-40px;width:clamp(130px,19%,230px);border-radius:30px;padding:8px;background:var(--ink);box-shadow:0 30px 60px -24px rgba(13,13,13,.55)}
+.phone video{border-radius:23px;width:100%;aspect-ratio:390/844;object-fit:cover;background:#eee}
+.stage figcaption{margin-top:28px;font-size:.88rem;color:var(--soft);max-width:68%}
+
+/* work */
+.work{background:var(--tint)}
+.case{display:grid;grid-template-columns:1.35fr 1fr;gap:clamp(28px,5vw,64px);align-items:center;padding:clamp(36px,5vw,56px) 0;border-top:1px solid var(--line)}
+.case:first-of-type{border-top:0}
+.case--flip .case__media{order:2}
+.case__media .browser video{aspect-ratio:16/9}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px;padding:0;list-style:none}
+.meta li{font-size:.8rem;padding:5px 12px;border-radius:99px;background:#fff;box-shadow:inset 0 0 0 1px var(--line)}
+.meta li.concept{background:var(--ink);color:#fff;box-shadow:none}
+.case h3{font-size:clamp(1.6rem,2.6vw,2.2rem);font-stretch:112%}
+.case p{color:var(--soft)}
+.did{list-style:none;padding:0;margin:0 0 24px;display:grid;gap:8px}
+.did li{padding-left:22px;position:relative;font-size:.97rem}
+.did li::before{content:"";position:absolute;left:0;top:.62em;width:9px;height:9px;border-radius:50%;background:var(--cobalt)}
+.link{font-weight:600;text-decoration:none;border-bottom:1.5px solid currentColor;padding-bottom:2px}
+.link:hover{color:var(--cobalt)}
+.note{font-size:.85rem;color:var(--soft);margin-top:28px}
+
+/* services */
+.svc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border-top:1.5px solid var(--ink)}
+.svc article{padding:28px 24px 8px 0}
+.svc article+article{padding-left:24px;border-left:1px solid var(--line)}
+.svc p{color:var(--soft);font-size:.96rem}
+
+/* process */
+.proc{background:var(--ink);color:#fff}
+.proc h2{color:#fff}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;list-style:none;padding:0;margin:44px 0 0}
+.steps li{padding:26px;border-radius:var(--r);background:#1a1a1d;box-shadow:inset 0 0 0 1px #2a2a2f}
+.steps h3{color:#fff}
+.steps p{color:#b6b6bf;font-size:.95rem;margin:0}
+.steps li:first-child{background:var(--cobalt);box-shadow:none}
+.steps li:first-child p{color:#e3e5ff}
+
+/* promises */
+.promise{display:grid;grid-template-columns:1fr 1.3fr;gap:clamp(28px,6vw,80px)}
+.promise ul{list-style:none;margin:0;padding:0}
+.promise li{display:grid;grid-template-columns:200px 1fr;gap:20px;padding:20px 0;border-bottom:1px solid var(--line)}
+.promise li strong{font-stretch:108%}
+.promise li span{color:var(--soft)}
+
+/* contact */
+.contact{background:var(--tint)}
+.contact .wrap{display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(28px,6vw,80px);align-items:start}
+.big{font-size:clamp(2.6rem,7vw,6rem);font-weight:800;font-stretch:125%;line-height:.95;letter-spacing:-.03em;margin:0 0 20px}
+.big i{font-style:normal;color:var(--cobalt)}
+form{background:#fff;border-radius:var(--r);padding:clamp(22px,3vw,34px);box-shadow:0 30px 70px -40px rgba(13,13,13,.3)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+label{display:flex;flex-direction:column;gap:6px;font-size:.85rem;font-weight:600;margin-bottom:14px}
+input,select,textarea{font:400 16px var(--f);padding:12px 14px;border-radius:12px;border:1px solid #d9d9de;background:#fff;color:var(--ink);width:100%}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--cobalt);box-shadow:0 0 0 4px rgba(47,60,255,.15)}
+.hp{position:absolute;left:-9999px}
+.status{font-size:.92rem;margin:12px 0 0;min-height:1.3em}
+
+footer{padding:36px 0;font-size:.88rem;color:var(--soft)}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+/* motion */
+.rise{opacity:0;transform:translateY(22px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+.rise.in{opacity:1;transform:none}
+
+@media (max-width:900px){
+  .nav ul{display:none}
+  .nav nav{display:none}.nav .btn{margin-left:auto}
+  .case,.promise,.contact .wrap{grid-template-columns:1fr}
+  .case--flip .case__media{order:0}
+  .svc,.steps{grid-template-columns:1fr 1fr}
+  .svc article:nth-child(3){padding-left:0;border-left:0}
+  .svc article:nth-child(n+3){border-top:1px solid var(--line)}
+}
+@media (max-width:600px){
+  .svc,.steps,.row{grid-template-columns:1fr}
+  .svc article,.svc article+article{padding:22px 0 4px;border-left:0}
+  .svc article+article{border-top:1px solid var(--line)}
+  .promise li{grid-template-columns:1fr;gap:4px}
+  .stage{padding-right:0}
+  .phone{width:34%;right:-6px;bottom:-30px}
+  .browser__bar span{display:none}
+  .stage figcaption{max-width:58%;margin-top:18px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.rise{opacity:1;transform:none;transition:none}.btn{transition:none}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a class="mark" href="#top" aria-label="OTHER.FORM home">OTHER<i>.</i>FORM</a>
+    <nav aria-label="Primary"><ul><li><a href="#work">Work</a></li><li><a href="#services">Services</a></li><li><a href="#process">Process</a></li></ul></nav>
+    <a class="btn" href="#contact">Start a project</a>
+  </div>
+</header>
+
+<main id="main">
+<section class="hero" id="top">
+  <div class="wrap hero__grid">
+    <div>
+    <h1 class="rise">Websites that make good businesses look like the <em>best in town.</em></h1>
+    <p class="lede rise">OTHER.FORM designs and builds premium websites, redesigns, motion and branding for businesses that have outgrown their old site.</p>
+    <div class="acts rise"><a class="btn" href="#work">See the work</a><a class="btn btn--ghost" href="#contact">Start a project</a></div>
+    </div>
+    <figure class="stage rise">
+      <div class="browser">
+        <div class="browser__bar" aria-hidden="true"><i></i><i></i><i></i><span>artisan-dental-redesign-concept.netlify.app</span></div>
+        <video data-auto muted loop playsinline preload="metadata" poster="assets/artisan-desktop.jpg" aria-label="Screen recording scrolling through the Artisan Dental redesign on desktop"><source src="assets/artisan-desktop.mp4" type="video/mp4"></video>
+      </div>
+      <div class="phone"><video data-auto muted loop playsinline preload="metadata" poster="assets/artisan-mobile.jpg" aria-label="The same redesign on a phone"><source src="assets/artisan-mobile.mp4" type="video/mp4"></video></div>
+      <figcaption>Real screen recording: the Artisan Dental redesign on desktop and phone.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="band work" id="work">
+  <div class="wrap">
+    <h2 class="rise">Selected work</h2>
+
+    <article class="case rise">
+      <div class="case__media">
+        <div class="browser">
+          <div class="browser__bar" aria-hidden="true"><i></i><i></i><i></i><span>Artisan Dental · redesign</span></div>
+          <video data-auto muted loop playsinline preload="none" poster="assets/artisan-desktop.jpg" aria-label="Scroll-through of the Artisan Dental redesign"><source src="assets/artisan-desktop.mp4" type="video/mp4"></video>
+        </div>
+      </div>
+      <div>
+        <ul class="meta"><li class="concept">Concept</li><li>Healthcare</li><li>Website redesign</li><li>2026</li></ul>
+        <h3>Artisan Dental</h3>
+        <p>A full redesign for an independent, Certified B Corp dental practice in downtown Madison, Wisconsin, built to make an award-winning practice look as good online as it is in person.</p>
+        <ul class="did">
+          <li>Twelve sections, from doctor profiles to sustainability</li>
+          <li>Every name, bio, award and review checked against the practice's own site</li>
+          <li>The practice's real photography, optimised for speed</li>
+          <li>Mobile-first, keyboard-accessible, reduced-motion aware</li>
+        </ul>
+        <a class="link" href="https://artisan-dental-redesign-concept.netlify.app" target="_blank" rel="noopener">View the live concept ↗</a>
+      </div>
+    </article>
+
+    <article class="case case--flip rise">
+      <div class="case__media">
+        <div class="browser">
+          <div class="browser__bar" aria-hidden="true"><i></i><i></i><i></i><span>Aurelia · residences</span></div>
+          <video data-auto muted loop playsinline preload="none" poster="assets/aurelia.jpg" aria-label="Scroll-through of the Aurelia residences landing page"><source src="assets/aurelia.mp4" type="video/mp4"></video>
+        </div>
+      </div>
+      <div>
+        <ul class="meta"><li class="concept">Concept</li><li>Real estate</li><li>Landing page</li><li>Motion reel</li></ul>
+        <h3>Aurelia Residences</h3>
+        <p>A quiet-luxury landing page for a residential developer: editorial typography, property showcases, an amenities gallery and a visit-booking flow, cut into a social-ready motion reel.</p>
+        <ul class="did">
+          <li>Editorial serif system with generous whitespace</li>
+          <li>Property cards and a featured-residence spotlight</li>
+          <li>Vertical 9:16 reel for Instagram and Reels</li>
+        </ul>
+      </div>
+    </article>
+
+    <p class="note">Concept projects are self-initiated designs and were not commissioned by the businesses shown.</p>
+  </div>
+</section>
+
+<section class="band" id="services">
+  <div class="wrap">
+    <h2 class="rise">What we make</h2>
+    <div class="svc">
+      <article class="rise"><h3>Website design &amp; build</h3><p>Fast, hand-built sites with a clear path to booking, calling or buying.</p></article>
+      <article class="rise"><h3>Redesigns</h3><p>Your real content, photos and reputation, presented the way they deserve.</p></article>
+      <article class="rise"><h3>Motion &amp; video reels</h3><p>Short promo and social videos that show the work in motion.</p></article>
+      <article class="rise"><h3>Branding</h3><p>Logos, type and colour that hold together from website to storefront.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="band proc" id="process">
+  <div class="wrap">
+    <h2 class="rise">How a project runs</h2>
+    <ol class="steps">
+      <li class="rise"><h3>Research</h3><p>We study your current site, your services and your competitors before drawing anything.</p></li>
+      <li class="rise"><h3>Design</h3><p>A full homepage design with your real content, so you judge the real thing.</p></li>
+      <li class="rise"><h3>Build</h3><p>Hand-coded, mobile-first and tested on real phones and browsers.</p></li>
+      <li class="rise"><h3>Launch</h3><p>We put it live on your domain and hand over everything you need.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap promise">
+    <h2 class="rise">What you can count on</h2>
+    <ul>
+      <li class="rise"><strong>Accurate content</strong><span>Nothing invented. Facts, credentials and reviews come from you.</span></li>
+      <li class="rise"><strong>Built for phones</strong><span>Designed for the screen most of your customers use first.</span></li>
+      <li class="rise"><strong>Fast and accessible</strong><span>Optimised images, readable contrast, keyboard navigation.</span></li>
+      <li class="rise"><strong>You own it</strong><span>Your site, your domain, your files. No lock-in.</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="band contact" id="contact">
+  <div class="wrap">
+    <div>
+      <p class="big rise">Let's make it <i>other.</i></p>
+      <p class="rise">Tell us about your business and what's not working on your current site. We'll reply with honest thoughts and next steps.</p>
+    </div>
+    <form name="contact" method="POST" data-netlify="true" netlify-honeypot="company_url" id="form" class="rise">
+      <input type="hidden" name="form-name" value="contact">
+      <label class="hp">Leave empty <input name="company_url" tabindex="-1" autocomplete="off"></label>
+      <div class="row">
+        <label>Your name<input name="name" autocomplete="name" required></label>
+        <label>Email<input name="email" type="email" autocomplete="email" required></label>
+      </div>
+      <div class="row">
+        <label>Business<input name="business" autocomplete="organization"></label>
+        <label>Current website<input name="website" type="url" placeholder="https://" inputmode="url"></label>
+      </div>
+      <label>What do you need?
+        <select name="service"><option>Website design &amp; build</option><option>Redesign</option><option>Motion / video reel</option><option>Branding</option><option>Not sure yet</option></select>
+      </label>
+      <label>Message<textarea name="message" rows="4" required></textarea></label>
+      <button class="btn" type="submit">Send enquiry</button>
+      <p class="status" id="status" role="status" aria-live="polite"></p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap"><span class="mark">OTHER<i>.</i>FORM</span><span>© <span id="yr">2026</span> OTHER.FORM. Websites, redesigns, motion and branding.</span></div></footer>
+
+<script>
+{
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+document.getElementById('yr').textContent=new Date().getFullYear();
+const nav=document.getElementById('nav');
+addEventListener('scroll',()=>nav.classList.toggle('solid',scrollY>10),{passive:true});
+
+const rio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');rio.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.rise').forEach(el=>rio.observe(el));
+
+// videos play only while visible; with reduced motion they get controls instead of autoplay
+const vids=[...document.querySelectorAll('video[data-auto]')];
+if(reduce){vids.forEach(v=>v.controls=true)}
+else{
+  const vio=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){v.play().catch(()=>{v.controls=true})}else v.pause()}),{threshold:.25});
+  vids.forEach(v=>vio.observe(v));
+}
+
+// contact form: posts to Netlify Forms; shows a clear result either way
+const form=document.getElementById('form'),status=document.getElementById('status');
+form.addEventListener('submit',async e=>{
+  e.preventDefault();
+  if(!form.reportValidity())return;
+  status.textContent='Sending…';
+  try{
+    const r=await fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(new FormData(form)).toString()});
+    if(!r.ok)throw new Error(r.status);
+    form.reset();status.textContent='Thanks, your enquiry was sent. We will be in touch soon.';
+  }catch{status.textContent='Sorry, that did not send. Please try again in a moment.'}
+});
+}
+</script>
+</body>
+</html>
