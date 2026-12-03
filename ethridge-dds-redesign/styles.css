@@ -34,7 +34,7 @@ em { font-family: var(--serif); font-style: italic; font-weight: 400; letter-spa
 p { margin: 0 0 1em; color: var(--muted); }
 .container { width: min(1200px, 100% - 40px); margin-inline: auto; }
 .center { text-align: center; }
-.fine { font-size: .82rem; color: #6a7a90; }
+.fine { font-size: .82rem; color: #56677e; }
 .skip { position: absolute; left: -999px; top: 8px; z-index: 100; background: var(--navy); color: #fff; padding: 10px 16px; border-radius: 10px; }
 .skip:focus { left: 8px; }
 :focus-visible { outline: 3px solid var(--sky); outline-offset: 3px; border-radius: 8px; }
@@ -138,7 +138,7 @@ p { margin: 0 0 1em; color: var(--muted); }
 .hv-photo img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.06); }
 .hv-sheen { position: absolute; inset: 0; background: linear-gradient(115deg, rgba(255,255,255,.35) 0%, transparent 32%, transparent 70%, rgba(11,31,58,.18)); pointer-events: none; }
 .hv-float { border-radius: 20px; padding: 14px 18px; display: flex; align-items: center; gap: 12px; animation: bob 7s ease-in-out infinite; }
-.hv-float small { display: block; font-size: .72rem; color: var(--muted); }
+.hv-float small { display: block; font-size: .78rem; color: var(--muted); }
 .hv-float strong { font-size: .95rem; }
 .hv-card-a { top: 9%; left: -4%; }
 .hv-card-b { bottom: 12%; right: -4%; flex-direction: column; align-items: flex-start; gap: 4px; max-width: 240px; animation-delay: -2.5s; }
@@ -166,7 +166,7 @@ p { margin: 0 0 1em; color: var(--muted); }
 .portrait { border-radius: 34px; padding: 14px; aspect-ratio: 4/5; transition: transform .6s var(--ease); }
 .portrait-ph { height: 100%; border-radius: 24px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; text-align: center; background: radial-gradient(circle at 30% 20%, #e8f4fe, #c9def2 70%, #b6cfe8); color: var(--navy-2); }
 .monogram { font-family: var(--serif); font-size: 7rem; line-height: 1; font-style: italic; color: var(--navy); opacity: .85; }
-.portrait-ph small { font-size: .8rem; color: var(--muted); }
+.portrait-ph small { font-size: .8rem; color: var(--navy-2); }
 .about-badge { position: absolute; right: -24px; bottom: 34px; border-radius: 20px; padding: 16px 20px; display: flex; flex-direction: column; animation: bob 7s ease-in-out infinite; }
 .about-badge strong { font-size: 1.4rem; letter-spacing: -.02em; }
 .about-badge span { font-size: .8rem; color: var(--muted); max-width: 170px; }
@@ -190,7 +190,7 @@ p { margin: 0 0 1em; color: var(--muted); }
 .svc-wide .svc-body { width: min(470px, 100% - 28px); align-self: center; margin-left: auto; margin-right: 22px; }
 .svc-body h3 { margin-bottom: .55em; }
 .svc-body p { font-size: .93rem; }
-.svc-cat { font-size: .74rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: #2f7fc1; margin: 10px 0 4px; }
+.svc-cat { font-size: .74rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: #22629a; margin: 10px 0 4px; }
 .svc-ico { width: 44px; height: 44px; border-radius: 14px; display: grid; place-items: center; background: linear-gradient(160deg, var(--navy-2), var(--navy)); color: #bfe3fc; box-shadow: inset 0 1px 0 rgba(255,255,255,.25), 0 8px 16px -8px rgba(11,31,58,.6); }
 .svc-ico-alert { background: linear-gradient(160deg, #2f7fc1, var(--navy-2)); }
 .tags { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; padding: 0; margin: 0 0 16px; }
@@ -426,3 +426,10 @@ p { margin: 0 0 1em; color: var(--muted); }
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
   .glass { background: rgba(255,255,255,.96); }
 }
+
+/* icon sits beside the heading instead of stacked above it */
+.why-card:not(.why-wide), .pay-card { display: grid; grid-template-columns: auto 1fr; column-gap: 14px; align-items: center; align-content: start; }
+.why-card:not(.why-wide) > :not(.why-ico):not(h3), .pay-card > :not(.svc-ico):not(h3) { grid-column: 1 / -1; }
+.why-card:not(.why-wide) .why-ico { margin: 0; }
+.why-card:not(.why-wide) h3, .pay-card h3 { margin: 0; }
+.why-card:not(.why-wide) p, .pay-card p { margin-top: 16px; }

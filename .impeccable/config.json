@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "icon-tile-stack",
+        "value": "*",
+        "files": [
+          "ethridge-dds-redesign/index.html"
+        ],
+        "createdAt": "2026-12-03T13:24:15.571Z",
+        "reason": "assistant: CSS grid places icons beside h3 (verified in screenshots); detector reads DOM order only"
+      }
+    ]
+  }
+}
