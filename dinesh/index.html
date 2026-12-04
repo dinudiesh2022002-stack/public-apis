@@ -62,6 +62,8 @@ h2 em{font-style:normal;-webkit-text-stroke:1.5px var(--fg);color:transparent}
 .glass{border-radius:26px;position:relative}
 .glass::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(160deg,rgba(255,255,255,.55),rgba(255,255,255,0) 32%)}
 .glass>*{position:relative;z-index:1}
+/* no glass on glass: controls sitting on a glass surface use a plain fill */
+.glass .btn.ghost,.glass .badge,.portrait .tag{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(255,255,255,.75);border:1px solid var(--line);box-shadow:none}
 
 /* profile */
 .profile{display:grid;grid-template-columns:.8fr 1.2fr;gap:56px;align-items:center;perspective:1000px}
