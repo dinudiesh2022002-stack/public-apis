@@ -60,7 +60,7 @@ h2 em{font-style:normal;-webkit-text-stroke:1.5px var(--fg);color:transparent}
 .card-me{padding:28px;transition:transform .2s}
 .card-me .face{aspect-ratio:1;border-radius:18px;display:grid;place-items:center;font-weight:800;font-size:180px;font-stretch:62%;background:radial-gradient(circle at 50% 30%,#2b2836,#111115);color:var(--accent);overflow:hidden}
 .card-me .row{display:flex;justify-content:space-between;align-items:center;margin-top:18px;font-size:13px}
-.profile h3{font-size:clamp(40px,5vw,72px);font-stretch:80%;margin:16px 0 22px}
+.profile h2{text-transform:none;font-size:clamp(40px,5vw,72px);font-stretch:80%;margin:16px 0 22px}
 .profile p{color:var(--soft);max-width:52ch}
 .chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
 .chip{padding:14px 18px;border-radius:16px}.chip b{display:block;font-size:15px}.chip span{font-size:12px;color:var(--soft);letter-spacing:.06em;text-transform:uppercase}
@@ -88,11 +88,11 @@ h2 em{font-style:normal;-webkit-text-stroke:1.5px var(--fg);color:transparent}
 .tnote{position:absolute;left:32px;bottom:30px;z-index:5;max-width:360px;font-size:12px;color:var(--soft)}
 
 .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;perspective:1000px}
-.step{padding:30px 26px}.step b{font-size:44px;font-stretch:70%;color:var(--accent)}.step h4{font-size:22px;margin:14px 0 8px}.step p{color:var(--soft);font-size:15px}
+.step{padding:30px 26px}.step b{font-size:44px;font-stretch:70%;color:var(--accent)}.step h3{font-size:22px;margin:14px 0 8px}.step p{color:var(--soft);font-size:15px}
 
 .contact{display:grid;grid-template-columns:1fr 1fr;gap:40px}
 .contact .glass{padding:36px}
-.contact h3{font-size:clamp(40px,5vw,68px);font-stretch:75%;margin:18px 0}
+.contact h2{text-transform:none;font-size:clamp(40px,5vw,68px);font-stretch:75%;margin:18px 0}
 .contact p{color:var(--soft)}
 form{display:grid;gap:14px}
 label{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--soft)}
@@ -148,8 +148,8 @@ footer{padding:80px 0 34px;overflow:hidden}
 <section id="about"><div class="wrap profile">
   <div class="glass card-me rv" id="tilt"><div class="face">D</div><div class="row"><span><span class="dot" style="margin-right:8px"></span>Open for projects</span><span class="mono">2026</span></div></div>
   <div class="rv">
-    <p class="mono">// Profile</p>
-    <h3>Hello, I'm Dinesh.</h3>
+    
+    <h2>Hello, I'm Dinesh.</h2>
     <p>I'm the founder of OTHER.FORM, a small studio for websites, motion and brand work. I handle every project myself, from the first sketch to the live site, so you always talk to the person doing the work.</p>
     <div class="chips">
       <div class="glass chip"><b>Web design</b><span>+ build</span></div>
@@ -185,15 +185,15 @@ footer{padding:80px 0 34px;overflow:hidden}
 <section id="process"><div class="wrap">
   <div class="head"><h2 class="rv">How I <em>work</em></h2></div>
   <div class="steps">
-    <div class="glass step rv"><b>01</b><h4>Research</h4><p>Your business, your customers and the competition.</p></div>
-    <div class="glass step rv"><b>02</b><h4>Design</h4><p>A clear direction you approve before anything is built.</p></div>
-    <div class="glass step rv"><b>03</b><h4>Build</h4><p>Fast, mobile-first and accessible, tested on real devices.</p></div>
-    <div class="glass step rv"><b>04</b><h4>Launch</h4><p>Go live, then a short handover so you can run it.</p></div>
+    <div class="glass step rv"><b>01</b><h3>Research</h3><p>Your business, your customers and the competition.</p></div>
+    <div class="glass step rv"><b>02</b><h3>Design</h3><p>A clear direction you approve before anything is built.</p></div>
+    <div class="glass step rv"><b>03</b><h3>Build</h3><p>Fast, mobile-first and accessible, tested on real devices.</p></div>
+    <div class="glass step rv"><b>04</b><h3>Launch</h3><p>Go live, then a short handover so you can run it.</p></div>
   </div>
 </div></section>
 
 <section id="contact" style="padding-top:0"><div class="wrap contact">
-  <div class="glass rv"><p class="mono">// Contact</p><h3>Let's build something exceptional.</h3><p>Tell me about your business and what you need. I read every message myself.</p></div>
+  <div class="glass rv"><h2>Let's build something exceptional.</h2><p>Tell me about your business and what you need. I read every message myself.</p></div>
   <div class="glass rv">
     <form name="contact" method="POST" data-netlify="true" netlify-honeypot="company_url" id="form">
       <input type="hidden" name="form-name" value="contact">
