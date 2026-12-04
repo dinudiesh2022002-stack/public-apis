@@ -35,10 +35,12 @@ nav ul a:hover{color:var(--fg)}
 .stage{position:sticky;top:0;height:100vh;overflow:hidden;display:grid;place-items:center;perspective:1200px}
 .spot{position:absolute;width:120vmax;height:120vmax;border-radius:50%;background:radial-gradient(circle,rgba(91,69,255,.16),rgba(91,69,255,.04) 35%,transparent 60%);transform:scale(calc(.7 + var(--p,0)*.6))}
 .portrait{position:absolute;right:7vw;top:50%;width:min(36vw,500px);aspect-ratio:4/5;border-radius:28px;overflow:hidden;transform-style:preserve-3d;
-  transform:translateY(-50%) translateZ(calc(var(--p,0)*-260px)) rotateY(calc(-14deg + var(--p,0)*-38deg)) rotateX(calc(var(--p,0)*10deg));
+  transform:translateY(-50%) translateZ(calc(var(--p,0)*-120px)) rotateY(calc(-12deg + var(--p,0)*18deg)) rotateX(calc(var(--p,0)*6deg));
   }
-.portrait img{position:absolute;inset:0;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.05)}
-.portrait .initial{position:absolute;inset:0;display:grid;place-items:center;font-weight:800;font-size:clamp(220px,30vw,420px);font-stretch:62%;line-height:1;color:rgba(17,17,20,.82)}
+/* 360: four real angles cross-fade while the head squeezes through each quarter turn */
+.spin{position:absolute;inset:0}
+.spin img,.card-me .face img{position:absolute;inset:0;height:100%;object-fit:cover;object-position:50% 35%;filter:grayscale(1) contrast(1.08);mix-blend-mode:multiply}
+.spin img{opacity:0}.spin img:first-child{opacity:1}
 .portrait .tag{position:absolute;left:18px;bottom:18px;display:flex;align-items:center;gap:8px;padding:9px 14px;border-radius:99px;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase}
 .copy{position:relative;z-index:2;width:100%;max-width:1240px;padding:0 32px;transform:translateZ(calc(var(--p,0)*120px));transform-style:preserve-3d}
 .hi{margin-bottom:22px}
@@ -68,7 +70,7 @@ h2 em{font-style:normal;-webkit-text-stroke:1.5px var(--fg);color:transparent}
 /* profile */
 .profile{display:grid;grid-template-columns:.8fr 1.2fr;gap:56px;align-items:center;perspective:1000px}
 .card-me{padding:28px;transition:transform .2s}
-.card-me .face{aspect-ratio:1;border-radius:18px;display:grid;place-items:center;font-weight:800;font-size:180px;font-stretch:62%;background:radial-gradient(circle at 50% 30%,rgba(255,255,255,.9),rgba(207,198,255,.55));color:var(--accent);overflow:hidden}
+.card-me .face{position:relative;aspect-ratio:1;border-radius:18px;display:grid;place-items:center;font-weight:800;font-size:180px;font-stretch:62%;background:radial-gradient(circle at 50% 30%,rgba(255,255,255,.9),rgba(207,198,255,.55));color:var(--accent);overflow:hidden}
 .card-me .row{display:flex;justify-content:space-between;align-items:center;margin-top:18px;font-size:13px}
 .profile h2{text-transform:none;font-size:clamp(40px,5vw,72px);font-stretch:80%;margin:16px 0 22px}
 .profile p{color:var(--soft);max-width:52ch}
@@ -121,7 +123,9 @@ footer{padding:80px 0 34px;overflow:hidden}
 
 @media (max-width:900px){
   nav ul{display:none}
-  .portrait{right:auto;left:50%;top:auto;bottom:-4vh;width:72vw;opacity:.45;transform:translateX(-50%) rotateY(calc(var(--p,0)*-30deg)) rotateX(calc(var(--p,0)*10deg))}
+  .stage{align-items:end;padding-bottom:84px}
+  .portrait{right:20px;top:92px;width:44vw;transform:rotateY(-8deg)}.portrait .tag{display:none}
+  .role{font-size:clamp(52px,15vw,80px)}
   .profile,.contact{grid-template-columns:1fr}.steps{grid-template-columns:1fr 1fr}
   .card-me{max-width:340px}
   .thead{top:80px}.tcard{top:54%}.tnote{display:none}
@@ -142,7 +146,7 @@ footer{padding:80px 0 34px;overflow:hidden}
   <div class="stage">
     <div class="spot"></div>
     <!-- photo slot: replace .initial with <img src="assets/dinesh.jpg" alt="Dinesh"> -->
-    <div class="portrait" aria-hidden="true"><div class="initial">D</div><div class="tag"><span class="dot"></span>Open for projects</div></div>
+    <div class="portrait"><div class="spin"><img src="assets/me-0.jpg" alt="Dinesh"><img src="assets/me-1.jpg" alt=""><img src="assets/me-2.jpg" alt=""><img src="assets/me-3.jpg" alt=""></div><div class="tag"><span class="dot"></span>Open for projects</div></div>
     <div class="copy">
       <p class="mono hi">Hi, I'm <u>Dinesh</u> · Founder, OTHER.FORM</p>
       <h1 class="role" aria-label="Web designer, creative developer, motion maker, brand builder">
@@ -156,7 +160,7 @@ footer{padding:80px 0 34px;overflow:hidden}
 </header>
 
 <section id="about"><div class="wrap profile">
-  <div class="glass card-me rv" id="tilt"><div class="face">D</div><div class="row"><span><span class="dot" style="margin-right:8px"></span>Open for projects</span><span class="mono">2026</span></div></div>
+  <div class="glass card-me rv" id="tilt"><div class="face"><img src="assets/me-0.jpg" alt="Dinesh, founder of OTHER.FORM"></div><div class="row"><span><span class="dot" style="margin-right:8px"></span>Open for projects</span><span class="mono">2026</span></div></div>
   <div class="rv">
     
     <h2>Hello, I'm Dinesh.</h2>
@@ -229,11 +233,15 @@ const rio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.tar
 document.querySelectorAll('.rv').forEach(el=>rio.observe(el));
 
 // hero: progress drives the 3D portrait (CSS var) and the rotating role word
-const hero=document.querySelector('.hero'),roles=[...document.querySelectorAll('.role span')];
+const spin=document.querySelector('.spin'),views=[...spin.children],hero=document.querySelector('.hero'),roles=[...document.querySelectorAll('.role span')];
 let lastRole=-1;
 function heroFrame(){const p=prog(hero);hero.style.setProperty('--p',p.toFixed(3));
   const i=Math.min(roles.length-1,Math.floor(p*roles.length*.999));
-  if(i!==lastRole){roles.forEach((s,j)=>s.classList.toggle('on',j===i));lastRole=i}}
+  if(i!==lastRole){roles.forEach((s,j)=>s.classList.toggle('on',j===i));lastRole=i}
+  // one full turn across the hero: front, side, back, other side, front
+  const a=(p*4)%4,k=Math.floor(a),f=a-k,e=clamp((f-.42)/.16,0,1);
+  views.forEach((v,j)=>v.style.opacity=j===k?1-e:j===(k+1)%4?e:0);
+  spin.style.transform=`scaleX(${(1-.18*Math.sin(Math.PI*f)).toFixed(3)})`}
 
 // work tunnel: each card sits deeper in Z; scroll moves the camera forward through them
 const tun=document.querySelector('.tunnel'),cards=[...tun.querySelectorAll('.tcard')],N=cards.length,tc=document.getElementById('tc');
