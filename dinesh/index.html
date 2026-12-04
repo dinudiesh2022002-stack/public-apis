@@ -4,6 +4,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Dinesh · Founder, OTHER.FORM</title>
 <meta name="description" content="Dinesh designs and builds websites, motion reels and brands for local businesses. Founder of OTHER.FORM.">
+<script>if(matchMedia('(max-width:900px),(pointer:coarse)').matches)document.documentElement.classList.add('lite')</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet">
 <style>
@@ -131,18 +132,30 @@ footer{padding:80px 0 34px;overflow:hidden}
   .stage{align-items:end;padding-bottom:84px}
   .portrait{right:0;top:76px;bottom:auto;width:100%;height:38vh}
   .role{font-size:clamp(52px,15vw,80px)}
-  .profile,.contact,.live{grid-template-columns:1fr}.steps{grid-template-columns:1fr 1fr}
+  .profile,.contact,.live{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:1fr 1fr}
   .card-me{max-width:340px}
   .thead{top:80px}.tcard{top:54%}.tnote{display:none}
 }
 /* performance: no live blur on moving 3D cards; phones get no blur except the nav, and a still colour field */
 .tcard{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(255,255,255,.9)}
-.spin{will-change:transform}.spin img{will-change:opacity}
 @media (max-width:900px),(pointer:coarse){
   body::before{animation:none}
   .glass,.btn.ghost,.badge{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(255,255,255,.8)}
   .glass::after{display:none}
 }
+/* phones (.lite): no scroll-driven scenes at all; normal scrolling, a plain card list, drag to turn the photo */
+.lite .hero{height:auto}
+.lite .stage{position:relative;height:auto;min-height:100svh}
+.lite .tunnel{height:auto;padding:110px 0 40px}
+.lite .tstage{position:static;height:auto;overflow:visible;perspective:none}
+.lite .thead{position:static;padding:0 20px 32px}
+.lite .cam{position:static;display:grid;grid-template-columns:minmax(0,1fr);gap:20px;padding:0 20px}
+.lite .tcard,.lite .site{min-width:0}
+.lite .tcard{position:static;width:auto;transform:none!important;opacity:1!important;visibility:visible!important}
+.lite .tcount,.lite .thead p,.lite .bar{display:none}.lite .tnote{display:block;position:static;padding:16px 20px 0;max-width:none}
+.lite .rv{transform:translateY(24px);transition-duration:.6s}.lite .rv.in{transform:none}
+.lite nav{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(255,255,255,.92)}
+.lite .portrait{touch-action:pan-y}
 @media (prefers-reduced-motion:reduce){
   *{transition:none!important;animation:none!important}
   .rv{opacity:1;transform:none}.hero{height:100vh}
@@ -158,7 +171,7 @@ footer{padding:80px 0 34px;overflow:hidden}
 <header class="hero" id="top">
   <div class="stage">
     <!-- photo slot: replace .initial with <img src="assets/dinesh.jpg" alt="Dinesh"> -->
-    <div class="portrait"><div class="spin"><img src="assets/me-0.webp" alt="Dinesh"><img src="assets/me-1.webp" alt=""><img src="assets/me-2.webp" alt=""><img src="assets/me-3.webp" alt=""></div></div>
+    <div class="portrait"><div class="spin"><img src="assets/spin/00.webp" alt="Dinesh" width="800" height="664"></div></div>
     <div class="copy">
       <p class="mono hi">Hi, I'm <u>Dinesh</u> · Founder, OTHER.FORM</p>
       <h1 class="role" aria-label="Web designer, creative developer, motion maker, brand builder">
@@ -255,25 +268,25 @@ const rio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.tar
 document.querySelectorAll('.rv').forEach(el=>rio.observe(el));
 
 // hero: progress drives the 3D portrait (CSS var) and the rotating role word
-const spin=document.querySelector('.spin'),views=[...spin.children],hero=document.querySelector('.hero'),roles=[...document.querySelectorAll('.role span')];
+const spin=document.querySelector('.spin'),hero=document.querySelector('.hero'),roles=[...document.querySelectorAll('.role span')];
 let lastRole=-1;
 function heroFrame(){const p=prog(hero);hero.style.setProperty('--p',p.toFixed(3));
   const i=Math.min(roles.length-1,Math.floor(p*roles.length*.999));
   if(i!==lastRole){roles.forEach((s,j)=>s.classList.toggle('on',j===i));lastRole=i}
-  if(!fine){goal=p*360;if(!spinning)ease()}}  // touch screens: scrolling spins one full turn, eased
+  if(!fine){goal=p*P;if(!spinning)ease()}}  // touch screens: scrolling spins one full turn, eased
 
-// theta in degrees: 0 front, 90 facing right, 180 back, 270 facing left
-function turn(theta){
-  const a=((theta%360)+360)%360/90,k=Math.floor(a)%4,f=a-Math.floor(a),e=clamp((f-.44)/.12,0,1);
-  views.forEach((v,j)=>v.style.opacity=j===k?1-e:j===(k+1)%4?e:0);
-  spin.style.transform=`rotateY(${(Math.sin(theta*Math.PI/180)*14).toFixed(2)}deg) scaleX(${(1-.14*Math.sin(Math.PI*f)).toFixed(3)})`}
+// 360 turn from 79 video frames; f is a frame position, 78 frames per full turn (frame 78 = frame 0)
+const P=78,frames=[],img=spin.firstElementChild,src=i=>`assets/spin/${String(i).padStart(2,'0')}.webp`;
+let shown=0;
+function turn(f){const i=Math.round(((f%P)+P)%P)%P;if(i!==shown){shown=i;img.src=(frames[i]||{}).src||src(i)}}
+addEventListener('load',()=>{for(let i=0;i<P;i++){const im=new Image();im.src=src(i);im.decode&&im.decode().catch(()=>{});frames[i]=im}});
 
 // mouse: he turns to face the cursor, left edge = left profile, right edge = right profile
 const fine=matchMedia('(hover:hover) and (pointer:fine)').matches,portrait=document.querySelector('.portrait');
 let ang=0,goal=0,spinning=0;
-function ease(){ang+=(goal-ang)*.12;turn(ang);spinning=Math.abs(goal-ang)>.05?requestAnimationFrame(ease):0}
+function ease(){ang+=(goal-ang)*.15;turn(ang);spinning=Math.abs(goal-ang)>.02?requestAnimationFrame(ease):0}
 if(fine&&!reduce){
-  portrait.addEventListener('pointermove',e=>{const r=portrait.getBoundingClientRect(),R=Math.min(r.right,innerWidth);goal=clamp((e.clientX-r.left)/(R-r.left)*2-1,-1,1)*90;if(!spinning)ease()});
+  portrait.addEventListener('pointermove',e=>{const r=portrait.getBoundingClientRect(),R=Math.min(r.right,innerWidth);const u=clamp((e.clientX-r.left)/(R-r.left)*2-1,-1,1);goal=u<0?-u*18:-u*30;if(!spinning)ease()});
   portrait.addEventListener('pointerleave',()=>{goal=0;if(!spinning)ease()});
 }
 
@@ -300,7 +313,20 @@ function tunnelFrame(){
   if(f!==lastFront){tc.textContent=String(f+1).padStart(2,'0');lastFront=f}
 }
 
-if(!reduce){
+const lite=document.documentElement.classList.contains('lite');
+if(lite&&!reduce){
+  document.querySelector('.scrub').lastChild.textContent='Drag the photo to turn me';
+  // title words cycle on a timer instead of scroll
+  let r=0;setInterval(()=>{r=(r+1)%roles.length;roles.forEach((s,j)=>s.classList.toggle('on',j===r))},2400);
+  // drag sideways on the photo to turn him all the way round
+  let x0=null,a0=0;
+  portrait.addEventListener('pointerdown',e=>{x0=e.clientX;a0=goal});
+  portrait.addEventListener('pointermove',e=>{if(x0===null)return;goal=a0-(e.clientX-x0)*.22;if(!spinning)ease()});
+  ['pointerup','pointercancel','pointerleave'].forEach(t=>portrait.addEventListener(t,()=>x0=null));
+  // project videos play only while on screen
+  const vio=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;e.isIntersecting?v.play().catch(()=>{}):v.pause()}),{threshold:.5});
+  cards.forEach(c=>{const v=c.querySelector('video');if(v)vio.observe(v)});
+}else if(!reduce){
   const near=el=>{const r=el.getBoundingClientRect();return r.bottom>-200&&r.top<innerHeight+200};
   let raf=0;const frame=()=>{raf=0;if(near(hero))heroFrame();if(near(tun))tunnelFrame()};
   addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(frame)},{passive:true});
