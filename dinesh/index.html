@@ -31,8 +31,8 @@ nav ul a:hover{color:var(--fg)}
 .btn.ghost{color:var(--fg)}
 
 /* HERO: sticky 3D stage, scroll turns the portrait card in space */
-.hero{height:240vh;position:relative}
-.stage{position:sticky;top:0;height:100vh;overflow:hidden;display:grid;place-items:center;perspective:1200px}
+.hero{height:240vh;height:240svh;position:relative}
+.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:grid;place-items:center;perspective:1200px}
 .portrait{position:absolute;right:-2vw;bottom:0;width:min(62vw,1040px);height:92vh;perspective:1000px;z-index:1}
 /* 360: four real angles cross-fade while the head squeezes through each quarter turn */
 .spin{position:absolute;inset:0;transform-style:preserve-3d;-webkit-mask-image:linear-gradient(to bottom,#000 58%,transparent 94%),radial-gradient(ellipse 52% 88% at 50% 28%,#000 62%,transparent 100%);mask-image:linear-gradient(to bottom,#000 58%,transparent 94%),radial-gradient(ellipse 52% 88% at 50% 28%,#000 62%,transparent 100%);-webkit-mask-composite:source-in;mask-composite:intersect}
@@ -81,8 +81,8 @@ h2 em{font-style:normal;-webkit-text-stroke:1.5px var(--fg);color:transparent}
 @keyframes mq{to{transform:translateX(-50%)}}
 
 /* WORK: 3D depth tunnel. Scroll flies the camera through the projects */
-.tunnel{height:calc(var(--n,7) * 85vh);padding:0}
-.tstage{position:sticky;top:0;height:100vh;overflow:hidden;perspective:1100px;perspective-origin:50% 45%}
+.tunnel{height:calc(var(--n,7) * 85vh);height:calc(var(--n,7) * 85svh);padding:0}
+.tstage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;perspective:1100px;perspective-origin:50% 45%}
 .thead{position:absolute;left:0;right:0;top:96px;z-index:5;display:flex;justify-content:space-between;align-items:flex-end;pointer-events:none}
 .thead h2{font-size:clamp(40px,5.4vw,80px)}
 .cam{position:absolute;inset:0;transform-style:preserve-3d}
@@ -135,6 +135,14 @@ footer{padding:80px 0 34px;overflow:hidden}
   .card-me{max-width:340px}
   .thead{top:80px}.tcard{top:54%}.tnote{display:none}
 }
+/* performance: no live blur on moving 3D cards; phones get no blur except the nav, and a still colour field */
+.tcard{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(255,255,255,.9)}
+.spin{will-change:transform}.spin img{will-change:opacity}
+@media (max-width:900px),(pointer:coarse){
+  body::before{animation:none}
+  .glass,.btn.ghost,.badge{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(255,255,255,.8)}
+  .glass::after{display:none}
+}
 @media (prefers-reduced-motion:reduce){
   *{transition:none!important;animation:none!important}
   .rv{opacity:1;transform:none}.hero{height:100vh}
@@ -185,14 +193,14 @@ footer{padding:80px 0 34px;overflow:hidden}
     <div class="thead wrap"><h2>Selected <em>work</em></h2><p class="mono">Scroll to fly through</p></div>
     <div class="cam">
       <article class="glass tcard">
-        <video muted loop playsinline preload="none" poster="assets/artisan-desktop.jpg" aria-label="Scroll-through of the Artisan Dental redesign"><source src="assets/artisan-desktop.mp4" type="video/mp4"></video>
+        <video muted loop playsinline preload="none" poster="assets/artisan-desktop.jpg" aria-label="Scroll-through of the Artisan Dental redesign"><source media="(max-width:900px)" src="assets/artisan-desktop-sm.mp4" type="video/mp4"><source src="assets/artisan-desktop.mp4" type="video/mp4"></video>
         <div class="tmeta"><div><h3>Artisan Dental</h3><p>Dental practice redesign · Concept</p></div><a class="btn ghost" href="https://artisan-dental-redesign-concept.netlify.app" target="_blank" rel="noopener">View live ↗</a></div>
       </article>
-      <article class="glass tcard"><video muted loop playsinline preload="none" poster="assets/cafe.jpg" aria-label="Kiln Coffee website concept"><source src="assets/cafe.mp4" type="video/mp4"></video><div class="tmeta"><div><h3>Kiln Coffee</h3><p>Café website</p></div><span class="badge">Concept</span></div></article>
-      <article class="glass tcard"><video muted loop playsinline preload="none" poster="assets/gym.jpg" aria-label="IRONVALE gym website concept"><source src="assets/gym.mp4" type="video/mp4"></video><div class="tmeta"><div><h3>IRONVALE</h3><p>Gym website</p></div><span class="badge">Concept</span></div></article>
-      <article class="glass tcard"><video muted loop playsinline preload="none" poster="assets/estate.jpg" aria-label="Northline Estates website concept"><source src="assets/estate.mp4" type="video/mp4"></video><div class="tmeta"><div><h3>Northline Estates</h3><p>Real estate website</p></div><span class="badge">Concept</span></div></article>
-      <article class="glass tcard"><video muted loop playsinline preload="none" poster="assets/bar.jpg" aria-label="Velvet Hour website concept"><source src="assets/bar.mp4" type="video/mp4"></video><div class="tmeta"><div><h3>Velvet Hour</h3><p>Cocktail bar website</p></div><span class="badge">Concept</span></div></article>
-      <article class="glass tcard"><video muted loop playsinline preload="none" poster="assets/barber.jpg" aria-label="Gentry and Blade website concept"><source src="assets/barber.mp4" type="video/mp4"></video><div class="tmeta"><div><h3>Gentry &amp; Blade</h3><p>Barbershop website</p></div><span class="badge">Concept</span></div></article>
+      <article class="glass tcard"><video muted loop playsinline preload="none" poster="assets/cafe.jpg" aria-label="Kiln Coffee website concept"><source media="(max-width:900px)" src="assets/cafe-sm.mp4" type="video/mp4"><source src="assets/cafe.mp4" type="video/mp4"></video><div class="tmeta"><div><h3>Kiln Coffee</h3><p>Café website</p></div><span class="badge">Concept</span></div></article>
+      <article class="glass tcard"><video muted loop playsinline preload="none" poster="assets/gym.jpg" aria-label="IRONVALE gym website concept"><source media="(max-width:900px)" src="assets/gym-sm.mp4" type="video/mp4"><source src="assets/gym.mp4" type="video/mp4"></video><div class="tmeta"><div><h3>IRONVALE</h3><p>Gym website</p></div><span class="badge">Concept</span></div></article>
+      <article class="glass tcard"><video muted loop playsinline preload="none" poster="assets/estate.jpg" aria-label="Northline Estates website concept"><source media="(max-width:900px)" src="assets/estate-sm.mp4" type="video/mp4"><source src="assets/estate.mp4" type="video/mp4"></video><div class="tmeta"><div><h3>Northline Estates</h3><p>Real estate website</p></div><span class="badge">Concept</span></div></article>
+      <article class="glass tcard"><video muted loop playsinline preload="none" poster="assets/bar.jpg" aria-label="Velvet Hour website concept"><source media="(max-width:900px)" src="assets/bar-sm.mp4" type="video/mp4"><source src="assets/bar.mp4" type="video/mp4"></video><div class="tmeta"><div><h3>Velvet Hour</h3><p>Cocktail bar website</p></div><span class="badge">Concept</span></div></article>
+      <article class="glass tcard"><video muted loop playsinline preload="none" poster="assets/barber.jpg" aria-label="Gentry and Blade website concept"><source media="(max-width:900px)" src="assets/barber-sm.mp4" type="video/mp4"><source src="assets/barber.mp4" type="video/mp4"></video><div class="tmeta"><div><h3>Gentry &amp; Blade</h3><p>Barbershop website</p></div><span class="badge">Concept</span></div></article>
       <article class="glass tcard cta"><div><p class="mono">Next project</p><h3>Your business?</h3><a class="btn" href="#contact">Start a project →</a></div></article>
     </div>
     <p class="tnote">Concepts are self-initiated designs, not commissioned by the businesses shown.</p>
@@ -252,7 +260,7 @@ let lastRole=-1;
 function heroFrame(){const p=prog(hero);hero.style.setProperty('--p',p.toFixed(3));
   const i=Math.min(roles.length-1,Math.floor(p*roles.length*.999));
   if(i!==lastRole){roles.forEach((s,j)=>s.classList.toggle('on',j===i));lastRole=i}
-  if(!fine)turn(p*360)}  // touch screens: scrolling spins one full turn
+  if(!fine){goal=p*360;if(!spinning)ease()}}  // touch screens: scrolling spins one full turn, eased
 
 // theta in degrees: 0 front, 90 facing right, 180 back, 270 facing left
 function turn(theta){
@@ -293,7 +301,8 @@ function tunnelFrame(){
 }
 
 if(!reduce){
-  let raf=0;const frame=()=>{raf=0;heroFrame();tunnelFrame()};
+  const near=el=>{const r=el.getBoundingClientRect();return r.bottom>-200&&r.top<innerHeight+200};
+  let raf=0;const frame=()=>{raf=0;if(near(hero))heroFrame();if(near(tun))tunnelFrame()};
   addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(frame)},{passive:true});
   addEventListener('resize',frame);frame();
   // profile card tilts toward the pointer
