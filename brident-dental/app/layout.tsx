@@ -46,6 +46,8 @@ export const metadata: Metadata = {
   },
   twitter: { card: "summary_large_image", title, description, images: ["/og-image.jpg"] },
   formatDetection: { telephone: true },
+  // Design concept: keep it out of search results so it never competes with brident.com
+  robots: { index: false, follow: false },
 };
 
 export const viewport: Viewport = {
@@ -94,6 +96,13 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         >
           Skip to content
         </a>
+        <div className="bg-navy px-4 py-2 text-center text-[0.78rem] leading-snug text-white/85">
+          Design concept — not the official Brident website. To book, visit{" "}
+          <a href="https://www.brident.com/" className="font-medium text-white underline underline-offset-2">
+            brident.com
+          </a>{" "}
+          or call the office.
+        </div>
         {children}
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       </body>
