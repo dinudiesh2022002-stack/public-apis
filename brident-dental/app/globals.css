@@ -1,0 +1,136 @@
+@import "tailwindcss";
+
+/* ------------------------------------------------------------------
+   Brident design tokens
+   Palette taken from the reference: powder blue, lavender white,
+   sunset peach — anchored by a deep navy for type.
+------------------------------------------------------------------- */
+@theme {
+  --color-powder: #8db9f0;
+  --color-powder-soft: #c9dcf6;
+  --color-powder-deep: #3b67a8; /* accessible blue for text + buttons on white */
+  --color-lavender: #e9e8f8;
+  --color-lavender-deep: #d9d6f1;
+  --color-peach: #f5b69e;
+  --color-peach-soft: #fbe3d8;
+  --color-peach-deep: #e08d6c;
+  --color-navy: #172747;
+  --color-navy-soft: #2a3b5e;
+  --color-cream: #fffefc;
+  --color-mist: #edf4fc;
+  --color-muted: #68738a;
+  --color-line: #e3e6ef;
+
+  --font-serif: var(--font-playfair), "Georgia", serif;
+  --font-sans: var(--font-dm-sans), ui-sans-serif, system-ui, sans-serif;
+
+  --ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --shadow-soft: 0 1px 2px rgb(23 39 71 / 0.04), 0 12px 32px -12px rgb(23 39 71 / 0.12);
+  --shadow-lift: 0 2px 4px rgb(23 39 71 / 0.04), 0 24px 48px -20px rgb(23 39 71 / 0.22);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 6.5rem;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+
+  body {
+    @apply bg-cream font-sans text-navy antialiased;
+    font-feature-settings: "ss01";
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-serif text-navy;
+    text-wrap: balance;
+    letter-spacing: -0.015em;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background: var(--color-peach-soft);
+    color: var(--color-navy);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-powder-deep);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+}
+
+@layer components {
+  .container-x {
+    @apply mx-auto w-full max-w-[1240px] px-5 sm:px-8 lg:px-10;
+  }
+
+  /* Small uppercase label with trailing rule, as in the reference */
+  .eyebrow {
+    @apply inline-flex items-center gap-3 text-[0.72rem] font-medium uppercase tracking-[0.22em] text-navy;
+  }
+  .eyebrow::after {
+    content: "";
+    @apply block h-px w-12 bg-navy/40;
+  }
+
+  /* Underline that grows on hover — used for quiet text links */
+  .link-quiet {
+    @apply relative inline-flex items-center gap-2 font-medium text-navy;
+    background-image: linear-gradient(var(--color-peach-deep), var(--color-peach-deep));
+    background-size: 100% 1.5px;
+    background-position: 0 100%;
+    background-repeat: no-repeat;
+    padding-bottom: 3px;
+    transition: background-size 0.4s var(--ease-soft), color 0.2s;
+  }
+  .link-quiet:hover {
+    background-size: 35% 1.5px;
+  }
+  .link-quiet svg {
+    transition: transform 0.3s var(--ease-soft);
+  }
+  .link-quiet:hover svg {
+    transform: translateX(3px);
+  }
+
+  .field {
+    @apply w-full rounded-lg border border-line bg-white px-4 py-3 text-[0.95rem] text-navy placeholder:text-muted/70 transition-colors;
+  }
+  .field:hover {
+    @apply border-powder-soft;
+  }
+  .field:focus {
+    @apply border-powder-deep outline-none ring-4 ring-powder/20;
+  }
+  .field[aria-invalid="true"] {
+    @apply border-peach-deep ring-4 ring-peach/20;
+  }
+}
+
+/* Hide scrollbar on horizontal galleries while keeping them scrollable */
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
