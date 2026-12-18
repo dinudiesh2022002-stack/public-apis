@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Menu · Café Crème Austin</title>
+<meta name="description" content="Savory and sweet French crêpes, croissant sandwiches, bagels, breakfast tacos, specialty coffee, tea & boba, beer, wine and craft cocktails at Café Crème Austin.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+</head>
+<body data-page="menu">
+<main id="main">
+
+<section class="phero">
+  <img src="https://cafecremeaustin.com/images/menu-hero-1600.webp" alt="">
+  <canvas data-scene="beans" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <div>
+      <ol class="crumbs"><li><a href="index.html">Home</a></li><li>Menu</li></ol>
+      <h1>The <em class="i">menu.</em></h1>
+      <p class="lede">Crêpes made from scratch every morning, sandwiches on flaky croissants, locally roasted coffee and, Downtown, a full bar. Served all day at both cafés unless noted.</p>
+      <div class="row"><a class="btn cream" data-order="downtown" target="_blank" rel="noopener">Order Downtown</a><a class="btn ghost" data-order="oltorf" target="_blank" rel="noopener">Order Oltorf</a></div>
+    </div>
+    <div class="facts">
+      <div class="fact"><b>(V)</b><span>Vegetarian. Gluten-free corn tortillas for tacos.</span></div>
+      <div class="fact"><b>6 milks</b><span>Whole, 2%, skim, almond, oat, coconut</span></div>
+      <div class="fact"><b>Until 3PM</b><span>Breakfast tacos &amp; sandwiches</span></div>
+    </div>
+  </div>
+</section>
+
+<nav class="tabs" aria-label="Menu sections"><div class="wrap">
+  <a href="#crepes">Crêpes</a><a href="#sandwiches">Sandwiches &amp; Bagels</a><a href="#breakfast">Breakfast</a><a href="#coffee">Coffee</a><a href="#tea">Tea &amp; Boba</a><a href="#wine">Beer &amp; Wine</a><a href="#cocktails">Cocktails</a>
+</div></nav>
+
+<div class="wrap">
+
+<section class="menu-sec" id="crepes">
+  <div class="head">
+    <div><span class="eyebrow">Handmade every morning</span><h2 class="h2">Crêpes</h2><p class="lede" style="margin-top:14px">Savory crêpes come with a side salad. Pair any of them with a specialty coffee, matcha latte or, Downtown, a mimosa.</p></div>
+    <div class="ph" data-reveal><img src="https://cafecremeaustin.com/images/Savory_Crepes_at_Cafe_Creme_-_1800x1200.webp" alt="Savory crêpe with egg" loading="lazy"></div>
+  </div>
+  <h3 class="menu-sub">Savory <small>served with side salad</small></h3>
+  <div class="items">
+    <div class="item"><h4>Florence</h4><p>Greens, tomato, parmesan, red wine vinaigrette</p></div>
+    <div class="item"><h4>Nova Scotia</h4><p>Smoked salmon, honey mustard, spinach, tomato, onion, capers · add fried egg</p></div>
+    <div class="item"><h4>Monaco</h4><p>Turkey, chipotle aioli, onion, tomato, spinach, artichoke</p></div>
+    <div class="item"><h4>Versailles<span class="badge-v" title="Vegetarian">V</span></h4><p>Brie, spinach, mushroom, onion, artichoke, parmesan</p></div>
+    <div class="item"><h4>Crêpe Madame</h4><p>Ham, cheddar, mozzarella, honey mustard, fried egg · add bacon</p></div>
+    <div class="item"><h4>Tuscany</h4><p>Grilled chicken, tomato, spinach, onion, pesto, mozzarella</p></div>
+    <div class="item"><h4>Monterrey<span class="badge-v" title="Vegetarian">V</span></h4><p>Potato, mushroom, chipotle aioli, onion, red pepper, mozzarella · add steak</p></div>
+    <div class="item"><h4>Saigon</h4><p>Skirt steak, potato, cheddar, onion, spinach, soy sauce · add fried egg</p></div>
+  </div>
+  <h3 class="menu-sub">Sweet</h3>
+  <div class="items">
+    <div class="item"><h4>Nutella Crêpe</h4><p>Nutella with banana and/or strawberry, whipped cream</p></div>
+    <div class="item"><h4>Nottingham</h4><p>Strawberry, sweet cream cheese, whipped cream filling, almonds</p></div>
+    <div class="item"><h4>Austin</h4><p>Peanut butter, banana, honey, almonds, whipped cream</p></div>
+    <div class="item"><h4>Tokyo</h4><p>Matcha crêpe, sweet berry jam, cream cheese, whipped cream filling, almonds</p></div>
+  </div>
+</section>
+
+<section class="menu-sec" id="sandwiches">
+  <div class="head">
+    <div><span class="eyebrow">On croissant or bagel</span><h2 class="h2">Sandwiches &amp; bagels</h2><p class="lede" style="margin-top:14px">Every sandwich comes with chips or a side salad.</p></div>
+    <div class="ph" data-reveal><img src="https://images.unsplash.com/photo-1700915704616-b455b3679024?auto=format&fit=crop&w=1200&h=675&q=80" alt="Fresh croissants" loading="lazy"></div>
+  </div>
+  <h3 class="menu-sub">Sandwiches <small>croissant or bagel · chips or side salad</small></h3>
+  <div class="items">
+    <div class="item"><h4>#1 Ham</h4><p>Ham, chipotle aioli, tomato, onion, spinach</p></div>
+    <div class="item"><h4>#2 Lox</h4><p>Smoked salmon, tomato, cream cheese, onion, capers</p></div>
+    <div class="item"><h4>#3 Turkey</h4><p>Turkey, pesto, tomato, spinach, cheddar</p></div>
+    <div class="item"><h4>#4 Vegetarian<span class="badge-v" title="Vegetarian">V</span></h4><p>Artichoke, spinach, onion, tomato, pesto, cheddar</p></div>
+  </div>
+  <h3 class="menu-sub">Toasted bagels</h3>
+  <div class="items">
+    <div class="item"><h4>Flavors</h4><p>Plain, Rosemary Salt, Everything, Jalapeño Cheddar</p></div>
+    <div class="item"><h4>Spreads</h4><p>Cream cheese, vegan butter, avocado spread, strawberry jam, Nutella, peanut butter</p></div>
+  </div>
+</section>
+
+<section class="menu-sec" id="breakfast">
+  <div class="head">
+    <div><span class="eyebrow">Served until 3PM</span><h2 class="h2">Breakfast</h2><p class="lede" style="margin-top:14px">Tacos on flour or corn tortillas (corn is gluten-free), and breakfast sandwiches on croissant or bagel.</p></div>
+    <div class="ph" data-reveal><img src="https://cafecremeaustin.com/images/breakfast-catering/breakfast_taco.webp" alt="Breakfast taco" loading="lazy"></div>
+  </div>
+  <h3 class="menu-sub">Breakfast tacos <small>flour or corn</small></h3>
+  <div class="items">
+    <div class="item"><h4>Egg, Potato &amp; Cheddar<span class="badge-v" title="Vegetarian">V</span></h4></div>
+    <div class="item"><h4>Egg, Bacon, Potato &amp; Cheddar</h4></div>
+    <div class="item"><h4>Egg, Sausage, Red Pepper &amp; Cheddar</h4></div>
+    <div class="item"><h4>Egg, Spinach, Mushroom &amp; Cheddar<span class="badge-v" title="Vegetarian">V</span></h4></div>
+    <div class="item"><h4>Bean, Cheddar &amp; Mozzarella<span class="badge-v" title="Vegetarian">V</span></h4></div>
+    <div class="item"><h4>Add-ons</h4><p>Sausage, beans or bacon</p></div>
+  </div>
+  <h3 class="menu-sub">Breakfast sandwiches <small>croissant or bagel</small></h3>
+  <div class="items">
+    <div class="item"><h4>Egg, Potato &amp; Cheddar<span class="badge-v" title="Vegetarian">V</span></h4></div>
+    <div class="item"><h4>Egg, Ham &amp; Cheddar</h4></div>
+    <div class="item"><h4>Egg, Tomato &amp; Cheddar<span class="badge-v" title="Vegetarian">V</span></h4></div>
+    <div class="item"><h4>Egg, Bacon &amp; Cheddar</h4></div>
+  </div>
+</section>
+
+<section class="menu-sec" id="coffee">
+  <div class="head">
+    <div><span class="eyebrow">Hot or iced · locally roasted</span><h2 class="h2">Coffee</h2><p class="lede" style="margin-top:14px">Choose whole, 2%, skim, almond, oat or coconut milk.</p></div>
+    <div class="ph" data-reveal><img src="https://images.unsplash.com/photo-1517701848373-805868efd0ac?auto=format&fit=crop&w=1200&h=675&q=80" alt="Barista pouring latte art" loading="lazy"></div>
+  </div>
+  <h3 class="menu-sub">Specialty</h3>
+  <div class="items">
+    <div class="item"><h4>Café Crème Brûlée</h4><p>Our signature: caramelized espresso</p></div>
+    <div class="item"><h4>Café Sua Da</h4><p>Vietnamese iced coffee with condensed milk</p></div>
+    <div class="item"><h4>Dirty Chai Latte</h4></div>
+    <div class="item"><h4>Matcha Green Tea Latte</h4></div>
+    <div class="item"><h4>Mexican Mocha</h4></div>
+    <div class="item"><h4>Mexican Hot Chocolate</h4></div>
+  </div>
+  <h3 class="menu-sub">Classics</h3>
+  <div class="items">
+    <div class="item"><h4>Drip</h4></div><div class="item"><h4>Café au Lait</h4></div>
+    <div class="item"><h4>Cold Brew</h4></div><div class="item"><h4>Pecan Cold Brew</h4></div>
+    <div class="item"><h4>Americano</h4></div><div class="item"><h4>Cortado</h4></div>
+    <div class="item"><h4>Cappuccino</h4></div><div class="item"><h4>Latte</h4></div>
+    <div class="item"><h4>Mocha</h4></div><div class="item"><h4>White Chocolate Mocha</h4></div>
+  </div>
+</section>
+
+<section class="menu-sec" id="tea">
+  <div class="head">
+    <div><span class="eyebrow">Loose-leaf, boba &amp; blended</span><h2 class="h2">Tea &amp; boba</h2><p class="lede" style="margin-top:14px">Loose-leaf teas served hot or iced, plus boba, frappes and smoothies.</p></div>
+    <div class="ph" data-reveal><img src="https://images.unsplash.com/photo-1525803377221-4f6ccdaa5133?auto=format&fit=crop&w=1200&h=675&q=80" alt="Boba tea in jars" loading="lazy"></div>
+  </div>
+  <h3 class="menu-sub">Loose-leaf teas <small>hot or iced</small></h3>
+  <div class="items">
+    <div class="item"><h4>Black</h4><p>Peachy Oolong, Earl Grey, English Breakfast</p></div>
+    <div class="item"><h4>Green</h4><p>Pomegranate Green, Jasmine</p></div>
+    <div class="item"><h4>Herbal</h4><p>Hibiscus Mint, Chamomile</p></div>
+    <div class="item"><h4>Tea drinks</h4><p>London Fog, Arnold Palmer</p></div>
+  </div>
+  <h3 class="menu-sub">Boba, frozen &amp; smoothies</h3>
+  <div class="items">
+    <div class="item"><h4>Boba</h4><p>Taro Boba, Milk Tea Boba</p></div>
+    <div class="item"><h4>Frappes</h4><p>Vanilla Bean, Matcha Green Tea, Café Crème Brûlée</p></div>
+    <div class="item"><h4>Peanut Green Smoothie</h4><p>Peanut butter, banana, spinach</p></div>
+    <div class="item"><h4>Strawberry Breeze Smoothie</h4></div>
+  </div>
+</section>
+
+<section class="menu-sec" id="wine">
+  <div class="head">
+    <div><span class="eyebrow">Downtown only</span><h2 class="h2">Beer &amp; wine</h2><p class="lede" style="margin-top:14px">$7 wine during happy hour, 4–6 PM daily.</p></div>
+    <div class="ph" data-reveal><img src="https://images.unsplash.com/photo-1778104959382-51bcfd8df80d?auto=format&fit=crop&w=1200&h=675&q=80" alt="Mimosas" loading="lazy"></div>
+  </div>
+  <div class="items">
+    <div class="item"><h4>White &amp; sparkling</h4><p>Pas de Problème Sauvignon Blanc, Sydney Ann Pinot Grigio, Tullia Prosecco</p></div>
+    <div class="item"><h4>Rosé &amp; orange</h4><p>Le Rosé de S, Gulp Hablo Orange</p></div>
+    <div class="item"><h4>Red</h4><p>Pas de Problème Pinot Noir, Norton Ridge Cabernet Sauvignon</p></div>
+    <div class="item"><h4>Mimosas</h4><p>By the glass or carafe</p></div>
+    <div class="item"><h4>Draft</h4><p>Rotating Lager · Electric Jellyfish (Pinthouse IPA)</p></div>
+  </div>
+</section>
+
+<section class="menu-sec" id="cocktails" style="padding-bottom:120px">
+  <div class="head">
+    <div><span class="eyebrow">Downtown only</span><h2 class="h2">Cocktails</h2><p class="lede" style="margin-top:14px">All cocktails are $7 during happy hour, 4–6 PM every day.</p></div>
+    <div class="ph" data-reveal><img src="https://images.unsplash.com/photo-1607687633950-c745bdb4da70?auto=format&fit=crop&w=1200&h=675&q=80" alt="Cocktail" loading="lazy"></div>
+  </div>
+  <div class="items">
+    <div class="item"><h4>Vietnamese Espresso Martini</h4><p>Vodka, cold brew, Licor 43, leaf foam bitters</p></div>
+    <div class="item"><h4>Lychee Martini</h4><p>Vodka, lychee, vermouth</p></div>
+    <div class="item"><h4>Pandan Southside</h4><p>Gin, lime, pandan, cucumber, soda</p></div>
+    <div class="item"><h4>Pecan Old Fashioned</h4><p>Bourbon, pecan cold brew, angostura</p></div>
+    <div class="item"><h4>Spicy Passionfruit Margarita</h4><p>Tequila, Cointreau, lime, passion fruit, serrano</p></div>
+    <div class="item"><h4>Carajillo</h4><p>Espresso and Licor 43</p></div>
+  </div>
+  <p class="note">Menu items and availability can vary by location. Ask your server or barista about allergens and dietary needs.</p>
+</section>
+
+</div>
+</main>
+<script src="assets/js/site.js" defer></script>
+<script type="module" src="assets/js/hero3d.js"></script>
+</body>
+</html>
