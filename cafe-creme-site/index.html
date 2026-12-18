@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Café Crème — Coffee, Crêpes & Croissants in Austin</title>
+<meta name="description" content="A local family café in Austin serving coffee, crêpes, croissants and mimosas. Downtown inside the Central Library and on East Oltorf.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400;1,9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#9E5A2B; --deep:#6A3A18; --ink:#FFF8EF; --accent:#F6D7B0;
+    --cream:#FBF5EC; --coal:#1E1611;
+    --serif:"Fraunces", Georgia, serif; --display:"Anton", Impact, sans-serif; --sans:"Inter", system-ui, sans-serif;
+    --ease:cubic-bezier(.7,0,.2,1);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:var(--sans);color:var(--coal);background:var(--cream);-webkit-font-smoothing:antialiased}
+  img{display:block;max-width:100%}
+  a{color:inherit}
+  button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+  :focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:6px}
+
+  /* ---------- NAV ---------- */
+  .nav{position:fixed;inset:0 0 auto;z-index:50;display:flex;align-items:center;justify-content:space-between;
+       padding:18px clamp(18px,4vw,48px);color:var(--ink);transition:color .8s var(--ease),background .4s}
+  .nav.scrolled{background:rgba(30,22,17,.82);backdrop-filter:blur(12px);color:#FFF8EF}
+  .nav.scrolled .pill{background:#E7B347;color:#1E1611}
+  .logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:var(--serif);font-size:22px;font-weight:600;letter-spacing:-.01em}
+  .logo svg{width:34px;height:34px}
+  .nav ul{display:flex;gap:30px;list-style:none;font-size:14px;font-weight:500}
+  .nav ul a{text-decoration:none;opacity:.85}
+  .nav ul a:hover{opacity:1}
+  .pill{display:inline-flex;align-items:center;gap:8px;padding:11px 20px;border-radius:999px;font-weight:600;font-size:14px;text-decoration:none;
+        background:var(--accent);color:var(--deep);transition:transform .2s, background .8s var(--ease), color .8s var(--ease)}
+  .pill:hover{transform:translateY(-2px)}
+  .pill.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px currentColor}
+
+  /* ---------- HERO ---------- */
+  .hero{position:relative;min-height:100svh;overflow:hidden;background:var(--bg);color:var(--ink);
+        transition:background-color .9s var(--ease),color .9s var(--ease);display:grid;
+        grid-template-columns:minmax(0,1fr) minmax(0,1.15fr) minmax(0,.8fr);align-items:center;
+        padding:110px clamp(18px,4vw,48px) 150px;gap:24px}
+  .hero::after{content:"";position:absolute;inset:0;pointer-events:none;
+        background:radial-gradient(60% 55% at 50% 50%,rgba(255,255,255,.18),transparent 70%)}
+  .bigword{position:absolute;left:50%;top:50%;transform:translate(-50%,-52%);font-family:var(--display);
+        font-size:clamp(120px,24vw,380px);line-height:.85;letter-spacing:.01em;white-space:nowrap;
+        color:var(--deep);opacity:.4;pointer-events:none;user-select:none;transition:color .9s var(--ease)}
+  .bigword span{display:inline-block;transition:transform .7s var(--ease),opacity .5s}
+  .bigword.out span{transform:translateY(40px);opacity:0}
+
+  .copy{position:relative;z-index:2;max-width:440px}
+  .kicker{font-size:12px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;opacity:.85;display:flex;gap:12px;align-items:center}
+  .kicker b{font-family:var(--display);font-weight:400;font-size:15px;letter-spacing:.05em}
+  .title{font-family:var(--serif);font-weight:400;font-size:clamp(44px,5.6vw,84px);line-height:.98;letter-spacing:-.02em;margin:14px 0 6px}
+  .tagline{font-family:var(--display);font-size:clamp(20px,2vw,28px);letter-spacing:.02em;text-transform:uppercase;color:var(--accent);transition:color .9s var(--ease)}
+  .desc{margin:18px 0 20px;font-size:16px;line-height:1.6;opacity:.9}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
+  .chips span{font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;padding:7px 12px;border-radius:999px;box-shadow:inset 0 0 0 1px currentColor;opacity:.85}
+  .note{font-size:13px;font-weight:600;margin:-8px 0 22px;opacity:.95}
+  .ctas{display:flex;gap:12px;flex-wrap:wrap}
+  .copy > *{transition:transform .6s var(--ease),opacity .45s}
+  .copy.out > *{transform:translateY(18px);opacity:0}
+  .copy.out > *:nth-child(2){transition-delay:.03s}
+
+  .stage{position:relative;z-index:2;display:grid;place-items:center;aspect-ratio:1}
+  .plate{width:min(100%,520px);aspect-ratio:1;border-radius:50%;overflow:hidden;position:relative;
+         box-shadow:0 40px 80px -20px rgba(0,0,0,.55),0 0 0 10px rgba(255,255,255,.12);
+         transition:transform .8s var(--ease),opacity .5s;animation:float 6s ease-in-out infinite}
+  .plate img{width:100%;height:100%;object-fit:cover}
+  .plate.out{transform:rotate(-25deg) scale(.6);opacity:0}
+  .plate.in-start{transform:rotate(25deg) scale(.6);opacity:0;transition:none}
+  @keyframes float{50%{translate:0 -14px}}
+  .orb{position:absolute;border-radius:50%;background:var(--accent);opacity:.5;filter:blur(1px);animation:drift 9s ease-in-out infinite;transition:background .9s var(--ease)}
+  .orb:nth-child(2){width:46px;height:46px;top:6%;left:10%}
+  .orb:nth-child(3){width:22px;height:22px;top:18%;right:4%;animation-delay:-3s}
+  .orb:nth-child(4){width:64px;height:64px;bottom:4%;right:12%;opacity:.35;animation-delay:-5s}
+  .orb:nth-child(5){width:16px;height:16px;bottom:16%;left:2%;animation-delay:-1s}
+  @keyframes drift{50%{transform:translate(10px,-18px) scale(1.1)}}
+
+  .side{position:relative;z-index:2;justify-self:end;width:100%;max-width:280px;padding:22px;border-radius:22px;
+        background:rgba(255,255,255,.12);backdrop-filter:blur(14px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.22)}
+  .side h3{font-family:var(--display);font-weight:400;font-size:20px;letter-spacing:.04em;text-transform:uppercase;margin-bottom:14px}
+  .loc{padding:12px 0;border-top:1px solid rgba(255,255,255,.2)}
+  .loc strong{display:block;font-size:14px}
+  .loc small{display:block;font-size:12.5px;opacity:.85;margin-top:3px;line-height:1.45}
+  .open{display:inline-block;margin-top:6px;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:4px 9px;border-radius:999px;background:var(--accent);color:var(--deep);transition:background .9s var(--ease),color .9s var(--ease)}
+  .open.closed{background:rgba(0,0,0,.25);color:var(--ink)}
+
+  .picker{position:absolute;z-index:3;left:50%;bottom:34px;transform:translateX(-50%);display:flex;align-items:center;gap:14px}
+  .thumbs{display:flex;gap:10px;padding:8px;border-radius:999px;background:rgba(0,0,0,.18);backdrop-filter:blur(10px)}
+  .thumb{width:48px;height:48px;border-radius:50%;overflow:hidden;opacity:.6;transition:transform .3s var(--ease),opacity .3s,box-shadow .3s}
+  .thumb img{width:100%;height:100%;object-fit:cover}
+  .thumb:hover{opacity:.9}
+  .thumb[aria-current="true"]{opacity:1;transform:scale(1.18);box-shadow:0 0 0 3px var(--accent)}
+  .arrow{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;box-shadow:inset 0 0 0 1.5px currentColor;transition:background .2s}
+  .arrow:hover{background:rgba(255,255,255,.15)}
+  .arrow svg{width:18px;height:18px}
+  .counter{position:absolute;z-index:3;left:clamp(18px,4vw,48px);bottom:48px;font-family:var(--display);font-size:15px;letter-spacing:.1em}
+  .bar{display:block;width:120px;height:2px;margin-top:8px;background:rgba(255,255,255,.25);overflow:hidden}
+  .bar i{display:block;height:100%;width:0;background:currentColor}
+  .bar i.run{animation:fill var(--dur,6s) linear forwards}
+  @keyframes fill{to{width:100%}}
+  .swipe{position:absolute;z-index:3;right:clamp(18px,4vw,48px);bottom:48px;font-size:12px;letter-spacing:.18em;text-transform:uppercase;opacity:.75}
+
+  /* ---------- MARQUEE ---------- */
+  .marquee{background:var(--coal);color:var(--cream);overflow:hidden;padding:22px 0;border-block:1px solid #000}
+  .track{display:flex;gap:40px;width:max-content;animation:scroll 30s linear infinite;font-family:var(--display);font-size:clamp(40px,6vw,84px);line-height:1}
+  .track span{display:flex;align-items:center;gap:40px;white-space:nowrap}
+  .track .o{color:transparent;-webkit-text-stroke:1.5px var(--cream)}
+  .track em{font-style:normal;font-size:.45em;color:#E7B347}
+  @keyframes scroll{to{transform:translateX(-50%)}}
+
+  /* ---------- SECTIONS ---------- */
+  section{padding:clamp(70px,9vw,130px) clamp(18px,4vw,48px)}
+  .head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:44px}
+  .huge{font-family:var(--display);font-weight:400;font-size:clamp(70px,12vw,170px);line-height:.85;letter-spacing:-.005em;text-transform:uppercase}
+  .lede{max-width:420px;font-size:17px;line-height:1.6;color:#5b4a3e}
+  .filters{display:flex;flex-wrap:wrap;gap:8px}
+  .filters button{padding:10px 18px;border-radius:999px;font-size:13px;font-weight:600;box-shadow:inset 0 0 0 1.5px #d9cbb9;transition:all .2s}
+  .filters button[aria-pressed="true"]{background:var(--coal);color:var(--cream);box-shadow:none}
+
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:22px}
+  .card{position:relative;border-radius:28px;overflow:hidden;color:var(--c-ink);background:var(--c-bg);padding:22px 22px 24px;
+        display:flex;flex-direction:column;min-height:440px;transition:transform .35s var(--ease),box-shadow .35s;cursor:pointer;text-align:left}
+  .card:hover{transform:translateY(-8px);box-shadow:0 30px 60px -25px rgba(0,0,0,.45)}
+  .card .w{position:absolute;top:14px;left:0;right:0;text-align:center;font-family:var(--display);font-size:88px;line-height:1;color:var(--c-deep);opacity:.5;white-space:nowrap}
+  .card .ph{position:relative;width:72%;aspect-ratio:1;margin:26px auto 22px;border-radius:50%;overflow:hidden;box-shadow:0 24px 40px -18px rgba(0,0,0,.6);transition:transform .5s var(--ease)}
+  .card:hover .ph{transform:rotate(-8deg) scale(1.04)}
+  .card .ph img{width:100%;height:100%;object-fit:cover}
+  .card small{font-size:11px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;opacity:.8}
+  .card h3{font-family:var(--serif);font-weight:400;font-size:32px;line-height:1.05;margin:6px 0 8px}
+  .card p{font-size:14px;line-height:1.55;opacity:.9;flex:1}
+  .card .go{margin-top:16px;font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;display:flex;justify-content:space-between;align-items:center;padding-top:14px;border-top:1px solid color-mix(in srgb,currentColor 30%,transparent)}
+  .card[hidden]{display:none}
+
+  /* visit */
+  .visit{background:var(--coal);color:var(--cream)}
+  .visit .lede{color:#cdbfae}
+  .places{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:22px}
+  .place{border-radius:28px;padding:34px;background:#2a1f18;box-shadow:inset 0 0 0 1px #3a2c22;display:flex;flex-direction:column;gap:14px}
+  .place .tag{align-self:flex-start;font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;padding:6px 12px;border-radius:999px;background:#E7B347;color:var(--coal)}
+  .place h3{font-family:var(--serif);font-weight:400;font-size:40px;line-height:1}
+  .place dl{display:grid;grid-template-columns:auto 1fr;gap:8px 18px;font-size:15px}
+  .place dt{color:#a8988a}
+  .place .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:auto;padding-top:10px}
+  .place .pill{background:#E7B347;color:var(--coal)}
+  .place .pill.ghost{background:transparent;color:var(--cream)}
+
+  /* catering */
+  .cater{background:#E7B347;color:var(--coal)}
+  .cater .lede{color:#4a3a22}
+  .price-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-bottom:40px}
+  .price-list div{display:flex;justify-content:space-between;gap:12px;padding:18px 20px;border-radius:18px;background:rgba(255,255,255,.4);font-weight:600}
+  .price-list span:last-child{font-family:var(--display);font-weight:400;font-size:22px}
+  .cater .row{display:flex;gap:12px;flex-wrap:wrap}
+  .cater .pill{background:var(--coal);color:#E7B347}
+  .cater .pill.ghost{background:transparent;color:var(--coal)}
+  .fine{margin-top:18px;font-size:13px;color:#4a3a22}
+
+  footer{background:var(--coal);color:#cdbfae;padding:60px clamp(18px,4vw,48px) 40px;display:grid;gap:30px;grid-template-columns:2fr 1fr 1fr}
+  footer .logo{color:var(--cream);margin-bottom:12px}
+  footer h4{color:var(--cream);font-size:13px;letter-spacing:.16em;text-transform:uppercase;margin-bottom:12px}
+  footer ul{list-style:none;display:grid;gap:8px;font-size:14px}
+  footer a{text-decoration:none}
+  footer a:hover{color:var(--cream)}
+  footer .credit{grid-column:1/-1;border-top:1px solid #3a2c22;padding-top:20px;font-size:12px;color:#8d7d70}
+
+  /* ---------- RESPONSIVE ---------- */
+  @media (max-width:1080px){
+    .hero{grid-template-columns:1fr 1fr;padding-bottom:170px}
+    .side{display:none}
+  }
+  @media (max-width:760px){
+    .nav ul{display:none}
+    .hero{grid-template-columns:1fr;text-align:left;padding-top:96px;gap:8px}
+    .stage{order:-1;width:78%;justify-self:center}
+    .bigword{top:30%}
+    .swipe,.counter{display:none}
+    .thumb{width:40px;height:40px}
+    .arrow{display:none}
+    footer{grid-template-columns:1fr}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation:none!important;transition-duration:.01ms!important}
+  }
+</style>
+</head>
+<body>
+
+<nav class="nav" id="nav" aria-label="Main">
+  <a class="logo" href="#top" aria-label="Café Crème home">
+    <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="currentColor" opacity=".15"/><circle cx="20" cy="21" r="13" fill="none" stroke="currentColor" stroke-width="2"/><path d="M13 17l2-5 3 4m9 1l-2-5-3 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="16.5" cy="21" r="1.4" fill="currentColor"/><circle cx="23.5" cy="21" r="1.4" fill="currentColor"/><path d="M18.5 25q1.5 1.4 3 0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    Café Crème
+  </a>
+  <ul>
+    <li><a href="#top">Home</a></li>
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#visit">Visit</a></li>
+    <li><a href="#catering">Catering & Events</a></li>
+  </ul>
+  <a class="pill" href="https://cafecremeaustin.com/order">Order now</a>
+</nav>
+
+<main>
+<header class="hero" id="top" aria-roledescription="carousel" aria-label="Featured from our menu">
+  <div class="bigword" id="bigword" aria-hidden="true"></div>
+
+  <div class="copy" id="copy" aria-live="polite">
+    <p class="kicker"><b id="num">01</b><span id="kicker"></span></p>
+    <h1 class="title" id="title"></h1>
+    <p class="tagline" id="tagline"></p>
+    <p class="desc" id="desc"></p>
+    <div class="chips" id="chips"></div>
+    <p class="note" id="note" hidden></p>
+    <div class="ctas">
+      <a class="pill" href="https://cafecremeaustin.com/order">Order for pickup</a>
+      <a class="pill ghost" href="#menu">See the menu</a>
+    </div>
+  </div>
+
+  <div class="stage">
+    <div class="plate" id="plate"><img id="hero-img" alt="" width="520" height="520"></div>
+    <i class="orb"></i><i class="orb"></i><i class="orb"></i><i class="orb"></i>
+  </div>
+
+  <aside class="side" aria-label="Opening hours">
+    <h3>Open today</h3>
+    <div class="loc">
+      <strong>Downtown · Central Library</strong>
+      <small>710 W Cesar Chavez St<br>Daily 7AM – 9PM · Bar & happy hour</small>
+      <span class="open" data-open="7" data-close="21"></span>
+    </div>
+    <div class="loc">
+      <strong>East Oltorf</strong>
+      <small>1834 E Oltorf St<br>Daily 7AM – 5PM</small>
+      <span class="open" data-open="7" data-close="17"></span>
+    </div>
+  </aside>
+
+  <div class="counter"><span id="count">01 / 06</span><span class="bar"><i id="bar"></i></span></div>
+  <div class="picker">
+    <button class="arrow" id="prev" aria-label="Previous item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <div class="thumbs" id="thumbs" role="tablist" aria-label="Choose an item"></div>
+    <button class="arrow" id="next" aria-label="Next item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 5l7 7-7 7"/></svg></button>
+  </div>
+  <p class="swipe" aria-hidden="true">Swipe → new flavour</p>
+</header>
+
+<div class="marquee" aria-hidden="true">
+  <div class="track">
+    <span>COFFEE <em>✦</em> <i class="o">CRÊPES</i> <em>✦</em> CROISSANTS <em>✦</em> <i class="o">MIMOSAS</i> <em>✦</em> LATTE ART <em>✦</em></span>
+    <span>COFFEE <em>✦</em> <i class="o">CRÊPES</i> <em>✦</em> CROISSANTS <em>✦</em> <i class="o">MIMOSAS</i> <em>✦</em> LATTE ART <em>✦</em></span>
+  </div>
+</div>
+
+<section id="menu" aria-labelledby="menu-h">
+  <div class="head">
+    <h2 class="huge" id="menu-h">The<br>Menu</h2>
+    <div>
+      <p class="lede" style="margin-bottom:18px">French-inspired favourites made fresh every day: savoury and sweet crêpes, croissant sandwiches, coffee, tea & boba. Breakfast runs until 3PM.</p>
+      <div class="filters" id="filters">
+        <button aria-pressed="true" data-f="all">All</button>
+        <button aria-pressed="false" data-f="coffee">Coffee & Tea</button>
+        <button aria-pressed="false" data-f="crepes">Crêpes</button>
+        <button aria-pressed="false" data-f="bakery">Bakery</button>
+        <button aria-pressed="false" data-f="bar">Bar</button>
+      </div>
+    </div>
+  </div>
+  <div class="grid" id="grid"></div>
+</section>
+
+<section class="visit" id="visit" aria-labelledby="visit-h">
+  <div class="head">
+    <h2 class="huge" id="visit-h">Two spots.<br>One vibe.</h2>
+    <p class="lede">A local family café with two homes in Austin: one tucked inside the Central Library downtown, one on East Oltorf.</p>
+  </div>
+  <div class="places">
+    <article class="place">
+      <span class="tag">Inside Austin Central Library</span>
+      <h3>Downtown</h3>
+      <dl>
+        <dt>Address</dt><dd>710 W Cesar Chavez St, Austin, TX 78701</dd>
+        <dt>Hours</dt><dd>Daily, 7AM – 9PM</dd>
+        <dt>Happy hour</dt><dd>4 – 6PM daily · $7 cocktails & wine</dd>
+        <dt>Phone</dt><dd><a href="tel:+15127300377">(512) 730-0377</a></dd>
+      </dl>
+      <div class="row">
+        <a class="pill" href="https://cafecremedowntown.square.site/s/order">Order Downtown</a>
+        <a class="pill ghost" href="https://www.google.com/maps/search/?api=1&query=710+W+Cesar+Chavez+St+Austin+TX">Directions</a>
+      </div>
+    </article>
+    <article class="place">
+      <span class="tag">Neighbourhood café</span>
+      <h3>East Oltorf</h3>
+      <dl>
+        <dt>Address</dt><dd>1834 E Oltorf St, Austin, TX 78741</dd>
+        <dt>Hours</dt><dd>Daily, 7AM – 5PM</dd>
+        <dt>Phone</dt><dd><a href="tel:+15127109473">(512) 710-9473</a></dd>
+      </dl>
+      <div class="row">
+        <a class="pill" href="https://cafecremeaustin.square.site">Order Oltorf</a>
+        <a class="pill ghost" href="https://www.google.com/maps/search/?api=1&query=1834+E+Oltorf+St+Austin+TX">Directions</a>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="cater" id="catering" aria-labelledby="cater-h">
+  <div class="head">
+    <h2 class="huge" id="cater-h">Catering<br>& Events</h2>
+    <p class="lede">Breakfast, brunch and lunch delivered across central Austin, plus private events for 10 to 100 guests. We reply within one business day.</p>
+  </div>
+  <div class="price-list">
+    <div><span>Breakfast tacos</span><span>$65 / dz</span></div>
+    <div><span>Egg bites</span><span>$48 / dz</span></div>
+    <div><span>Sweet crêpes</span><span>$140 / dz</span></div>
+    <div><span>Savoury crêpes</span><span>$170 / dz</span></div>
+    <div><span>Lunch sandwiches</span><span>$130+ / dz</span></div>
+    <div><span>Coffee (serves 8–10)</span><span>$35</span></div>
+  </div>
+  <div class="row">
+    <a class="pill" href="https://eat.cafecremeaustin.com/catering-request">Request catering</a>
+    <a class="pill ghost" href="https://eat.cafecremeaustin.com/private-event">Book a private event</a>
+  </div>
+  <p class="fine">Service charge: 12% pickup, 20% delivery. Net-30 invoicing available for larger orders.</p>
+</section>
+</main>
+
+<footer>
+  <div>
+    <a class="logo" href="#top">Café Crème</a>
+    <p style="max-width:340px;font-size:14px;line-height:1.6">A local family café serving coffee, crêpes, croissants, mimosas and more.</p>
+  </div>
+  <div>
+    <h4>Explore</h4>
+    <ul>
+      <li><a href="https://cafecremeaustin.com/order">Order online</a></li>
+      <li><a href="https://squareup.com/gift/5A7H2SWGPPETT/order">Gift cards</a></li>
+      <li><a href="#catering">Catering</a></li>
+    </ul>
+  </div>
+  <div>
+    <h4>Say hi</h4>
+    <ul>
+      <li><a href="https://instagram.com/cafecremeaustin">Instagram</a></li>
+      <li><a href="https://facebook.com/cafecremeaustin">Facebook</a></li>
+      <li><a href="mailto:info@cafecremeaustin.com">info@cafecremeaustin.com</a></li>
+    </ul>
+  </div>
+  <p class="credit">Concept redesign. Photos via Unsplash (placeholders until real product shots are added).</p>
+</footer>
+
+<script>
+// Each item drives the hero slide and its menu card. Photos are Unsplash placeholders: swap `img` for real product shots.
+const ITEMS = [
+  {id:'latte', cat:'coffee', word:'LATTE', kicker:'Signature hot latte', title:'Crème Latte', tagline:'Art you can sip.',
+   desc:'Velvety espresso and steamed milk, poured with our latte art. Ask the barista for the kitty.',
+   chips:['Espresso','Steamed milk','Latte art'], bg:'#9E5A2B', deep:'#6A3A18', ink:'#FFF8EF', accent:'#F6D7B0',
+   img:'photo-1763473821509-9a383b480844'},
+  {id:'matcha', cat:'coffee', word:'MATCHA', kicker:'Matcha latte', title:'Matcha Ritual', tagline:'Find your green moment.',
+   desc:'Earthy whisked matcha with silky milk, hot or over ice. Smooth and not too sweet.',
+   chips:['Whisked matcha','Silky milk','Hot or iced'], bg:'#557340', deep:'#2F4825', ink:'#F4F8EC', accent:'#D8EBA8',
+   img:'photo-1790947167387-cc34755cc22e'},
+  {id:'berry', cat:'crepes', word:'CRÊPE', kicker:'Sweet crêpe', title:'Berry Crêpe', tagline:'Thin. Golden. Jammy.',
+   desc:'A delicate French crêpe folded around bright berry jam. Breakfast or dessert, your call.',
+   chips:['Fresh crêpe','Berry jam','Made to order'], bg:'#B8445F', deep:'#7C2238', ink:'#FFF3F5', accent:'#FFC9D3',
+   img:'photo-1562772249-809f2de8fd76'},
+  {id:'nutella', cat:'crepes', word:'NUTELLA', kicker:'Sweet crêpe', title:'Nutella Banane', tagline:'The crowd favourite.',
+   desc:'Warm crêpe, rich hazelnut chocolate and sliced banana. The one regulars order twice.',
+   chips:['Hazelnut cocoa','Banana','Warm crêpe'], bg:'#4E2C20', deep:'#2B150E', ink:'#FBEFE6', accent:'#E9B98F',
+   img:'photo-1675810465969-4a7f7e7252c1'},
+  {id:'croissant', cat:'bakery', word:'BEURRE', kicker:'Bakery', title:'Butter Croissant', tagline:'Flaky. Golden. Daily.',
+   desc:'Buttery, shatter-crisp layers. Have it plain or as the base for any of our sandwiches.',
+   chips:['All-butter','Baked daily','Sandwich-ready'], bg:'#E2A93C', deep:'#B57A16', ink:'#2B1C0C', accent:'#2B1C0C',
+   img:'photo-1691480162735-9b91238080f6'},
+  {id:'mimosa', cat:'bar', word:'MIMOSA', kicker:'Downtown bar', title:'Mimosa Hour', tagline:'Brunch, but bubbly.',
+   desc:'Sparkling wine and fresh orange juice at our Downtown café inside the Central Library.',
+   chips:['Bubbly','Fresh OJ','Downtown only'], note:'Happy hour 4–6PM daily · $7 cocktails & wine',
+   bg:'#B44D18', deep:'#7E3008', ink:'#FFF6EE', accent:'#FFD9A8', img:'photo-1778104959382-51bcfd8df80d'},
+];
+const src = (id, w) => `https://images.unsplash.com/${id}?auto=format&fit=crop&w=${w}&h=${w}&q=80`;
+const DUR = 6000;
+const $ = s => document.querySelector(s);
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let i = 0, timer, busy = false;
+
+// preload hero images so slide changes don't flash
+ITEMS.forEach(it => { new Image().src = src(it.img, 1000); });
+
+// thumbnails
+$('#thumbs').innerHTML = ITEMS.map((it, n) =>
+  `<button class="thumb" role="tab" aria-label="${it.title}" data-i="${n}"><img src="${src(it.img,120)}" alt=""></button>`).join('');
+$('#thumbs').addEventListener('click', e => { const b = e.target.closest('[data-i]'); if (b) go(+b.dataset.i); });
+
+function paint(it, n){
+  const r = document.documentElement.style;
+  r.setProperty('--bg', it.bg); r.setProperty('--deep', it.deep);
+  r.setProperty('--ink', it.ink); r.setProperty('--accent', it.accent);
+  $('#bigword').innerHTML = [...it.word].map(c => `<span>${c}</span>`).join('');
+  $('#num').textContent = String(n + 1).padStart(2, '0');
+  $('#kicker').textContent = it.kicker;
+  $('#title').textContent = it.title;
+  $('#tagline').textContent = it.tagline;
+  $('#desc').textContent = it.desc;
+  $('#chips').innerHTML = it.chips.map(c => `<span>${c}</span>`).join('');
+  $('#note').hidden = !it.note; $('#note').textContent = it.note || '';
+  $('#hero-img').src = src(it.img, 1000); $('#hero-img').alt = it.title;
+  $('#count').textContent = `${String(n + 1).padStart(2,'0')} / ${String(ITEMS.length).padStart(2,'0')}`;
+  document.querySelectorAll('.thumb').forEach((t, k) => t.setAttribute('aria-current', k === n));
+}
+
+function restartBar(){
+  const bar = $('#bar'); bar.classList.remove('run'); void bar.offsetWidth;
+  if (!reduce) { bar.style.setProperty('--dur', DUR + 'ms'); bar.classList.add('run'); }
+}
+function schedule(){ clearTimeout(timer); if (!reduce) timer = setTimeout(() => go(i + 1), DUR); restartBar(); }
+
+function go(n){
+  n = (n + ITEMS.length) % ITEMS.length;
+  if (busy || n === i) return schedule();
+  busy = true; i = n;
+  const plate = $('#plate'), copy = $('#copy'), word = $('#bigword');
+  plate.classList.add('out'); copy.classList.add('out'); word.classList.add('out');
+  setTimeout(() => {
+    paint(ITEMS[i], i);
+    plate.classList.remove('out'); plate.classList.add('in-start'); void plate.offsetWidth;
+    plate.classList.remove('in-start'); copy.classList.remove('out'); word.classList.remove('out');
+    busy = false;
+  }, reduce ? 0 : 450);
+  schedule();
+}
+
+$('#prev').onclick = () => go(i - 1);
+$('#next').onclick = () => go(i + 1);
+addEventListener('keydown', e => {
+  if (scrollY > innerHeight * .6) return;
+  if (e.key === 'ArrowRight') go(i + 1);
+  if (e.key === 'ArrowLeft') go(i - 1);
+});
+// swipe
+let x0 = null;
+$('.hero').addEventListener('pointerdown', e => { x0 = e.clientX; });
+$('.hero').addEventListener('pointerup', e => {
+  if (x0 === null) return; const dx = e.clientX - x0; x0 = null;
+  if (Math.abs(dx) > 50) go(i + (dx < 0 ? 1 : -1));
+});
+// pause autoplay when the tab is hidden
+document.addEventListener('visibilitychange', () => document.hidden ? clearTimeout(timer) : schedule());
+
+// menu cards
+$('#grid').innerHTML = ITEMS.map((it, n) => `
+  <button class="card" data-cat="${it.cat}" data-i="${n}" style="--c-bg:${it.bg};--c-deep:${it.deep};--c-ink:${it.ink}">
+    <span class="w" aria-hidden="true">${it.word}</span>
+    <span class="ph"><img src="${src(it.img, 600)}" alt="" loading="lazy"></span>
+    <small>${it.kicker}</small>
+    <h3>${it.title}</h3>
+    <p>${it.desc}</p>
+    <span class="go">View in spotlight <span aria-hidden="true">→</span></span>
+  </button>`).join('');
+$('#grid').addEventListener('click', e => {
+  const c = e.target.closest('.card'); if (!c) return;
+  go(+c.dataset.i); $('#top').scrollIntoView({behavior: reduce ? 'auto' : 'smooth'});
+});
+$('#filters').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  document.querySelectorAll('#filters button').forEach(x => x.setAttribute('aria-pressed', x === b));
+  document.querySelectorAll('.card').forEach(c => c.hidden = b.dataset.f !== 'all' && c.dataset.cat !== b.dataset.f);
+});
+
+// open/closed badges, in Austin time
+const hour = +new Intl.DateTimeFormat('en-US', {hour:'numeric', hourCycle:'h23', timeZone:'America/Chicago'}).format(new Date());
+document.querySelectorAll('.open').forEach(el => {
+  const open = hour >= +el.dataset.open && hour < +el.dataset.close;
+  el.textContent = open ? 'Open now' : 'Closed now';
+  el.classList.toggle('closed', !open);
+});
+
+addEventListener('scroll', () => $('#nav').classList.toggle('scrolled', scrollY > innerHeight * .8), {passive:true});
+
+paint(ITEMS[0], 0); schedule();
+</script>
+</body>
+</html>
