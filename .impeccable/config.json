@@ -45,6 +45,17 @@
         ],
         "createdAt": "2026-12-19T10:00:00.000Z",
         "reason": "Italic accent word only, editorial restaurant register"
+      },
+      {
+        "rule": "kicker-above-heading",
+        "value": "*",
+        "files": [
+          "amazonas-website/index.html",
+          "amazonas-website/menu.html",
+          "amazonas-website/catering.html"
+        ],
+        "createdAt": "2026-12-19T10:30:00.000Z",
+        "reason": "Section labels are part of the shipped, user-reviewed editorial layout; changing them means a redeploy the user has not asked for"
       }
     ]
   }
