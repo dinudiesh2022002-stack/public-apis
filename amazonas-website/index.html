@@ -3,17 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Amazonas | Venezuelan Food in Austin — Arepas, Tequeños, Pasapalos &amp; Catering</title>
-<meta name="description" content="Auténtico sabor venezolano en Austin: arepas, tequeños, empanadas, cachapas y pabellón. Breakfast, lunch &amp; dinner, pasapalos y catering. 13702 Thermal Dr, Austin TX 78728.">
+<title>Amazonas | Venezuelan Kitchen in Austin — Arepas, Tequeños &amp; Catering</title>
+<meta name="description" content="Auténtica cocina venezolana en Austin: arepas, tequeños, empanadas, pabellón y pasapalos. Desayuno, almuerzo y cena. 13702 Thermal Dr, Austin TX 78728.">
 <!-- concept demo: remove noindex only when the owner approves and it goes live -->
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#f6b81a">
+<meta name="theme-color" content="#d9a441">
 <link rel="preconnect" href="https://images.unsplash.com">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
-<link rel="preload" as="image" fetchpriority="high"
-  href="https://images.unsplash.com/photo-1619683909216-820c3bc64b67?auto=format&fit=crop&w=700&h=700&q=70">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..600;1,9..144,400..500&amp;family=Instrument+Sans:wght@400..600&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<link rel="preload" as="image" fetchpriority="high" href="https://images.unsplash.com/photo-1619683909216-820c3bc64b67?auto=format&amp;fit=crop&amp;w=760&amp;h=760&amp;q=70">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Restaurant","name":"Amazonas Restaurant","servesCuisine":["Venezuelan","Latin American"],
  "address":{"@type":"PostalAddress","streetAddress":"13702 Thermal Dr","addressLocality":"Austin","addressRegion":"TX","postalCode":"78728","addressCountry":"US"},
@@ -22,658 +22,241 @@
   {"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],"opens":"08:00","closes":"21:00"},
   {"@type":"OpeningHoursSpecification","dayOfWeek":"Sunday","opens":"09:00","closes":"21:00"}]}
 </script>
-<style>
-:root{
-  --bg:#f6b81a; --deep:#e9a40c; --ink:#2a1608; --accent:#c8281e;
-  --sun:#f6b81a; --orange:#e8731c; --red:#c8281e; --teal:#0f7f7b; --green:#1f5130;
-  --cream:#fff6e3; --night:#1c0f06;
-  --display:"Lilita One","Arial Rounded MT Bold",system-ui,sans-serif;
-  --sans:"DM Sans",system-ui,-apple-system,sans-serif;
-  --ease:cubic-bezier(.22,1,.36,1);
-}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;overflow-x:clip}
-body{font-family:var(--sans);background:var(--cream);color:var(--ink);line-height:1.5;overflow-x:clip}
-img{display:block;max-width:100%;height:auto}
-a{color:inherit;text-decoration:none}
-button,input,select,textarea{font:inherit;color:inherit}
-:focus-visible{outline:3px solid var(--teal);outline-offset:3px;border-radius:8px}
-.wrap{width:min(1200px,100% - 40px);margin-inline:auto}
-/* bilingual: Spanish first, English on toggle */
-[data-lang="es"] .en,[data-lang="en"] .es{display:none!important}
-
-/* ---------- Liquid glass (functional layer only: nav + mobile action bar) ---------- */
-.glass{
-  position:relative;isolation:isolate;
-  background:linear-gradient(135deg,rgba(255,255,255,.42),rgba(255,255,255,.16) 55%,rgba(255,255,255,.28));
-  -webkit-backdrop-filter:blur(18px) saturate(180%);backdrop-filter:blur(18px) saturate(180%);
-  border:1px solid rgba(255,255,255,.55);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.75),inset 0 -1px 0 rgba(255,255,255,.18),
-             inset 0 0 22px rgba(255,255,255,.08),0 12px 34px rgba(60,25,0,.18);
-}
-.glass::before{
-  content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:-1;
-  background:radial-gradient(220px circle at var(--mx,25%) var(--my,0%),rgba(255,255,255,.45),transparent 60%);
-  mix-blend-mode:soft-light;
-}
-.glass[data-tone="light"]{color:#fff;border-color:rgba(255,255,255,.35);
-  background:linear-gradient(135deg,rgba(255,255,255,.22),rgba(255,255,255,.06) 55%,rgba(255,255,255,.14))}
-@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
-  .glass{background:rgba(255,246,227,.95)} .glass[data-tone="light"]{background:rgba(28,15,6,.9)}
-}
-@media (prefers-reduced-transparency:reduce){
-  .glass{background:rgba(255,246,227,.97);-webkit-backdrop-filter:none;backdrop-filter:none}
-  .glass[data-tone="light"]{background:rgba(28,15,6,.94)}
-}
-
-/* ---------- Nav ---------- */
-.nav{position:fixed;z-index:50;left:50%;transform:translateX(-50%);
-  top:max(12px,env(safe-area-inset-top));width:min(1120px,100% - 24px);border-radius:28px;color:var(--ink);
-  transition:color .4s,background .4s,border-color .4s}
-.nav__bar{display:flex;align-items:center;gap:10px;height:58px;padding:0 8px 0 16px}
-.logo{display:flex;align-items:center;gap:8px;font-family:var(--display);font-size:26px;letter-spacing:.02em;line-height:1}
-.logo svg{width:30px;height:30px;flex:none}
-.nav__links{display:flex;gap:2px;margin-inline:auto;list-style:none}
-.nav__links a{display:block;padding:8px 13px;border-radius:999px;font-size:14px;font-weight:500;transition:background .25s}
-.nav__links a:hover{background:rgba(0,0,0,.07)}
-.nav[data-tone="light"] .nav__links a:hover{background:rgba(255,255,255,.16)}
-.lang{min-width:44px;height:44px;border-radius:999px;border:1px solid currentColor;background:transparent;font-weight:700;font-size:13px;cursor:pointer}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 20px;border-radius:999px;
-  font-weight:700;font-size:14px;border:0;cursor:pointer;transition:transform .2s var(--ease),background .25s}
-.btn:active{transform:scale(.96)}
-.btn--tint{background:var(--red);color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.35)}
-.btn--tint:hover{background:#ae1f16}
-.btn--sun{background:var(--sun);color:var(--ink)}
-.btn--ghost{border:2px solid currentColor;background:transparent}
-.nav__toggle{display:none;width:44px;height:44px;border-radius:50%;border:0;background:transparent;cursor:pointer}
-.nav__toggle span{display:block;width:18px;height:2px;margin:4px auto;background:currentColor;border-radius:2px;transition:transform .3s var(--ease)}
-.nav__drawer{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s var(--ease)}
-.nav__drawer>div{overflow:hidden}
-.nav__drawer ul{list-style:none;padding:4px 18px 18px}
-.nav__drawer a{display:flex;justify-content:space-between;padding:13px 4px;font-family:var(--display);font-size:28px;border-top:1px solid rgba(0,0,0,.1)}
-.nav[data-tone="light"] .nav__drawer a{border-color:rgba(255,255,255,.18)}
-.nav.is-open .nav__drawer{grid-template-rows:1fr}
-.nav.is-open{background:rgba(255,246,227,.96)}
-.nav.is-open[data-tone="light"]{background:rgba(28,15,6,.92)}
-.nav.is-open .nav__toggle span:first-child{transform:translateY(3px) rotate(45deg)}
-.nav.is-open .nav__toggle span:last-child{transform:translateY(-3px) rotate(-45deg)}
-
-/* ---------- Hero / plate switcher ---------- */
-.hero{position:relative;min-height:100svh;overflow:hidden;background:var(--bg);color:var(--ink);
-  transition:background-color .7s var(--ease),color .7s;touch-action:pan-y;
-  display:grid;grid-template-rows:1fr auto;padding:118px 0 28px}
-.demo-note{position:absolute;z-index:2;top:84px;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:11px;font-weight:700;
-  letter-spacing:.1em;text-transform:uppercase;padding:6px 12px;border-radius:999px;background:rgba(0,0,0,.62);color:#fff}
-.bigwords{position:absolute;inset:0;z-index:0;display:grid;place-items:center;pointer-events:none}
-.bigword{grid-area:1/1;font-family:var(--display);font-size:clamp(96px,21vw,340px);line-height:.85;color:var(--deep);
-  opacity:0;transform:translateY(6%);transition:opacity .7s,transform .9s var(--ease);white-space:nowrap;text-transform:uppercase}
-.bigword.is-active{opacity:1;transform:none}
-.hero__grid,.hero__foot{position:relative;z-index:1}
-.hero__grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr) minmax(0,.8fr);align-items:center;gap:24px}
-.stack{display:grid}
-.stack>*{grid-area:1/1}
-.copy{opacity:0;visibility:hidden;transform:translateX(-24px);transition:opacity .5s,transform .7s var(--ease),visibility 0s .5s}
-.copy.is-active{opacity:1;visibility:visible;transform:none;transition-delay:.12s,.12s,0s}
-.dish{font-family:var(--display);font-weight:400;font-size:clamp(56px,7vw,104px);line-height:.92;margin:0 0 12px}
-.copy p{max-width:34ch;font-size:17px;margin:0 0 18px;opacity:.9}
-.plate{position:relative;width:min(100%,500px);aspect-ratio:1;margin-inline:auto}
-.plate img{position:absolute;inset:5%;width:90%;height:90%;object-fit:cover;border-radius:50%;
-  box-shadow:0 40px 80px rgba(60,20,0,.35),0 0 0 12px rgba(255,255,255,.25);
-  opacity:0;transform:rotate(-24deg) scale(.86);transition:opacity .6s,transform 1s var(--ease)}
-.plate img.is-active{opacity:1;transform:none}
-.sticker{position:absolute;z-index:2;right:-2%;top:6%;width:132px;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;text-align:center;
-  background:var(--accent);color:#fff;font-family:var(--display);font-size:22px;line-height:1;padding:14px;transform:rotate(12deg);
-  box-shadow:0 12px 24px rgba(0,0,0,.25);transition:background .6s}
-.sticker small{display:block;font-family:var(--sans);font-weight:700;font-size:11px;letter-spacing:.06em;text-transform:uppercase;margin-top:4px}
-.sticker>span{display:none}
-.sticker>span.is-active{display:block}
-.panel{justify-self:end;width:100%;max-width:290px;padding:22px;border-radius:24px;background:rgba(255,255,255,.22);border:1px solid rgba(255,255,255,.4)}
-.hero[data-tone="light"] .panel{background:rgba(0,0,0,.16);border-color:rgba(255,255,255,.18)}
-.panel h2{font-family:var(--display);font-weight:400;font-size:22px;margin-bottom:12px}
-.panel dl{display:grid;gap:10px;font-size:14px;margin-bottom:18px}
-.panel dt{font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;opacity:.75}
-.panel .btn{width:100%}
-.panel .btn+.btn{margin-top:8px}
-.hero__foot{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:18px}
-.thumbs{display:flex;gap:10px}
-.thumb{width:54px;height:54px;border-radius:50%;padding:3px;border:2px solid transparent;background:none;cursor:pointer;transition:border-color .3s,transform .3s var(--ease)}
-.thumb img{width:100%;height:100%;border-radius:50%;object-fit:cover}
-.thumb[aria-current="true"]{border-color:currentColor;transform:translateY(-4px)}
-.arrow{width:44px;height:44px;border-radius:50%;border:2px solid currentColor;background:transparent;cursor:pointer;font-size:18px}
-
-/* ---------- Promo ribbon ---------- */
-.ribbon{background:#a81f16;color:#fff;overflow:hidden;padding:16px 0;transform:rotate(-1.2deg);margin:-12px -10px 0;position:relative;z-index:2}
-.ribbon__track{display:flex;width:max-content;animation:slide 30s linear infinite}
-.ribbon span{font-family:var(--display);font-size:clamp(22px,3vw,34px);padding-right:1.2em;white-space:nowrap}
-.ribbon b{color:var(--sun);font-weight:400}
-@keyframes slide{to{transform:translateX(-50%)}}
-
-/* ---------- Section heads ---------- */
-.h-big{font-family:var(--display);font-weight:400;font-size:clamp(52px,9vw,128px);line-height:.9}
-.h-mid{font-family:var(--display);font-weight:400;font-size:clamp(40px,5.4vw,72px);line-height:.95;margin:0 0 16px}
-.lede{max-width:52ch;font-size:17px;opacity:.85;margin-top:14px}
-
-/* ---------- Menu ---------- */
-.menu{padding:120px 0 110px}
-.menu__head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:24px;margin-bottom:34px}
-.chips{display:flex;flex-wrap:wrap;gap:8px}
-.chip{min-height:42px;padding:0 16px;border-radius:999px;border:2px solid var(--ink);background:transparent;font-size:14px;font-weight:700;cursor:pointer}
-.chip[aria-pressed="true"]{background:var(--ink);color:var(--cream)}
-.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.card{position:relative;overflow:hidden;border-radius:28px;background:var(--c);color:var(--t,#fff);padding:18px 20px 22px;min-height:380px;
-  display:flex;flex-direction:column;transition:transform .5s var(--ease)}
-.card:hover{transform:translateY(-6px)}
-.card[hidden]{display:none}
-.card img{width:74%;aspect-ratio:1;object-fit:cover;border-radius:50%;margin:10px auto 18px;box-shadow:0 22px 40px rgba(0,0,0,.28);
-  transition:transform .8s var(--ease)}
-.card:hover img{transform:rotate(-10deg) scale(1.04)}
-.card h3{font-family:var(--display);font-weight:400;font-size:30px;line-height:1;margin-bottom:6px}
-.card p{font-size:15px;opacity:.88;flex:1}
-.price{align-self:flex-start;margin-top:12px;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.92);color:var(--ink);font-weight:700;font-size:14px}
-.menu__cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
-
-/* ---------- Seasonal (Navidad) ---------- */
-.xmas{background:var(--green);color:#fff6e3;padding:110px 0;position:relative;overflow:hidden}
-.xmas::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.12;
-  background:radial-gradient(circle,#fff 1.5px,transparent 2px) 0 0/34px 34px}
-.xmas .wrap{position:relative;z-index:1}
-.xmas__grid{display:grid;grid-template-columns:1.1fr 1fr;gap:40px;align-items:start;margin-top:30px}
-.list{list-style:none;display:grid;gap:4px}
-.list li{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px dashed rgba(255,246,227,.35);font-size:18px}
-.list b{font-family:var(--display);font-weight:400;font-size:22px;color:var(--sun);white-space:nowrap}
-.combo{background:var(--red);border-radius:28px;padding:28px;box-shadow:0 24px 50px rgba(0,0,0,.3)}
-.combo h3{font-family:var(--display);font-weight:400;font-size:34px;line-height:1}
-.combo .big{font-family:var(--display);font-size:64px;color:var(--sun);line-height:1;margin:14px 0}
-.combo ul{list-style:none;display:grid;gap:6px;margin:10px 0 20px}
-.combo li::before{content:"✦ ";color:var(--sun)}
-.fine{font-size:13px;opacity:.75;margin-top:16px}
-
-/* ---------- Pasapalos & catering ---------- */
-.cater{background:var(--sun);padding:120px 0}
-.trays{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:36px 0 28px}
-.tray{background:var(--cream);border-radius:26px;padding:14px 14px 20px;text-align:center;box-shadow:0 10px 0 rgba(42,22,8,.12)}
-.tray img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:18px;margin-bottom:12px}
-.tray h3{font-family:var(--display);font-weight:400;font-size:24px;line-height:1.05}
-.tray p{font-size:14px;opacity:.8;margin:4px 0 10px}
-.tray b{font-family:var(--display);font-weight:400;font-size:30px;color:var(--red)}
-.cater__row{display:grid;grid-template-columns:1fr 1.1fr;gap:28px;align-items:start}
-.big-party{background:var(--ink);color:var(--cream);border-radius:28px;padding:28px}
-.big-party h3{font-family:var(--display);font-weight:400;font-size:30px;margin-bottom:8px}
-.big-party .btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
-.form{display:grid;grid-template-columns:1fr 1fr;gap:12px;background:var(--cream);border-radius:28px;padding:24px}
-.form h3{grid-column:1/-1;font-family:var(--display);font-weight:400;font-size:30px}
-.form label{display:grid;gap:6px;font-size:12px;letter-spacing:.1em;text-transform:uppercase;font-weight:700}
-.form .full{grid-column:1/-1}
-.form input,.form select,.form textarea{min-height:48px;padding:12px 14px;border-radius:14px;border:2px solid #e8d6b4;background:#fff;
-  font-size:16px;letter-spacing:0;text-transform:none;font-weight:400}
-.form textarea{min-height:96px;resize:vertical}
-.form .btn{justify-self:start}
-.form-note{font-size:13px;opacity:.7}
-
-/* ---------- Market ---------- */
-.market{background:var(--teal);color:#fff;padding:90px 0}
-.market .wrap{display:grid;grid-template-columns:1fr auto;gap:28px;align-items:center}
-.market p{max-width:52ch;opacity:.9;font-size:17px}
-
-/* ---------- Visit ---------- */
-.visit{background:var(--night);color:var(--cream);padding:110px 0}
-.visit__grid{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:28px;margin-top:34px}
-.visit h3{font-size:12px;letter-spacing:.18em;text-transform:uppercase;opacity:.7;margin-bottom:12px;font-weight:700}
-.visit address{font-style:normal;font-family:var(--display);font-size:34px;line-height:1.05}
-.hours{list-style:none;display:grid;gap:8px}
-.hours li{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid rgba(255,246,227,.16);padding-bottom:8px}
-.hours li.is-today{font-weight:700;color:var(--sun)}
-.visit .btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
-.perks{list-style:none;display:grid;gap:10px}
-.perks li::before{content:"✦ ";color:var(--sun)}
-
-footer{background:var(--night);color:var(--cream);padding:10px 0 120px;font-size:14px;border-top:1px solid rgba(255,246,227,.1)}
-.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:24px;align-items:center;padding-top:40px}
-.foot .logo{font-size:44px}
-.foot nav{display:flex;gap:18px;flex-wrap:wrap}
-.credits{margin-top:30px;font-size:12px;opacity:.55;max-width:80ch}
-
-.actionbar{display:none}
-.reveal{opacity:0;transform:translateY(28px);transition:opacity .8s,transform 1s var(--ease)}
-.reveal.is-in{opacity:1;transform:none}
-
-@media (max-width:1024px){
-  .hero__grid{grid-template-columns:1fr 1fr}
-  .panel{display:none}
-  .cards{grid-template-columns:repeat(2,1fr)}
-  .trays{grid-template-columns:repeat(2,1fr)}
-}
-@media (max-width:760px){
-  .nav__links,.nav__bar>.btn{display:none}
-  .nav__toggle{display:block}
-  .lang{margin-left:auto}
-  .nav__bar{padding:0 6px 0 14px;height:54px}
-  .hero{padding:106px 0 calc(22px + env(safe-area-inset-bottom))}
-  .demo-note{top:74px;font-size:9.5px;letter-spacing:.06em}
-  .hero__grid{grid-template-columns:1fr;gap:4px}
-  .plate{order:-1;width:min(64vw,300px,38svh)}
-  .sticker{width:96px;font-size:16px;padding:10px;right:-8%}
-  .sticker small{font-size:9px}
-  .dish{font-size:clamp(48px,14vw,66px);margin-bottom:6px}
-  .copy p{font-size:15px;margin-bottom:0}
-  .bigwords{align-items:start;padding-top:130px}
-  .thumb{width:46px;height:46px}
-  .arrow{display:none}
-  .menu,.cater{padding:84px 0}
-  .xmas,.visit{padding:80px 0}
-  .cards{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;margin-inline:-20px;padding:0 20px 10px;scrollbar-width:none}
-  .cards::-webkit-scrollbar{display:none}
-  .card{flex:0 0 78%;scroll-snap-align:center;min-height:360px}
-  .xmas__grid,.cater__row,.visit__grid,.market .wrap{grid-template-columns:1fr}
-  .trays{gap:12px}
-  .tray h3{font-size:20px} .tray b{font-size:24px}
-  .form{grid-template-columns:1fr;padding:20px}
-  .actionbar{position:fixed;z-index:40;left:12px;right:12px;bottom:max(12px,env(safe-area-inset-bottom));
-    display:grid;grid-template-columns:1fr 1fr 1.3fr;gap:6px;padding:6px;border-radius:24px;
-    transform:translateY(140%);transition:transform .5s var(--ease)}
-  .actionbar.is-shown{transform:none}
-  .nav.is-open~.actionbar{transform:translateY(140%)}
-  .actionbar a{min-height:48px;display:flex;align-items:center;justify-content:center;border-radius:18px;font-weight:700;font-size:14px}
-  .actionbar .btn--tint{color:#fff}
-}
-@media (prefers-reduced-motion:reduce){
-  *,*::before,*::after{animation:none!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
-  .reveal{opacity:1;transform:none}
-}
-</style>
 </head>
 <body>
-
 <header class="nav glass" id="nav" data-tone="dark">
   <div class="nav__bar">
-    <a href="#top" class="logo" aria-label="Amazonas">
-      <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#fff6e3" stroke="currentColor" stroke-width="2"/><path d="M9 22c2-8 10-12 17-9 4 2 6 5 6 8-5-3-10-2-14 0-3 2-6 3-9 1z" fill="#f6b81a" stroke="#2a1608" stroke-width="1.6"/><path d="M14 20c-2 4-1 9 3 11" fill="none" stroke="#2a1608" stroke-width="1.6"/><circle cx="16" cy="18" r="1.6" fill="#2a1608"/></svg>
-      <span>Amazonas</span>
-    </a>
-    <ul class="nav__links">
-      <li><a href="#menu"><span class="es">Menú</span><span class="en">Menu</span></a></li>
-      <li><a href="#navidad"><span class="es">Navidad</span><span class="en">Holidays</span></a></li>
-      <li><a href="#catering">Pasapalos &amp; Catering</a></li>
-      <li><a href="#visit"><span class="es">Visítanos</span><span class="en">Visit</span></a></li>
-    </ul>
-    <button class="lang" id="lang" aria-label="Switch language"><span class="es">EN</span><span class="en">ES</span></button>
-    <a class="btn btn--tint" href="https://food.amazonaslatinmarket.com/pickup-restaurant" target="_blank" rel="noopener"><span class="es">Ordenar</span><span class="en">Order</span></a>
+    <a href="index.html" class="logo" aria-label="Amazonas, inicio"><span class="logo__name">Amazonas</span><span class="logo__sub"><span class="es">Cocina venezolana · Austin</span><span class="en">Venezuelan kitchen · Austin</span></span></a>
+    <ul class="nav__links"><li><a href="menu.html"><span class="es">Menú</span><span class="en">Menu</span></a></li><li><a href="catering.html">Catering</a></li><li><a href="#resenas"><span class="es">Reseñas</span><span class="en">Reviews</span></a></li><li><a href="#visita"><span class="es">Visítanos</span><span class="en">Visit</span></a></li></ul>
+    <button class="lang" id="lang" aria-label="Switch language / Cambiar idioma"><span class="es">EN</span><span class="en">ES</span></button>
+    <a class="btn btn--primary" href="https://food.amazonaslatinmarket.com/pickup-restaurant" target="_blank" rel="noopener"><span class="es">Ordenar</span><span class="en">Order</span></a>
     <button class="nav__toggle" aria-expanded="false" aria-controls="drawer" aria-label="Menu"><span></span><span></span></button>
   </div>
-  <div class="nav__drawer" id="drawer">
-    <div>
-      <ul>
-        <li><a href="#menu"><span class="es">Menú</span><span class="en">Menu</span> <span>→</span></a></li>
-        <li><a href="#navidad"><span class="es">Navidad</span><span class="en">Holidays</span> <span>→</span></a></li>
-        <li><a href="#catering">Pasapalos &amp; Catering <span>→</span></a></li>
-        <li><a href="#visit"><span class="es">Visítanos</span><span class="en">Visit</span> <span>→</span></a></li>
-        <li><a href="https://food.amazonaslatinmarket.com/pickup-restaurant" target="_blank" rel="noopener"><span class="es">Ordenar pickup</span><span class="en">Order pickup</span> <span>↗</span></a></li>
-      </ul>
-    </div>
-  </div>
+  <div class="nav__drawer" id="drawer"><div><ul><li><a href="menu.html"><span class="es">Menú</span><span class="en">Menu</span> <span aria-hidden="true">→</span></a></li><li><a href="catering.html">Catering <span aria-hidden="true">→</span></a></li><li><a href="#resenas"><span class="es">Reseñas</span><span class="en">Reviews</span> <span aria-hidden="true">→</span></a></li><li><a href="#visita"><span class="es">Visítanos</span><span class="en">Visit</span> <span aria-hidden="true">→</span></a></li>
+    <li><a href="https://food.amazonaslatinmarket.com/pickup-restaurant" target="_blank" rel="noopener"><span class="es">Ordenar pickup</span><span class="en">Order pickup</span> <span aria-hidden="true">↗</span></a></li></ul></div></div>
 </header>
-
 <main id="top">
-<section class="hero" id="hero" data-tone="dark" aria-roledescription="carousel" aria-label="Amazonas">
-  <p class="demo-note"><span class="es">Concepto no oficial · no es la web oficial de Amazonas</span><span class="en">Unofficial concept · not the official Amazonas website</span></p>
-  <div class="bigwords" aria-hidden="true">
-    <span class="bigword is-active">Arepas</span><span class="bigword">Tequeños</span><span class="bigword">Empanadas</span><span class="bigword">Pasapalos</span><span class="bigword">Desayuno</span>
-  </div>
-
-  <div class="wrap hero__grid">
-    <div class="stack" aria-live="polite">
-      <article class="copy is-active" data-bg="#f6b81a" data-deep="#ebaa0e" data-ink="#2a1608" data-accent="#c8281e" data-tone="dark">
-        <h1 class="dish"><span class="es">Arepas rellenas</span><span class="en">Stuffed arepas</span></h1>
-        <p><span class="es">Pelúa, pernil, pollo… rellenas hasta el borde y hechas al momento. Auténtico sabor venezolano en Austin.</span><span class="en">Shredded beef, pork, chicken — stuffed to the edge and made to order. Authentic Venezuelan flavor in Austin.</span></p>
-      </article>
-      <article class="copy" data-bg="#c8281e" data-deep="#b7221a" data-ink="#fff6e3" data-accent="#f6b81a" data-tone="light" aria-hidden="true">
-        <h2 class="dish">Tequeños</h2>
-        <p><span class="es">Palitos de queso blanco envueltos en masa y fritos hasta quedar dorados. El antojo número uno.</span><span class="en">White cheese wrapped in dough and fried golden. Venezuela's favorite snack.</span></p>
-      </article>
-      <article class="copy" data-bg="#0f7f7b" data-deep="#0c716d" data-ink="#fff6e3" data-accent="#f6b81a" data-tone="light" aria-hidden="true">
-        <h2 class="dish">Empanadas</h2>
-        <p><span class="es">Masa de maíz crujiente, rellenos jugosos. Perfectas para el desayuno o para llevar.</span><span class="en">Crispy corn dough, juicy fillings. Perfect for breakfast or on the go.</span></p>
-      </article>
-      <article class="copy" data-bg="#e8731c" data-deep="#d9660f" data-ink="#fff6e3" data-accent="#2a1608" data-tone="light" aria-hidden="true">
-        <h2 class="dish">Pasapalos</h2>
-        <p><span class="es">Mini empanadas, pastelitos y tequeños por bandeja. ¡Que empiece la fiesta!</span><span class="en">Mini empanadas, pastelitos and tequeños by the tray. Let the party start!</span></p>
-      </article>
-      <article class="copy" data-bg="#1f5130" data-deep="#1a4529" data-ink="#fff6e3" data-accent="#c8281e" data-tone="light" aria-hidden="true">
-        <h2 class="dish"><span class="es">Desayuno</span><span class="en">Breakfast</span></h2>
-        <p><span class="es">Abrimos desde las 8am. Arepa, cafecito y a empezar el día como en casa.</span><span class="en">Open from 8am. An arepa, a cafecito and your day starts like home.</span></p>
-      </article>
-    </div>
-
-    <div class="plate" aria-hidden="true">
-      <img class="is-active" alt="" width="700" height="700" fetchpriority="high" src="https://images.unsplash.com/photo-1619683909216-820c3bc64b67?auto=format&fit=crop&w=700&h=700&q=70">
-      <img alt="" width="700" height="700" loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1619683551933-0e1c5b572354?auto=format&fit=crop&w=700&h=700&q=70">
-      <img alt="" width="700" height="700" loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1619684269835-152b5bcdad79?auto=format&fit=crop&w=700&h=700&q=70">
-      <img alt="" width="700" height="700" loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1619683551733-90293a10a302?auto=format&fit=crop&w=700&h=700&q=70">
-      <img alt="" width="700" height="700" loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1644753787071-8933b5daed2d?auto=format&fit=crop&w=700&h=700&q=70">
-      <div class="sticker">
-        <span class="is-active"><span class="es">desde</span><span class="en">from</span><br>$4.99</span>
-        <span>$0.99<small><span class="es">Jumbo · L–J 2–5pm</span><span class="en">Jumbo · Mon–Thu 2–5pm</span></small></span>
-        <span><span class="es">Recién</span><span class="en">Fresh</span><small><span class="es">hechas</span><span class="en">made</span></small></span>
-        <span>50 x<br>$49.99<small>tequeños</small></span>
-        <span>8am<small><span class="es">todos los días*</span><span class="en">every day*</span></small></span>
-      </div>
-    </div>
-
-    <aside class="panel" aria-label="Hoy">
-      <h2><span class="es">Hoy en Amazonas</span><span class="en">Today at Amazonas</span></h2>
-      <dl>
-        <div><dt><span class="es">Abierto hoy</span><span class="en">Open today</span></dt><dd id="today-hours">8am – 9pm</dd></div>
-        <div><dt><span class="es">Dónde</span><span class="en">Where</span></dt><dd>13702 Thermal Dr · Austin</dd></div>
-        <div><dt><span class="es">Servimos</span><span class="en">Serving</span></dt><dd><span class="es">Desayuno · Almuerzo · Cena</span><span class="en">Breakfast · Lunch · Dinner</span></dd></div>
-      </dl>
-      <a class="btn btn--tint" href="https://food.amazonaslatinmarket.com/pickup-restaurant" target="_blank" rel="noopener"><span class="es">Ordenar pickup</span><span class="en">Order pickup</span></a>
-      <a class="btn btn--ghost" href="tel:+17377756901"><span class="es">Llamar</span><span class="en">Call</span> (737) 775-6901</a>
-    </aside>
-  </div>
-
-  <div class="wrap hero__foot">
-    <button class="arrow" data-step="-1" aria-label="Previous">←</button>
-    <div class="thumbs" role="tablist" aria-label="Platos">
-      <button class="thumb" role="tab" aria-current="true" aria-label="Arepas"><img alt="" width="54" height="54" src="https://images.unsplash.com/photo-1619683909216-820c3bc64b67?auto=format&fit=crop&w=120&h=120&q=60"></button>
-      <button class="thumb" role="tab" aria-current="false" aria-label="Tequeños"><img alt="" width="54" height="54" loading="lazy" src="https://images.unsplash.com/photo-1619683551933-0e1c5b572354?auto=format&fit=crop&w=120&h=120&q=60"></button>
-      <button class="thumb" role="tab" aria-current="false" aria-label="Empanadas"><img alt="" width="54" height="54" loading="lazy" src="https://images.unsplash.com/photo-1619684269835-152b5bcdad79?auto=format&fit=crop&w=120&h=120&q=60"></button>
-      <button class="thumb" role="tab" aria-current="false" aria-label="Pasapalos"><img alt="" width="54" height="54" loading="lazy" src="https://images.unsplash.com/photo-1619683551733-90293a10a302?auto=format&fit=crop&w=120&h=120&q=60"></button>
-      <button class="thumb" role="tab" aria-current="false" aria-label="Desayuno"><img alt="" width="54" height="54" loading="lazy" src="https://images.unsplash.com/photo-1644753787071-8933b5daed2d?auto=format&fit=crop&w=120&h=120&q=60"></button>
-    </div>
-    <button class="arrow" data-step="1" aria-label="Next">→</button>
-  </div>
-</section>
-
-<div class="ribbon" aria-hidden="true">
-  <div class="ribbon__track">
-    <span><span class="es">Promo Lun–Jue 2–5pm</span><span class="en">Mon–Thu 2–5pm deal</span> ✦ <span class="es">Tequeños Jumbo</span><span class="en">Jumbo Tequeños</span> <b>$0.99</b> ✦ Pasteles <b>$2.99</b> ✦ <span class="es">Solo en tienda</span><span class="en">In-store only</span> ✦</span>
-    <span><span class="es">Promo Lun–Jue 2–5pm</span><span class="en">Mon–Thu 2–5pm deal</span> ✦ <span class="es">Tequeños Jumbo</span><span class="en">Jumbo Tequeños</span> <b>$0.99</b> ✦ Pasteles <b>$2.99</b> ✦ <span class="es">Solo en tienda</span><span class="en">In-store only</span> ✦</span>
-  </div>
-</div>
-
-<!-- ===== Menu ===== -->
-<section class="menu" id="menu" data-tone="dark">
-  <div class="wrap">
-    <div class="menu__head reveal">
+  <section class="hero" id="hero" data-tone="dark" style="--bg:#d9a441;--deep:#cf9934;--fg:#1f140d" aria-roledescription="carousel" aria-label="Amazonas">
+    <p class="demo-note"><span class="es">Concepto no oficial · no es la web oficial de Amazonas</span><span class="en">Unofficial concept · not the official Amazonas website</span></p>
+    <div class="bigwords" aria-hidden="true"><span class="bigword is-active">Arepas</span><span class="bigword">Tequeños</span><span class="bigword">Empanadas</span><span class="bigword">Pasapalos</span><span class="bigword">Desayuno</span></div>
+    <div class="wrap hero__grid">
       <div>
-        <h2 class="h-big"><span class="es">El menú</span><span class="en">The menu</span></h2>
-        <p class="lede"><span class="es">Breakfast · Lunch · Dinner. Todo hecho en casa, como en Venezuela.</span><span class="en">Breakfast · Lunch · Dinner. Everything homemade, just like in Venezuela.</span></p>
-      </div>
-      <div class="chips" role="group" aria-label="Filter">
-        <button class="chip" aria-pressed="true" data-filter="all"><span class="es">Todo</span><span class="en">All</span></button>
-        <button class="chip" aria-pressed="false" data-filter="arepas">Arepas &amp; cachapas</button>
-        <button class="chip" aria-pressed="false" data-filter="snacks"><span class="es">Para picar</span><span class="en">Snacks</span></button>
-        <button class="chip" aria-pressed="false" data-filter="platos"><span class="es">Platos</span><span class="en">Plates</span></button>
-      </div>
-    </div>
-    <div class="cards">
-      <article class="card reveal" data-cat="arepas" style="--c:#f6b81a;--t:#2a1608">
-        <img alt="Arepa pelúa" width="400" height="400" loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1619683909099-03814b162136?auto=format&fit=crop&w=420&h=420&q=65">
-        <h3>Arepa Pelúa</h3><p><span class="es">Carne mechada jugosa y queso gouda derretido.</span><span class="en">Juicy shredded beef and melted gouda.</span></p><span class="price"><span class="es">Arepas desde</span><span class="en">Arepas from</span> $4.99</span></article>
-      <article class="card reveal" data-cat="arepas" style="--c:#e8731c">
-        <img alt="Cachapa" width="400" height="400" loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1587603366933-aa6947174c65?auto=format&fit=crop&w=420&h=420&q=65">
-        <h3><span class="es">Cachapa con cochino</span><span class="en">Cachapa &amp; fried pork</span></h3><p><span class="es">Panqueca de maíz dulce, queso y cochino frito crujiente.</span><span class="en">Sweet corn pancake, cheese and crispy fried pork.</span></p></article>
-      <article class="card reveal" data-cat="snacks" style="--c:#c8281e">
-        <img alt="Tequeños" width="400" height="400" loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1619684269494-a90a88ba54bf?auto=format&fit=crop&w=420&h=420&q=65">
-        <h3><span class="es">Tequeños Jumbo</span><span class="en">Jumbo Tequeños</span></h3><p><span class="es">El clásico de toda fiesta venezolana.</span><span class="en">The star of every Venezuelan party.</span></p><span class="price">$0.99 · <span class="es">L–J 2–5pm</span><span class="en">Mon–Thu 2–5pm</span></span></article>
-      <article class="card reveal" data-cat="snacks" style="--c:#0f7f7b">
-        <img alt="Empanadas" width="400" height="400" loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1769254870299-338bfd99aabd?auto=format&fit=crop&w=420&h=420&q=65">
-        <h3>Empanadas</h3><p><span class="es">Masa de maíz, fritas al momento.</span><span class="en">Corn dough, fried to order.</span></p></article>
-      <article class="card reveal" data-cat="snacks" style="--c:#b0611a">
-        <img alt="Pastelitos" width="400" height="400" loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1619683551918-8479aaa01a94?auto=format&fit=crop&w=420&h=420&q=65">
-        <h3>Pasteles</h3><p><span class="es">Hojaldre crujiente con relleno salado.</span><span class="en">Crispy flaky pastry, savory filling.</span></p><span class="price">$2.99 · <span class="es">L–J 2–5pm</span><span class="en">Mon–Thu 2–5pm</span></span></article>
-      <article class="card reveal" data-cat="platos" style="--c:#1f5130">
-        <img alt="Patacón" width="400" height="400" loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1563336522-c3bd728d3b45?auto=format&fit=crop&w=420&h=420&q=65">
-        <h3><span class="es">Patacón Amazonas</span><span class="en">Amazonas Patacón</span></h3><p><span class="es">Plátano verde frito relleno de carne, queso y vegetales.</span><span class="en">Fried green plantain loaded with meat, cheese and veggies.</span></p></article>
-      <article class="card reveal" data-cat="platos" style="--c:#8a3a12">
-        <img alt="Pabellón criollo" width="400" height="400" loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1619683815335-2b5b130a1baf?auto=format&fit=crop&w=420&h=420&q=65">
-        <h3><span class="es">Pabellón criollo</span><span class="en">Pabellón plate</span></h3><p><span class="es">Carne mechada, caraotas negras, arroz y tajadas.</span><span class="en">Shredded beef, black beans, rice and sweet plantains.</span></p></article>
-      <article class="card reveal" data-cat="platos" style="--c:#2a1608">
-        <img alt="Big Criolla Burger" width="400" height="400" loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1586190848861-99aa4a171e90?auto=format&fit=crop&w=420&h=420&q=65">
-        <h3>Big Criolla Burger</h3><p><span class="es">Carne, pollo, vegetales y nuestras salsas de la casa.</span><span class="en">Beef, chicken, veggies and our house sauces.</span></p></article>
-      <article class="card reveal" data-cat="platos" style="--c:#d39a12;--t:#2a1608">
-        <img alt="Amazandwich" width="400" height="400" loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1705537459006-f4acbd93c5a3?auto=format&fit=crop&w=420&h=420&q=65">
-        <h3>Amazandwich</h3><p><span class="es">Pork belly crujiente en pan fresco con salsa de la casa.</span><span class="en">Crispy pork belly on fresh bread with house sauce.</span></p></article>
-    </div>
-    <div class="menu__cta reveal">
-      <a class="btn btn--tint" href="https://food.amazonaslatinmarket.com/pickup-restaurant" target="_blank" rel="noopener"><span class="es">Ordenar pickup</span><span class="en">Order pickup</span> ↗</a>
-      <a class="btn btn--ghost" href="https://food.amazonaslatinmarket.com/delivery-restaurant" target="_blank" rel="noopener">Delivery ↗</a>
-    </div>
-  </div>
-</section>
-
-<!-- ===== Seasonal ===== -->
-<section class="xmas" id="navidad" data-tone="light">
-  <div class="wrap">
-    <h2 class="h-big reveal"><span class="es">Menú de Navidad<br>y Año Nuevo</span><span class="en">Christmas &amp;<br>New Year menu</span></h2>
-    <div class="xmas__grid">
-      <ul class="list reveal">
-        <li><span>Hallacas</span><b>$8.99</b></li>
-        <li><span>Pan de jamón</span><b>$27</b></li>
-        <li><span><span class="es">Pernil de cerdo</span><span class="en">Roast pork leg</span> / lb</span><b>$18</b></li>
-        <li><span><span class="es">Ensalada de gallina</span><span class="en">Chicken salad</span> / lb</span><b>$12</b></li>
-        <li><span><span class="es">Asado negro</span><span class="en">Asado negro (braised beef)</span> / lb</span><b>$22</b></li>
-        <li><span><span class="es">Quesillo entero</span><span class="en">Whole quesillo (flan)</span></span><b>$27.99</b></li>
-        <li><span><span class="es">Bandeja de pasapalos (25 mini empanadas + 25 mini tequeños)</span><span class="en">Party tray (25 mini empanadas + 25 mini tequeños)</span></span><b>$49.99</b></li>
-      </ul>
-      <div class="combo reveal">
-        <h3><span class="es">Combo para 6</span><span class="en">Feast for 6</span></h3>
-        <div class="big">$137</div>
-        <ul>
-          <li>6 hallacas</li>
-          <li><span class="es">2 lb de ensalada de gallina</span><span class="en">2 lb chicken salad</span></li>
-          <li><span class="es">2 lb de pernil</span><span class="en">2 lb roast pork</span></li>
-          <li>1 pan de jamón</li>
-        </ul>
-        <a class="btn btn--sun" href="tel:+17377756901"><span class="es">Pedir al</span><span class="en">Order at</span> (737) 775-6901</a>
-        <p class="fine"><span class="es">Precios no incluyen tax. Disponible por temporada.</span><span class="en">Prices don't include tax. Seasonal while it lasts.</span></p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ===== Pasapalos & Catering ===== -->
-<section class="cater" id="catering" data-tone="dark">
-  <div class="wrap">
-    <h2 class="h-big reveal">Pasapalos<br>&amp; Catering</h2>
-    <p class="lede reveal"><span class="es">Arma tu fiesta sin estrés: bandejas listas para cumpleaños, oficina o reuniones familiares.</span><span class="en">Throw a party without the stress: ready-made trays for birthdays, the office or family get-togethers.</span></p>
-    <div class="trays">
-      <article class="tray reveal"><img alt="Mini empanadas" width="400" height="300" loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1774971343509-d575ec6bd3af?auto=format&fit=crop&w=440&h=330&q=65">
-        <h3>50 mini empanadas</h3><p><span class="es">Bandeja</span><span class="en">Tray</span></p><b>$59.99</b></article>
-      <article class="tray reveal"><img alt="Mini pastelitos" width="400" height="300" loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1619683551918-8479aaa01a94?auto=format&fit=crop&w=440&h=330&q=65">
-        <h3>50 mini pastelitos</h3><p><span class="es">Bandeja</span><span class="en">Tray</span></p><b>$59.99</b></article>
-      <article class="tray reveal"><img alt="Mini tequeños" width="400" height="300" loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1619683551733-90293a10a302?auto=format&fit=crop&w=440&h=330&q=65">
-        <h3>50 mini tequeños</h3><p><span class="es">Fritos</span><span class="en">Fried</span></p><b>$49.99</b></article>
-      <article class="tray reveal"><img alt="Bandeja mixta" width="400" height="300" loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1769254870299-338bfd99aabd?auto=format&fit=crop&w=440&h=330&q=65">
-        <h3><span class="es">Mixta 25 + 25</span><span class="en">Mixed 25 + 25</span></h3><p><span class="es">Empanadas + tequeños</span><span class="en">Empanadas + tequeños</span></p><b>$49.99</b></article>
-    </div>
-    <div class="cater__row">
-      <div class="big-party reveal">
-        <h3><span class="es">¿Fiesta grande?</span><span class="en">Big party?</span></h3>
-        <p><span class="es">Bandejas de Artisan Finger para 30, 40 y 50 personas.</span><span class="en">Artisan Finger trays for 30, 40 and 50 guests.</span></p>
-        <div class="btns">
-          <a class="btn btn--sun" href="https://artisanfinger.com/product/bandeja-para-30-personas" target="_blank" rel="noopener">30 ↗</a>
-          <a class="btn btn--sun" href="https://artisanfinger.com/product/bandeja-para-40-personas" target="_blank" rel="noopener">40 ↗</a>
-          <a class="btn btn--sun" href="https://artisanfinger.com/product/bandeja-para-50-personas" target="_blank" rel="noopener">50 ↗</a>
+        <p class="eyebrow"><span class="es">Cocina venezolana · Austin, TX</span><span class="en">Venezuelan kitchen · Austin, TX</span></p>
+        <div class="stack" aria-live="polite">
+        <article class="copy is-active" data-bg="#d9a441" data-deep="#cf9934" data-fg="#1f140d" data-tone="dark">
+          <h1 class="dish"><span class="es">Arepas <em>rellenas</em></span><span class="en">Stuffed <em>arepas</em></span></h1><p><span class="es">Pelúa, pernil, pollo… rellenas hasta el borde y hechas al momento. El sabor de Venezuela en Austin.</span><span class="en">Shredded beef, pork, chicken — stuffed to the edge and made to order. A taste of Venezuela in Austin.</span></p></article>
+        <article class="copy" data-bg="#a63e1e" data-deep="#9a3819" data-fg="#f6efe3" data-tone="light" aria-hidden="true">
+          <h2 class="dish">Tequeños</h2><p><span class="es">Queso blanco envuelto en masa y frito hasta quedar dorado. El antojo número uno de toda fiesta.</span><span class="en">White cheese wrapped in dough and fried golden. The first thing to go at every party.</span></p></article>
+        <article class="copy" data-bg="#21372a" data-deep="#294232" data-fg="#f6efe3" data-tone="light" aria-hidden="true">
+          <h2 class="dish">Empanadas</h2><p><span class="es">Masa de maíz crujiente y rellenos jugosos. Para el desayuno, el almuerzo o el camino.</span><span class="en">Crisp corn dough and juicy fillings. For breakfast, lunch or the road.</span></p></article>
+        <article class="copy" data-bg="#b8642a" data-deep="#ad5c24" data-fg="#f6efe3" data-tone="light" aria-hidden="true">
+          <h2 class="dish">Pasapalos</h2><p><span class="es">Mini empanadas, pastelitos y tequeños por bandeja. Tu fiesta, resuelta.</span><span class="en">Mini empanadas, pastelitos and tequeños by the tray. Your party, sorted.</span></p></article>
+        <article class="copy" data-bg="#3b2418" data-deep="#462c1f" data-fg="#f6efe3" data-tone="light" aria-hidden="true">
+          <h2 class="dish"><span class="es">Desayuno <em>criollo</em></span><span class="en">Venezuelan <em>breakfast</em></span></h2><p><span class="es">Abrimos a las 8am. Una arepa, un cafecito y el día empieza como en casa.</span><span class="en">Open at 8am. An arepa, a cafecito and the day starts like home.</span></p></article>
         </div>
-        <p class="fine"><span class="es">Precios no incluyen tax.</span><span class="en">Prices don't include tax.</span></p>
+        <div class="hero__ctas">
+          <a class="btn btn--solid" href="https://food.amazonaslatinmarket.com/pickup-restaurant" target="_blank" rel="noopener"><span class="es">Ordenar pickup</span><span class="en">Order pickup</span></a>
+          <a class="btn btn--line" href="menu.html"><span class="es">Ver el menú</span><span class="en">See the menu</span></a>
+        </div>
       </div>
-      <form class="form reveal" id="cater-form">
-        <h3><span class="es">Pide tu catering</span><span class="en">Request catering</span></h3>
-        <label><span class="es">Nombre</span><span class="en">Name</span><input name="name" autocomplete="name" required></label>
-        <label><span class="es">Teléfono</span><span class="en">Phone</span><input name="phone" type="tel" autocomplete="tel" required></label>
-        <label><span class="es">Fecha</span><span class="en">Date</span><input name="date" type="date" required></label>
-        <label><span class="es">Personas</span><span class="en">Guests</span><input name="guests" type="number" min="5" max="500" inputmode="numeric" required></label>
-        <label class="full"><span class="es">¿Qué necesitas?</span><span class="en">What do you need?</span><textarea name="message" data-es="Tequeños, empanadas, pastelitos, hallacas…" data-en="Tequeños, empanadas, pastelitos, hallacas…"></textarea></label>
-        <button class="btn btn--tint" type="submit"><span class="es">Enviar pedido</span><span class="en">Send request</span></button>
-        <p class="form-note full"><span class="es">Abre tu app de correo con los datos listos para restaurante@amazonaslatinmarket.com.</span><span class="en">Opens your email app with the details filled in, addressed to restaurante@amazonaslatinmarket.com.</span></p>
-      </form>
+      <div class="plate" aria-hidden="true"><img class="is-active" alt="" width="760" height="760" fetchpriority="high" src="https://images.unsplash.com/photo-1619683909216-820c3bc64b67?auto=format&amp;fit=crop&amp;w=760&amp;h=760&amp;q=70"><img alt="" width="760" height="760" loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1619683551933-0e1c5b572354?auto=format&amp;fit=crop&amp;w=760&amp;h=760&amp;q=70"><img alt="" width="760" height="760" loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1619684269835-152b5bcdad79?auto=format&amp;fit=crop&amp;w=760&amp;h=760&amp;q=70"><img alt="" width="760" height="760" loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1619683551733-90293a10a302?auto=format&amp;fit=crop&amp;w=760&amp;h=760&amp;q=70"><img alt="" width="760" height="760" loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1644753787071-8933b5daed2d?auto=format&amp;fit=crop&amp;w=760&amp;h=760&amp;q=70"><div class="tag"><span class="is-active"><b>$4.99</b><small><span class="es">Arepas desde</span><span class="en">Arepas from</span></small></span><span class=""><b>$0.99</b><small><span class="es">Jumbo · L–J 2–5pm</span><span class="en">Jumbo · Mon–Thu 2–5pm</span></small></span><span class=""><b><span class="es">Al momento</span><span class="en">Made to order</span></b><small><span class="es">Masa de maíz</span><span class="en">Corn dough</span></small></span><span class=""><b>$49.99</b><small><span class="es">50 mini tequeños</span><span class="en">50 mini tequeños</span></small></span><span class=""><b>8am</b><small><span class="es">Lun–Sáb · Dom 9am</span><span class="en">Mon–Sat · Sun 9am</span></small></span></div></div>
+      <aside class="panel" aria-label="Hoy">
+        <h2><span class="es">Hoy en Amazonas</span><span class="en">Today at Amazonas</span></h2>
+        <dl>
+          <div><dt><span class="es">Abierto hoy</span><span class="en">Open today</span></dt><dd id="today-hours">8am – 9pm</dd></div>
+          <div><dt><span class="es">Dónde</span><span class="en">Where</span></dt><dd>13702 Thermal Dr, Austin</dd></div>
+          <div><dt><span class="es">Servimos</span><span class="en">Serving</span></dt><dd><span class="es">Desayuno · Almuerzo · Cena</span><span class="en">Breakfast · Lunch · Dinner</span></dd></div>
+        </dl>
+        <a class="btn btn--solid" href="tel:+17377756901"><span class="es">Llamar</span><span class="en">Call</span> (737) 775-6901</a>
+      </aside>
     </div>
-  </div>
-</section>
-
-<!-- ===== Latin market ===== -->
-<section class="market" data-tone="light">
-  <div class="wrap reveal">
-    <div>
-      <h2 class="h-mid"><span class="es">Llévate Venezuela a casa</span><span class="en">Take Venezuela home</span></h2>
-      <p><span class="es">Harina, maltas, quesos, dulces y todo lo que extrañas, en Amazonas Latin Market.</span><span class="en">Flour, maltas, cheeses, sweets and everything you miss from home at Amazonas Latin Market.</span></p>
+    <div class="wrap hero__foot">
+      <button class="arrow" data-step="-1" aria-label="Anterior / Previous">←</button>
+      <div class="thumbs" role="tablist" aria-label="Platos"><button class="thumb" role="tab" aria-current="true" aria-label="Arepas"><img alt="" width="112" height="112" src="https://images.unsplash.com/photo-1619683909216-820c3bc64b67?auto=format&amp;fit=crop&amp;w=112&amp;h=112&amp;q=60"></button><button class="thumb" role="tab" aria-current="false" aria-label="Tequeños"><img alt="" width="112" height="112" loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1619683551933-0e1c5b572354?auto=format&amp;fit=crop&amp;w=112&amp;h=112&amp;q=60"></button><button class="thumb" role="tab" aria-current="false" aria-label="Empanadas"><img alt="" width="112" height="112" loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1619684269835-152b5bcdad79?auto=format&amp;fit=crop&amp;w=112&amp;h=112&amp;q=60"></button><button class="thumb" role="tab" aria-current="false" aria-label="Pasapalos"><img alt="" width="112" height="112" loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1619683551733-90293a10a302?auto=format&amp;fit=crop&amp;w=112&amp;h=112&amp;q=60"></button><button class="thumb" role="tab" aria-current="false" aria-label="Desayuno"><img alt="" width="112" height="112" loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1644753787071-8933b5daed2d?auto=format&amp;fit=crop&amp;w=112&amp;h=112&amp;q=60"></button></div>
+      <button class="arrow" data-step="1" aria-label="Siguiente / Next">→</button>
     </div>
-    <a class="btn btn--sun" href="https://amazonaslatinmarket.com/" target="_blank" rel="noopener">Amazonas Latin Market ↗</a>
-  </div>
-</section>
+  </section>
+  <div class="promo" role="note"><div class="wrap">
+    <span><span class="es">Lunes a jueves, 2–5pm</span><span class="en">Monday to Thursday, 2–5pm</span></span><span class="dot"></span>
+    <span><span class="es">Tequeños Jumbo</span><span class="en">Jumbo tequeños</span> <b>$0.99</b></span><span class="dot"></span>
+    <span>Pasteles <b>$2.99</b></span><span class="dot"></span><span><span class="es">Solo en tienda</span><span class="en">In store only</span></span>
+  </div></div>
 
-<!-- ===== Visit ===== -->
-<section class="visit" id="visit" data-tone="light">
-  <div class="wrap">
-    <h2 class="h-big reveal"><span class="es">Visítanos</span><span class="en">Come visit</span></h2>
-    <div class="visit__grid">
+  <section class="sec intro" data-tone="dark">
+    <div class="wrap intro__grid">
       <div class="reveal">
+        <p class="eyebrow"><span class="es">Bienvenidos</span><span class="en">Welcome</span></p>
+        <h2 class="h-l" style="margin-top:18px"><span class="es">Comida venezolana <em>hecha en casa</em>, todos los días.</span><span class="en">Venezuelan food, <em>made from scratch</em>, every day.</span></h2>
+        <p class="lede" style="margin-top:22px"><span class="es">Del desayuno a la cena: arepas, cachapas, tequeños, pabellón y los pasapalos de siempre, en el norte de Austin.</span><span class="en">Breakfast to dinner: arepas, cachapas, tequeños, pabellón and the party bites you grew up with, in North Austin.</span></p>
+      </div>
+      <dl class="facts reveal">
+        <div><dt>7</dt><dd><span class="es">días a la semana</span><span class="en">days a week</span></dd></div>
+        <div><dt>8am</dt><dd><span class="es">desayuno, lunes a sábado</span><span class="en">breakfast, Monday to Saturday</span></dd></div>
+        <div><dt>2</dt><dd><span class="es">formas de pedir: pickup y delivery</span><span class="en">ways to order: pickup and delivery</span></dd></div>
+        <div><dt>50</dt><dd><span class="es">personas con una bandeja de fiesta</span><span class="en">guests on one party tray</span></dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="sec" id="favoritos" data-tone="dark" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div><p class="eyebrow"><span class="es">Los favoritos</span><span class="en">House favorites</span></p>
+          <h2 class="h-l" style="margin-top:18px"><span class="es">Lo que <em>todos</em> piden</span><span class="en">What <em>everyone</em> orders</span></h2></div>
+        <a class="link" href="menu.html"><span class="es">Ver el menú completo</span><span class="en">See the full menu</span> →</a>
+      </div>
+      <div class="dishes"><article class="dcard reveal"><figure><img alt="" width="600" height="750" loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1619683909099-03814b162136?auto=format&amp;fit=crop&amp;w=600&amp;h=750&amp;q=70"></figure>
+        <div class="dcard__row"><h3>Arepa Pelúa</h3><span class="price"><span class="es">Desde $4.99</span><span class="en">From $4.99</span></span></div><p><span class="es">Carne mechada jugosa y queso gouda derretido.</span><span class="en">Juicy shredded beef and melted gouda.</span></p></article><article class="dcard reveal"><figure><img alt="" width="600" height="750" loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1619684269494-a90a88ba54bf?auto=format&amp;fit=crop&amp;w=600&amp;h=750&amp;q=70"></figure>
+        <div class="dcard__row"><h3><span class="es">Tequeños Jumbo</span><span class="en">Jumbo tequeños</span></h3><span class="price">$0.99*</span></div><p><span class="es">El clásico de toda fiesta. *Lun–Jue 2–5pm, en tienda.</span><span class="en">The star of every party. *Mon–Thu 2–5pm, in store.</span></p></article><article class="dcard reveal"><figure><img alt="" width="600" height="750" loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1619683815335-2b5b130a1baf?auto=format&amp;fit=crop&amp;w=600&amp;h=750&amp;q=70"></figure>
+        <div class="dcard__row"><h3><span class="es">Pabellón criollo</span><span class="en">Pabellón plate</span></h3><span class="price"></span></div><p><span class="es">Carne mechada, caraotas negras, arroz y tajadas.</span><span class="en">Shredded beef, black beans, rice and sweet plantains.</span></p></article><article class="dcard reveal"><figure><img alt="" width="600" height="750" loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1769254870299-338bfd99aabd?auto=format&amp;fit=crop&amp;w=600&amp;h=750&amp;q=70"></figure>
+        <div class="dcard__row"><h3>Empanadas</h3><span class="price"></span></div><p><span class="es">Masa de maíz, fritas al momento.</span><span class="en">Corn dough, fried to order.</span></p></article><article class="dcard reveal"><figure><img alt="" width="600" height="750" loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1563336522-c3bd728d3b45?auto=format&amp;fit=crop&amp;w=600&amp;h=750&amp;q=70"></figure>
+        <div class="dcard__row"><h3><span class="es">Patacón Amazonas</span><span class="en">Amazonas patacón</span></h3><span class="price"></span></div><p><span class="es">Plátano verde frito con carne, queso y vegetales.</span><span class="en">Fried green plantain with meat, cheese and veggies.</span></p></article><article class="dcard reveal"><figure><img alt="" width="600" height="750" loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1705537459006-f4acbd93c5a3?auto=format&amp;fit=crop&amp;w=600&amp;h=750&amp;q=70"></figure>
+        <div class="dcard__row"><h3>Amazandwich</h3><span class="price"></span></div><p><span class="es">Pork belly crujiente en pan fresco con salsa de la casa.</span><span class="en">Crispy pork belly on fresh bread with house sauce.</span></p></article></div>
+    </div>
+  </section>
+
+  <section class="sec story" data-tone="dark">
+    <div class="wrap story__grid">
+      <div class="story__media reveal"><img class="main" alt="Manos preparando masa" width="640" height="800" loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1543406991-cb11d14e6714?auto=format&amp;fit=crop&amp;w=640&amp;h=800&amp;q=70"><img class="inset" alt="Pastelitos recién horneados" width="420" height="420" loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1619683257356-41a4fb1dbe87?auto=format&amp;fit=crop&amp;w=420&amp;h=420&amp;q=70"></div>
+      <div class="reveal">
+        <p class="eyebrow"><span class="es">Nuestra historia</span><span class="en">Our story</span></p>
+        <h2 class="h-l"><span class="es">Un pedacito de <em>Venezuela</em> en Austin</span><span class="en">A little piece of <em>Venezuela</em> in Austin</span></h2>
+        <p><span class="es">Masa amasada a mano, rellenos que se cocinan despacio y recetas que pasan de una cocina a otra. Así se come en casa, y así cocinamos aquí cada día.</span><span class="en">Hand-pressed dough, slow-cooked fillings and recipes handed from one kitchen to the next. That’s how we eat at home, and how we cook here every day.</span></p>
+        <p><span class="es">Y cuando quieras llevarte el sabor, en Amazonas Latin Market encuentras la harina, las maltas y los quesos que extrañas.</span><span class="en">And when you want to take the flavor home, Amazonas Latin Market has the flour, maltas and cheeses you miss.</span></p>
+        <div class="sign"><span class="note"><span class="es">Texto de ejemplo · se escribe con la historia real del dueño</span><span class="en">Sample copy · to be written with the owner’s real story</span></span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec xmas on-dark" id="navidad" data-tone="light">
+    <div class="wrap">
+      <div class="sec-head reveal"><div><p class="eyebrow"><span class="es">Temporada</span><span class="en">Seasonal</span></p>
+        <h2 class="h-l" style="margin-top:18px"><span class="es">Menú de <em>Navidad</em> y Año Nuevo</span><span class="en"><em>Christmas</em> &amp; New Year menu</span></h2></div></div>
+      <div class="xmas__grid">
+        <ul class="xlist reveal">
+          <li><span>Hallacas</span><b>$8.99</b></li>
+          <li><span>Pan de jamón</span><b>$27</b></li>
+          <li><span><span class="es">Pernil de cerdo</span><span class="en">Roast pork leg</span> / lb</span><b>$18</b></li>
+          <li><span><span class="es">Ensalada de gallina</span><span class="en">Chicken salad</span> / lb</span><b>$12</b></li>
+          <li><span><span class="es">Asado negro</span><span class="en">Asado negro (braised beef)</span> / lb</span><b>$22</b></li>
+          <li><span><span class="es">Quesillo entero</span><span class="en">Whole quesillo (flan)</span></span><b>$27.99</b></li>
+          <li><span><span class="es">Bandeja de pasapalos (25 + 25)</span><span class="en">Party tray (25 + 25)</span></span><b>$49.99</b></li>
+        </ul>
+        <div class="combo reveal">
+          <p class="eyebrow"><span class="es">Para compartir</span><span class="en">To share</span></p>
+          <h3><span class="es">Combo para 6</span><span class="en">Feast for 6</span></h3>
+          <div class="big">$137</div>
+          <ul><li>6 hallacas</li><li><span class="es">2 lb de ensalada de gallina</span><span class="en">2 lb chicken salad</span></li><li><span class="es">2 lb de pernil</span><span class="en">2 lb roast pork</span></li><li>1 pan de jamón</li></ul>
+          <a class="btn btn--primary" href="tel:+17377756901"><span class="es">Pedir al</span><span class="en">Order at</span> (737) 775-6901</a>
+          <p class="fine"><span class="es">Precios sin tax. Disponible por temporada.</span><span class="en">Prices before tax. Seasonal, while it lasts.</span></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="pasapalos" data-tone="dark">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div><p class="eyebrow">Pasapalos &amp; Catering</p>
+          <h2 class="h-l" style="margin-top:18px"><span class="es">Tu fiesta, <em>resuelta</em></span><span class="en">Your party, <em>sorted</em></span></h2>
+          <p class="lede"><span class="es">Bandejas listas para cumpleaños, la oficina o la reunión familiar.</span><span class="en">Ready-made trays for birthdays, the office or family get-togethers.</span></p></div>
+        <a class="btn btn--line" href="catering.html"><span class="es">Ver catering</span><span class="en">See catering</span> →</a>
+      </div>
+      <div class="trays"><article class="tray reveal"><img alt="" width="480" height="360" loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1774971343509-d575ec6bd3af?auto=format&amp;fit=crop&amp;w=480&amp;h=360&amp;q=70"><h3>50 mini empanadas</h3><p><span class="es">Bandeja</span><span class="en">Tray</span></p><b>$59.99</b></article><article class="tray reveal"><img alt="" width="480" height="360" loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1619683551918-8479aaa01a94?auto=format&amp;fit=crop&amp;w=480&amp;h=360&amp;q=70"><h3>50 mini pastelitos</h3><p><span class="es">Bandeja</span><span class="en">Tray</span></p><b>$59.99</b></article><article class="tray reveal"><img alt="" width="480" height="360" loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1619683551733-90293a10a302?auto=format&amp;fit=crop&amp;w=480&amp;h=360&amp;q=70"><h3>50 mini tequeños</h3><p><span class="es">Fritos</span><span class="en">Fried</span></p><b>$49.99</b></article><article class="tray reveal"><img alt="" width="480" height="360" loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1769254870299-338bfd99aabd?auto=format&amp;fit=crop&amp;w=480&amp;h=360&amp;q=70"><h3><span class="es">Mixta 25 + 25</span><span class="en">Mixed 25 + 25</span></h3><p><span class="es">Empanadas + tequeños</span><span class="en">Empanadas + tequeños</span></p><b>$49.99</b></article></div>
+    </div>
+  </section>
+
+  <section class="sec story" id="resenas" data-tone="dark">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div><p class="eyebrow"><span class="es">Reseñas</span><span class="en">Reviews</span></p>
+          <h2 class="h-l" style="margin-top:18px"><span class="es">Lo que dicen <em>nuestros clientes</em></span><span class="en">What <em>our guests</em> say</span></h2></div>
+        <span class="note"><span class="es">Reseñas de ejemplo · se reemplazan con reseñas reales de Google</span><span class="en">Sample reviews · replaced with real Google reviews</span></span>
+      </div>
+      <div class="reviews"><figure class="review reveal"><div class="stars" aria-label="5/5">★★★★★</div>
+        <blockquote>“<span class="es">Los tequeños más parecidos a los de Venezuela que he probado en Austin. Crujientes y con queso de verdad.</span><span class="en">The closest tequeños to Venezuela’s I’ve had in Austin. Crispy, with real cheese.</span>”</blockquote>
+        <footer><span class="avatar" aria-hidden="true">M</span><span><strong>María G.</strong><span class="es">Reseña de ejemplo</span><span class="en">Sample review</span></span></footer></figure><figure class="review reveal"><div class="stars" aria-label="5/5">★★★★★</div>
+        <blockquote>“<span class="es">Pedimos la bandeja mixta para un cumpleaños en la oficina y no quedó nada. Todo listo a tiempo.</span><span class="en">We got the mixed tray for an office birthday and nothing was left. Ready right on time.</span>”</blockquote>
+        <footer><span class="avatar" aria-hidden="true">J</span><span><strong>Josh R.</strong><span class="es">Reseña de ejemplo</span><span class="en">Sample review</span></span></footer></figure><figure class="review reveal"><div class="stars" aria-label="5/5">★★★★★</div>
+        <blockquote>“<span class="es">La arepa pelúa es mi desayuno de los sábados. La atención es súper cálida.</span><span class="en">The pelúa arepa is my Saturday breakfast. The service is so warm.</span>”</blockquote>
+        <footer><span class="avatar" aria-hidden="true">D</span><span><strong>Daniela P.</strong><span class="es">Reseña de ejemplo</span><span class="en">Sample review</span></span></footer></figure></div>
+    </div>
+  </section>
+
+  <section class="sec" data-tone="dark">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div><p class="eyebrow">Instagram</p>
+          <h2 class="h-l" style="margin-top:18px"><span class="es">Directo de <em>la cocina</em></span><span class="en">Straight from <em>the kitchen</em></span></h2></div>
+        <a class="link" href="https://www.instagram.com/amazonasfoodatx/" target="_blank" rel="noopener">@amazonasfoodatx ↗</a>
+      </div>
+      <div class="gallery reveal"><a href="https://www.instagram.com/amazonasfoodatx/" target="_blank" rel="noopener" aria-label="Instagram: Fritos venezolanos"><img alt="Fritos venezolanos" width="900" height="900" loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1619684269380-2974defaf857?auto=format&amp;fit=crop&amp;w=900&amp;h=900&amp;q=70"></a><a href="https://www.instagram.com/amazonasfoodatx/" target="_blank" rel="noopener" aria-label="Instagram: Plato venezolano"><img alt="Plato venezolano" width="480" height="480" loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1619683551667-4bc326abff44?auto=format&amp;fit=crop&amp;w=480&amp;h=480&amp;q=70"></a><a href="https://www.instagram.com/amazonasfoodatx/" target="_blank" rel="noopener" aria-label="Instagram: Pan con queso"><img alt="Pan con queso" width="480" height="480" loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1619683257404-52d9db5fac1e?auto=format&amp;fit=crop&amp;w=480&amp;h=480&amp;q=70"></a><a href="https://www.instagram.com/amazonasfoodatx/" target="_blank" rel="noopener" aria-label="Instagram: Sándwich con queso"><img alt="Sándwich con queso" width="480" height="480" loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1619683258003-fa9ccf9ef516?auto=format&amp;fit=crop&amp;w=480&amp;h=480&amp;q=70"></a><a href="https://www.instagram.com/amazonasfoodatx/" target="_blank" rel="noopener" aria-label="Instagram: Hamburguesa criolla"><img alt="Hamburguesa criolla" width="480" height="480" loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1619683551459-1cfa31d37b8c?auto=format&amp;fit=crop&amp;w=480&amp;h=480&amp;q=70"></a></div>
+    </div>
+  </section>
+
+  <section class="sec faq" data-tone="dark" style="padding-top:0">
+    <div class="wrap faq__grid">
+      <div class="reveal"><p class="eyebrow"><span class="es">Preguntas</span><span class="en">Questions</span></p>
+        <h2 class="h-l" style="margin-top:18px"><span class="es">Bueno <em>saber</em></span><span class="en">Good to <em>know</em></span></h2></div>
+      <div class="reveal"><details><summary><span class="es">¿Hacen delivery?</span><span class="en">Do you deliver?</span></summary><p><span class="es">Sí. Puedes pedir pickup o delivery desde nuestra <a class="link" href="https://food.amazonaslatinmarket.com/pickup-restaurant" target="_blank" rel="noopener">página de pedidos</a>.</span><span class="en">Yes. Order pickup or delivery from our <a class="link" href="https://food.amazonaslatinmarket.com/pickup-restaurant" target="_blank" rel="noopener">online ordering page</a>.</span></p></details><details><summary><span class="es">¿A qué hora abren?</span><span class="en">What are your hours?</span></summary><p><span class="es">Lunes a sábado de 8am a 9pm y domingo de 9am a 9pm. Servimos desayuno, almuerzo y cena.</span><span class="en">Monday to Saturday 8am–9pm, Sunday 9am–9pm. Breakfast, lunch and dinner.</span></p></details><details><summary><span class="es">¿Hacen catering para fiestas?</span><span class="en">Do you cater parties?</span></summary><p><span class="es">Sí: bandejas de 50 pasapalos y bandejas para 30, 40 o 50 personas. <a class="link" href="catering.html">Ver catering</a>.</span><span class="en">Yes: trays of 50 party bites and trays for 30, 40 or 50 guests. <a class="link" href="catering.html">See catering</a>.</span></p></details><details><summary><span class="es">¿Cuándo es la promo de tequeños?</span><span class="en">When is the tequeño deal?</span></summary><p><span class="es">De lunes a jueves, de 2 a 5pm, solo en tienda: tequeños jumbo a $0.99 y pasteles a $2.99.</span><span class="en">Monday to Thursday, 2–5pm, in store only: jumbo tequeños $0.99 and pasteles $2.99.</span></p></details></div>
+    </div>
+  </section>
+
+  <section class="market" data-tone="light">
+    <div class="wrap reveal">
+      <div><h2 class="h-m"><span class="es">Llévate <em>Venezuela</em> a casa</span><span class="en">Take <em>Venezuela</em> home</span></h2>
+        <p><span class="es">Harina, maltas, quesos, dulces y todo lo que extrañas, en Amazonas Latin Market.</span><span class="en">Flour, maltas, cheeses, sweets and everything you miss, at Amazonas Latin Market.</span></p></div>
+      <a class="btn btn--line" href="https://amazonaslatinmarket.com/" target="_blank" rel="noopener">Amazonas Latin Market ↗</a>
+    </div>
+  </section>
+
+  <section class="sec visit on-dark" id="visita" data-tone="light">
+    <div class="wrap visit__grid">
+      <div class="reveal">
+        <p class="eyebrow"><span class="es">Visítanos</span><span class="en">Visit us</span></p>
+        <h2 class="h-l" style="margin-top:18px"><span class="es">Te esperamos en <em>Thermal Dr</em></span><span class="en">Find us on <em>Thermal Dr</em></span></h2>
         <h3><span class="es">Dirección</span><span class="en">Address</span></h3>
         <address>13702 Thermal Dr<br>Austin, TX 78728</address>
-        <div class="btns">
-          <a class="btn btn--sun" href="https://www.google.com/maps/dir/?api=1&amp;destination=13702%20Thermal%20Dr%2C%20Austin%2C%20TX%2078728" target="_blank" rel="noopener"><span class="es">Cómo llegar</span><span class="en">Directions</span> ↗</a>
-          <a class="btn btn--ghost" href="tel:+17377756901">(737) 775-6901</a>
-        </div>
-      </div>
-      <div class="reveal">
         <h3><span class="es">Horario</span><span class="en">Hours</span></h3>
         <ul class="hours" id="hours">
-          <li data-days="1,2,3,4,5,6"><span><span class="es">Lun – Sáb</span><span class="en">Mon – Sat</span></span><span>8am – 9pm</span></li>
+          <li data-days="1,2,3,4,5,6"><span><span class="es">Lunes – Sábado</span><span class="en">Monday – Saturday</span></span><span>8am – 9pm</span></li>
           <li data-days="0"><span><span class="es">Domingo</span><span class="en">Sunday</span></span><span>9am – 9pm</span></li>
         </ul>
+        <div class="btns">
+          <a class="btn btn--gold" href="https://www.google.com/maps/dir/?api=1&amp;destination=13702%20Thermal%20Dr%2C%20Austin%2C%20TX%2078728" target="_blank" rel="noopener"><span class="es">Cómo llegar</span><span class="en">Directions</span> ↗</a>
+          <a class="btn btn--line" href="tel:+17377756901">(737) 775-6901</a>
+        </div>
       </div>
-      <div class="reveal">
-        <h3><span class="es">Bueno saber</span><span class="en">Good to know</span></h3>
-        <ul class="perks">
-          <li><span class="es">Desayuno · Almuerzo · Cena</span><span class="en">Breakfast · Lunch · Dinner</span></li>
-          <li><span class="es">Pickup y delivery</span><span class="en">Pickup &amp; delivery</span></li>
-          <li>Pasapalos &amp; catering</li>
-          <li><a href="https://www.instagram.com/amazonasfoodatx/" target="_blank" rel="noopener">@amazonasfoodatx ↗</a></li>
-        </ul>
-      </div>
+      <div class="map reveal"><iframe title="Mapa / Map" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+        src="https://maps.google.com/maps?q=13702+Thermal+Dr+Austin+TX+78728&amp;z=15&amp;output=embed"></iframe></div>
     </div>
-  </div>
-</section>
+  </section>
 </main>
-
-<footer>
+<footer class="site">
   <div class="wrap">
     <div class="foot">
-      <span class="logo">Amazonas</span>
-      <nav aria-label="Footer">
-        <a href="https://www.instagram.com/amazonasfoodatx/" target="_blank" rel="noopener">Instagram ↗</a>
-        <a href="https://www.facebook.com/Amazonasrestaurantatx" target="_blank" rel="noopener">Facebook ↗</a>
-        <a href="https://tiktok.com/@amazonasfoodatx" target="_blank" rel="noopener">TikTok ↗</a>
-      </nav>
+      <div><span class="logo__name">Amazonas</span>
+        <p><span class="es">Cocina venezolana hecha en casa en el norte de Austin. Desayuno, almuerzo, cena y pasapalos.</span><span class="en">Homemade Venezuelan cooking in North Austin. Breakfast, lunch, dinner and party trays.</span></p></div>
+      <div><h4><span class="es">Visítanos</span><span class="en">Visit</span></h4><ul>
+        <li>13702 Thermal Dr<br>Austin, TX 78728</li><li><a href="tel:+17377756901">(737) 775-6901</a></li>
+        <li><span class="es">Lun–Sáb 8am–9pm</span><span class="en">Mon–Sat 8am–9pm</span><br><span class="es">Dom 9am–9pm</span><span class="en">Sun 9am–9pm</span></li></ul></div>
+      <div><h4><span class="es">Explora</span><span class="en">Explore</span></h4><ul>
+        <li><a href="menu.html"><span class="es">Menú</span><span class="en">Menu</span></a></li><li><a href="catering.html">Pasapalos &amp; Catering</a></li>
+        <li><a href="#resenas"><span class="es">Reseñas</span><span class="en">Reviews</span></a></li><li><a href="https://food.amazonaslatinmarket.com/pickup-restaurant" target="_blank" rel="noopener"><span class="es">Ordenar pickup</span><span class="en">Order pickup</span> ↗</a></li>
+        <li><a href="https://food.amazonaslatinmarket.com/delivery-restaurant" target="_blank" rel="noopener">Delivery ↗</a></li></ul></div>
+      <div><h4><span class="es">Síguenos</span><span class="en">Follow</span></h4><ul>
+        <li><a href="https://www.instagram.com/amazonasfoodatx/" target="_blank" rel="noopener">Instagram ↗</a></li><li><a href="https://www.facebook.com/Amazonasrestaurantatx" target="_blank" rel="noopener">Facebook ↗</a></li>
+        <li><a href="https://tiktok.com/@amazonasfoodatx" target="_blank" rel="noopener">TikTok ↗</a></li><li><a href="https://amazonaslatinmarket.com/" target="_blank" rel="noopener">Latin Market ↗</a></li></ul></div>
     </div>
-    <p class="credits"><span class="es">Rediseño conceptual — solo demo, no es la web oficial de Amazonas.</span><span class="en">Concept redesign — demo only, not the official Amazonas website.</span> Placeholder photos from Unsplash by Frederick Medina, Leila Issa, Alexandra Tran, Ana Beatriz, Anastasiia Mitiushova, Griffin Wooldridge, David Foodphototasty and Hybrid Storytellers.</p>
+    <p class="credits"><span class="es">Rediseño conceptual — solo demo, no es la web oficial de Amazonas. Reseñas y textos de historia son de ejemplo.</span><span class="en">Concept redesign — demo only, not the official Amazonas website. Reviews and story copy are samples.</span>
+      Placeholder photos from Unsplash by Frederick Medina, Leila Issa, Alexandra Tran, Ana Beatriz, Anastasiia Mitiushova, Griffin Wooldridge, David Foodphototasty, Hybrid Storytellers and Nazym J.</p>
   </div>
 </footer>
-
 <nav class="actionbar glass" id="actionbar" aria-label="Quick actions" data-tone="dark">
   <a href="tel:+17377756901"><span class="es">Llamar</span><span class="en">Call</span></a>
   <a href="https://www.google.com/maps/dir/?api=1&amp;destination=13702%20Thermal%20Dr%2C%20Austin%2C%20TX%2078728" target="_blank" rel="noopener"><span class="es">Cómo llegar</span><span class="en">Directions</span></a>
-  <a class="btn--tint" href="https://food.amazonaslatinmarket.com/pickup-restaurant" target="_blank" rel="noopener"><span class="es">Ordenar</span><span class="en">Order</span></a>
+  <a class="btn--primary" href="https://food.amazonaslatinmarket.com/pickup-restaurant" target="_blank" rel="noopener"><span class="es">Ordenar</span><span class="en">Order</span></a>
 </nav>
-
-<script>
-(() => {
-  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
-  const root = document.documentElement;
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const nav = $('#nav'), hero = $('#hero'), bar = $('#actionbar');
-
-  /* ---- Language: saved choice, else the browser's ---- */
-  function setLang(l) {
-    root.dataset.lang = l; root.lang = l;
-    $$('[data-es]').forEach(el => el.placeholder = el.dataset[l]);
-    try { localStorage.setItem('amz-lang', l); } catch {}
-  }
-  let saved = null; try { saved = localStorage.getItem('amz-lang'); } catch {}
-  setLang(saved || ((navigator.language || 'es').toLowerCase().startsWith('es') ? 'es' : 'en'));
-  $('#lang').addEventListener('click', () => setLang(root.dataset.lang === 'es' ? 'en' : 'es'));
-
-  /* ---- Hero plate switcher ---- */
-  const copies = $$('.copy', hero), words = $$('.bigword', hero), plates = $$('.plate img', hero),
-        stickers = $$('.sticker > span', hero), thumbs = $$('.thumb', hero);
-  let i = 0, timer, current = hero;
-  function show(n) {
-    i = (n + copies.length) % copies.length;
-    const d = copies[i].dataset;
-    for (const k of ['bg', 'deep', 'ink', 'accent']) hero.style.setProperty('--' + k, d[k]);
-    hero.dataset.tone = d.tone;
-    $('meta[name=theme-color]').content = d.bg;
-    [copies, words, plates, stickers].forEach(list => list.forEach((el, k) => el.classList.toggle('is-active', k === i)));
-    copies.forEach((el, k) => el.setAttribute('aria-hidden', k !== i));
-    thumbs.forEach((t, k) => t.setAttribute('aria-current', k === i));
-    if (current === hero) setTone(d.tone);
-  }
-  const stop = () => clearInterval(timer);
-  const step = d => { stop(); show(i + d); };
-  thumbs.forEach((t, k) => t.addEventListener('click', () => { stop(); show(k); }));
-  $$('.arrow', hero).forEach(b => b.addEventListener('click', () => step(+b.dataset.step)));
-  hero.addEventListener('keydown', e => { if (e.key === 'ArrowRight') step(1); if (e.key === 'ArrowLeft') step(-1); });
-  let x0 = null, y0 = 0;
-  hero.addEventListener('pointerdown', e => { x0 = e.clientX; y0 = e.clientY; });
-  hero.addEventListener('pointerup', e => {
-    if (x0 === null) return;
-    const dx = e.clientX - x0, dy = e.clientY - y0; x0 = null;
-    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) step(dx < 0 ? 1 : -1);
-  });
-  if (!reduce) timer = setInterval(() => document.hidden || show(i + 1), 6000);
-
-  /* ---- Glass tone follows the section under it ---- */
-  function setTone(t) { nav.dataset.tone = t; bar.dataset.tone = t; }
-  const toneIO = new IntersectionObserver(es => es.forEach(e => {
-    if (e.isIntersecting) { current = e.target; setTone(e.target === hero ? hero.dataset.tone : e.target.dataset.tone || 'dark'); }
-  }), { rootMargin: '-4% 0px -94% 0px' });
-  $$('main > section').forEach(s => toneIO.observe(s));
-
-  /* ---- Mobile drawer ---- */
-  const toggle = $('.nav__toggle');
-  function openNav(open) { nav.classList.toggle('is-open', open); toggle.setAttribute('aria-expanded', open); }
-  toggle.addEventListener('click', () => openNav(!nav.classList.contains('is-open')));
-  $$('#drawer a').forEach(a => a.addEventListener('click', () => openNav(false)));
-  addEventListener('keydown', e => e.key === 'Escape' && openNav(false));
-
-  if (matchMedia('(hover: hover)').matches && !reduce) {
-    nav.addEventListener('pointermove', e => {
-      const r = nav.getBoundingClientRect();
-      nav.style.setProperty('--mx', (e.clientX - r.left) + 'px'); nav.style.setProperty('--my', (e.clientY - r.top) + 'px');
-    });
-  }
-
-  new IntersectionObserver(([e]) => bar.classList.toggle('is-shown', !e.isIntersecting), { threshold: .15 }).observe(hero);
-
-  /* ---- Menu filter ---- */
-  $$('.chip').forEach(c => c.addEventListener('click', () => {
-    $$('.chip').forEach(x => x.setAttribute('aria-pressed', x === c));
-    $$('.card').forEach(card => card.hidden = c.dataset.filter !== 'all' && card.dataset.cat !== c.dataset.filter);
-  }));
-
-  const revIO = new IntersectionObserver(es => es.forEach(e => {
-    if (e.isIntersecting) { e.target.classList.add('is-in'); revIO.unobserve(e.target); }
-  }), { rootMargin: '0px 0px -8% 0px' });
-  $$('.reveal').forEach(el => revIO.observe(el));
-
-  /* ---- Today's hours (Austin time) ---- */
-  const day = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat']
-    .indexOf(new Intl.DateTimeFormat('en-US', { weekday: 'short', timeZone: 'America/Chicago' }).format(new Date()));
-  $$('#hours li').forEach(li => {
-    if (li.dataset.days.split(',').includes(String(day))) {
-      li.classList.add('is-today'); $('#today-hours').textContent = li.lastElementChild.textContent;
-    }
-  });
-
-  /* ---- Catering request → prefilled email (no data leaves the browser) ---- */
-  $('#cater-form').addEventListener('submit', e => {
-    e.preventDefault();
-    const f = Object.fromEntries(new FormData(e.target));
-    const body = `Nombre / Name: ${f.name}\nTeléfono / Phone: ${f.phone}\nFecha / Date: ${f.date}\nPersonas / Guests: ${f.guests}\n\n${f.message}`;
-    location.href = `mailto:restaurante@amazonaslatinmarket.com?subject=${encodeURIComponent('Catering — ' + f.date)}&body=${encodeURIComponent(body)}`;
-  });
-})();
-</script>
+<script src="app.js" defer></script>
 </body>
 </html>
