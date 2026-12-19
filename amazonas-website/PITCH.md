@@ -24,6 +24,8 @@
 
 ## Concept demo
 - Live: https://amazonas-concept-demo.vercel.app (Vercel project `amazonas-concept-demo`)
+- Pages: Home, menu.html, catering.html. Edit `build.py` and run `python3 build.py` to regenerate them; redeploy by pointing the Vercel fetch script at the new commit.
+- Reviews and the "Nuestra historia" text are labeled samples: swap in real Google reviews and the owner's story before going live.
 - Source: `amazonas-website/index.html` (single file, Unsplash placeholder photos)
 - Spanish first with an EN toggle; Christmas menu, $0.99 promo, catering trays + request form; Call / Directions / Order bar on phones
 - Has a visible "Concepto no oficial" notice + `noindex`. Remove both only after the owner says yes.
