@@ -56,6 +56,17 @@
         ],
         "createdAt": "2026-12-19T10:30:00.000Z",
         "reason": "Section labels are part of the shipped, user-reviewed editorial layout; changing them means a redeploy the user has not asked for"
+      },
+      {
+        "rule": "cream-palette",
+        "value": "*",
+        "files": [
+          "amazonas-website/index.html",
+          "amazonas-website/menu.html",
+          "amazonas-website/catering.html"
+        ],
+        "createdAt": "2026-12-19T11:00:00.000Z",
+        "reason": "Paper background is part of the deliberate premium palette (espresso ink, toasted gold, achiote, leaf green) chosen in the redesign"
       }
     ]
   }
