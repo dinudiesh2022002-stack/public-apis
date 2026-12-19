@@ -35,7 +35,7 @@ h1 em,h2 em,h3 em{font-style:italic;font-weight:400;color:var(--em,var(--achiote
 .sec-head .lede{margin-top:18px}
 .on-dark{color:var(--paper);--em:var(--gold-2)}
 .on-dark .eyebrow,.on-dark .lede{color:rgba(246,239,227,.78)}
-.note{display:inline-block;font-size:12px;font-weight:600;letter-spacing:.06em;padding:6px 12px;border-radius:999px;background:var(--paper-2);color:var(--ink-2)}
+.note{display:inline-block;font-size:12px;font-weight:600;letter-spacing:.01em;padding:6px 12px;border-radius:999px;background:var(--paper-2);color:var(--ink-2)}
 
 /* ---------- Buttons ---------- */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 24px;border-radius:999px;font-weight:600;font-size:15px;
@@ -76,7 +76,7 @@ h1 em,h2 em,h3 em{font-style:italic;font-weight:400;color:var(--em,var(--achiote
 .nav__bar{display:flex;align-items:center;gap:10px;height:62px;padding:0 8px 0 20px}
 .logo{display:grid;line-height:1}
 .logo__name{font-family:var(--serif);font-size:25px;font-weight:600;letter-spacing:-.01em}
-.logo__sub{font-size:9.5px;font-weight:600;letter-spacing:.24em;text-transform:uppercase;opacity:.7;margin-top:4px}
+.logo__sub{font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;opacity:.7;margin-top:4px}
 .nav__links{display:flex;gap:2px;margin-inline:auto;list-style:none}
 .nav__links a{display:block;padding:9px 14px;border-radius:999px;font-size:14px;font-weight:500;transition:background .25s}
 .nav__links a:hover,.nav__links a[aria-current="page"]{background:rgba(31,20,13,.08)}
@@ -321,12 +321,12 @@ footer.site{background:var(--night);color:var(--paper);border-top:1px solid rgba
   .nav__toggle{display:block}
   .lang{margin-left:auto}
   .nav__bar{padding:0 6px 0 16px;height:58px}
-  .hero{padding:112px 0 calc(22px + env(safe-area-inset-bottom))}
-  .hero .demo-note{top:78px;font-size:9.5px;letter-spacing:.06em}
+  .hero{padding:136px 0 calc(22px + env(safe-area-inset-bottom))}
+  .hero .demo-note{top:76px;letter-spacing:.04em;white-space:normal;width:calc(100% - 40px);text-align:center}
   .hero__grid{grid-template-columns:1fr;gap:8px}
   .plate{order:-1;width:min(66vw,300px,36svh)}
   .tag{padding:8px 12px;min-width:0;right:-4%;bottom:6%}
-  .tag b{font-size:18px} .tag small{font-size:9.5px}
+  .tag b{font-size:18px} .tag small{font-size:11px;letter-spacing:.06em}
   .hero .eyebrow{display:none}
   .dish{font-size:clamp(44px,12.5vw,60px);margin-bottom:10px}
   .copy p{font-size:15.5px}

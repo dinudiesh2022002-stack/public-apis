@@ -12,6 +12,39 @@
         ],
         "createdAt": "2026-12-19T08:14:17.511Z",
         "reason": "Decorative aria-hidden background word behind hero, intentionally tone-on-tone like the reference design"
+      },
+      {
+        "rule": "overused-font",
+        "value": "fraunces",
+        "files": [
+          "amazonas-website/index.html",
+          "amazonas-website/menu.html",
+          "amazonas-website/catering.html"
+        ],
+        "createdAt": "2026-12-19T10:00:00.000Z",
+        "reason": "Chosen pairing for the premium redesign the user asked for"
+      },
+      {
+        "rule": "overused-font",
+        "value": "'instrument sans'",
+        "files": [
+          "amazonas-website/index.html",
+          "amazonas-website/menu.html",
+          "amazonas-website/catering.html"
+        ],
+        "createdAt": "2026-12-19T10:00:00.000Z",
+        "reason": "Chosen pairing for the premium redesign the user asked for"
+      },
+      {
+        "rule": "italic-serif-display",
+        "value": "*",
+        "files": [
+          "amazonas-website/index.html",
+          "amazonas-website/menu.html",
+          "amazonas-website/catering.html"
+        ],
+        "createdAt": "2026-12-19T10:00:00.000Z",
+        "reason": "Italic accent word only, editorial restaurant register"
       }
     ]
   }
