@@ -111,6 +111,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 .hero__grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr) minmax(0,.8fr);align-items:center;gap:24px}
 .bigwords{position:absolute;inset:0;z-index:0;display:grid;place-items:center;pointer-events:none}
 .hero__grid,.hero__foot{position:relative;z-index:1}
+.demo-note{position:absolute;z-index:2;top:84px;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:11px;letter-spacing:.12em;text-transform:uppercase;padding:6px 12px;border-radius:999px;background:rgba(0,0,0,.28);color:#fff}
 .bigword{grid-area:1/1;font-family:var(--display);font-size:clamp(110px,24vw,380px);line-height:.8;letter-spacing:-.01em;
   color:var(--deep);opacity:0;transform:translateY(6%);transition:opacity .7s,transform .9s var(--ease);white-space:nowrap}
 .bigword.is-active{opacity:.9;transform:none}
@@ -257,7 +258,8 @@ footer{background:var(--night);padding:70px 0 120px;font-size:14px}
   .nav__links,.nav__bar>.btn{display:none}
   .nav__toggle{display:block;margin-left:auto}
   .nav__bar{padding:0 6px 0 16px;height:54px}
-  .hero{padding:92px 0 calc(22px + env(safe-area-inset-bottom))}
+  .hero{padding:104px 0 calc(22px + env(safe-area-inset-bottom))}
+  .demo-note{top:74px;font-size:9.5px;letter-spacing:.08em}
   .hero__grid{grid-template-columns:1fr;gap:6px;text-align:left}
   .plate{order:-1;width:min(62vw,300px,38svh)}
   .lime{width:calc(var(--s) * .7)}
@@ -327,6 +329,7 @@ footer{background:var(--night);padding:70px 0 120px;font-size:14px}
 <main id="top">
 <!-- ===== Hero: swipe through signature plates ===== -->
 <section class="hero" id="hero" data-tone="light" aria-roledescription="carousel" aria-label="Signature plates">
+  <p class="demo-note">Unofficial concept · not the official (a)mar. website</p>
   <div class="bigwords" aria-hidden="true">
     <span class="bigword is-active">CEVICHE</span><span class="bigword">AGUACHILE</span><span class="bigword">PULPO</span><span class="bigword">ATÚN</span><span class="bigword">MEZCAL</span>
   </div>
