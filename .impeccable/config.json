@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "low-contrast",
+        "value": "*",
+        "files": [
+          "amar-website/index.html"
+        ],
+        "createdAt": "2026-12-19T08:14:17.511Z",
+        "reason": "Decorative aria-hidden background word behind hero, intentionally tone-on-tone like the reference design"
+      }
+    ]
+  }
+}

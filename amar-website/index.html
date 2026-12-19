@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>(a)mar. — Coastal Latin Kitchen &amp; Mezcal Speakeasy at the Pearl, San Antonio</title>
+<meta name="description" content="Coastal Mexican seafood, ceviche, aguachile and a hidden mezcal speakeasy at 403 Pearl Pkwy, San Antonio. Lunch, brunch, dinner, late night and private events. Walk-ins welcome.">
+<!-- concept demo: remove noindex only when the owner approves and it goes live -->
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#1d5a5c">
+<link rel="preconnect" href="https://images.unsplash.com">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preload" as="image" fetchpriority="high"
+  href="https://images.unsplash.com/photo-1535399831218-d5bd36d1a6b3?auto=format&fit=crop&crop=entropy&w=700&h=700&q=70">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Restaurant","name":"(a)mar.","servesCuisine":["Coastal Mexican","Latin American","Seafood"],
+ "address":{"@type":"PostalAddress","streetAddress":"403 Pearl Pkwy","addressLocality":"San Antonio","addressRegion":"TX","postalCode":"78215","addressCountry":"US"},
+ "telephone":"+1-210-267-1048","email":"info@amar-sa.com","acceptsReservations":"https://www.opentable.com/r/amar-san-antonio",
+ "sameAs":["https://www.instagram.com/amarsanantonio/"],
+ "openingHoursSpecification":[
+  {"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday"],"opens":"11:00","closes":"22:00"},
+  {"@type":"OpeningHoursSpecification","dayOfWeek":["Friday","Saturday"],"opens":"11:00","closes":"24:00"},
+  {"@type":"OpeningHoursSpecification","dayOfWeek":"Sunday","opens":"11:00","closes":"20:00"}]}
+</script>
+<style>
+:root{
+  --bg:#1d5a5c; --deep:#164748; --ink:#f4efe6; --accent:#e9d8a6;
+  --cream:#f3ece1; --night:#14100c; --amber:#d49a4a;
+  --serif:"Instrument Serif",Georgia,serif; --display:"Anton",Impact,sans-serif;
+  --sans:"Inter",system-ui,-apple-system,sans-serif;
+  --ease:cubic-bezier(.22,1,.36,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:var(--sans);background:var(--night);color:var(--ink);line-height:1.5;overflow-x:hidden}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--amber);outline-offset:3px;border-radius:6px}
+.wrap{width:min(1200px,100% - 40px);margin-inline:auto}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ---------- Liquid glass (functional layer only: nav + mobile action bar) ---------- */
+.glass{
+  position:relative;isolation:isolate;
+  background:linear-gradient(135deg,rgba(255,255,255,.20),rgba(255,255,255,.06) 55%,rgba(255,255,255,.12));
+  -webkit-backdrop-filter:blur(18px) saturate(180%);backdrop-filter:blur(18px) saturate(180%);
+  border:1px solid rgba(255,255,255,.30);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.6),inset 0 -1px 0 rgba(255,255,255,.12),
+             inset 0 0 22px rgba(255,255,255,.06),0 12px 34px rgba(0,0,0,.22);
+}
+.glass::before{ /* specular highlight that follows the pointer on desktop */
+  content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:-1;
+  background:radial-gradient(220px circle at var(--mx,25%) var(--my,0%),rgba(255,255,255,.34),transparent 60%);
+  mix-blend-mode:soft-light;
+}
+.glass[data-tone="dark"]{
+  color:#1b1510;border-color:rgba(255,255,255,.55);
+  background:linear-gradient(135deg,rgba(255,255,255,.55),rgba(255,255,255,.30));
+}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  .glass{background:rgba(22,18,14,.9)} .glass[data-tone="dark"]{background:rgba(250,246,240,.95)}
+}
+@media (prefers-reduced-transparency:reduce){
+  .glass{background:rgba(22,18,14,.94);-webkit-backdrop-filter:none;backdrop-filter:none}
+  .glass[data-tone="dark"]{background:rgba(250,246,240,.97)}
+}
+
+/* ---------- Nav ---------- */
+.nav{
+  position:fixed;z-index:50;left:50%;transform:translateX(-50%);
+  top:max(12px,env(safe-area-inset-top));width:min(1120px,100% - 24px);
+  border-radius:28px;color:#fff;transition:color .4s,background .4s,border-color .4s;
+}
+.nav__bar{display:flex;align-items:center;gap:12px;height:58px;padding:0 8px 0 18px}
+.logo{display:flex;align-items:center;gap:10px;font-family:var(--serif);font-size:27px;letter-spacing:.01em;line-height:1}
+.logo i{font-style:italic}
+.logo svg{width:34px;height:14px}
+.nav__links{display:flex;gap:4px;margin-inline:auto;list-style:none}
+.nav__links a{display:block;padding:8px 14px;border-radius:999px;font-size:14px;font-weight:500;transition:background .25s}
+.nav__links a:hover{background:rgba(255,255,255,.16)}
+.nav[data-tone="dark"] .nav__links a:hover{background:rgba(0,0,0,.07)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 20px;border-radius:999px;
+  font-weight:600;font-size:14px;border:0;cursor:pointer;transition:transform .2s var(--ease),background .25s}
+.btn:active{transform:scale(.96)}
+.btn--tint{background:var(--amber);color:#1b1208;box-shadow:inset 0 1px 0 rgba(255,255,255,.45)}
+.btn--tint:hover{background:#e2ab5e}
+.btn--ghost{border:1px solid currentColor;background:transparent}
+.nav__toggle{display:none;width:44px;height:44px;border-radius:50%;border:0;background:transparent;cursor:pointer}
+.nav__toggle span{display:block;width:18px;height:2px;margin:4px auto;background:currentColor;border-radius:2px;transition:transform .3s var(--ease)}
+.nav__drawer{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s var(--ease)}
+.nav__drawer>div{overflow:hidden}
+.nav__drawer ul{list-style:none;padding:4px 18px 18px}
+.nav__drawer a{display:flex;justify-content:space-between;padding:14px 4px;font-family:var(--serif);font-size:30px;
+  border-top:1px solid rgba(255,255,255,.18)}
+.nav[data-tone="dark"] .nav__drawer a{border-color:rgba(0,0,0,.1)}
+.nav.is-open .nav__drawer{grid-template-rows:1fr}
+.nav.is-open{background:rgba(22,18,14,.86)}
+.nav.is-open[data-tone="dark"]{background:rgba(250,246,240,.94)}
+.nav.is-open .nav__toggle span:first-child{transform:translateY(3px) rotate(45deg)}
+.nav.is-open .nav__toggle span:last-child{transform:translateY(-3px) rotate(-45deg)}
+
+/* ---------- Hero / dish switcher ---------- */
+.hero{
+  position:relative;min-height:100svh;overflow:hidden;background:var(--bg);color:var(--ink);
+  transition:background-color .7s var(--ease),color .7s;touch-action:pan-y;
+  display:grid;grid-template-rows:1fr auto;padding:110px 0 28px;
+}
+.hero__grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr) minmax(0,.8fr);align-items:center;gap:24px}
+.bigwords{position:absolute;inset:0;z-index:0;display:grid;place-items:center;pointer-events:none}
+.hero__grid,.hero__foot{position:relative;z-index:1}
+.bigword{grid-area:1/1;font-family:var(--display);font-size:clamp(110px,24vw,380px);line-height:.8;letter-spacing:-.01em;
+  color:var(--deep);opacity:0;transform:translateY(6%);transition:opacity .7s,transform .9s var(--ease);white-space:nowrap}
+.bigword.is-active{opacity:.9;transform:none}
+.stack{display:grid}
+.stack>*{grid-area:1/1}
+.copy{opacity:0;visibility:hidden;transform:translateX(-24px);transition:opacity .5s,transform .7s var(--ease),visibility 0s .5s}
+.copy.is-active{opacity:1;visibility:visible;transform:none;transition-delay:.12s,.12s,0s}
+.kicker{display:flex;align-items:center;gap:12px;font-size:12px;letter-spacing:.18em;text-transform:uppercase;font-weight:600;opacity:.85}
+.kicker::before{content:"";width:28px;height:1px;background:currentColor}
+.dish{font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(52px,6.4vw,96px);line-height:.95;margin:14px 0 10px}
+.dish-sub{font-family:var(--display);font-size:clamp(20px,2vw,28px);letter-spacing:.02em;text-transform:uppercase;color:var(--accent)}
+.copy p{max-width:36ch;margin:14px 0 18px;opacity:.88}
+.tags{display:flex;flex-wrap:wrap;gap:8px;list-style:none}
+.tags li{font-size:11px;letter-spacing:.14em;text-transform:uppercase;padding:7px 12px;border-radius:999px;border:1px solid currentColor;opacity:.8}
+.plate{position:relative;width:min(100%,520px);aspect-ratio:1;margin-inline:auto}
+.plate img{position:absolute;inset:6%;width:88%;height:88%;object-fit:cover;border-radius:50%;
+  box-shadow:0 40px 80px rgba(0,0,0,.35),0 0 0 10px rgba(255,255,255,.08);
+  opacity:0;transform:rotate(-28deg) scale(.86);transition:opacity .6s,transform 1s var(--ease)}
+.plate img.is-active{opacity:1;transform:none}
+.lime{position:absolute;border-radius:50%;width:var(--s);aspect-ratio:1;
+  background:radial-gradient(circle,#f3f7d7 0 14%,transparent 15%),
+    repeating-conic-gradient(#cfe36a 0 26deg,#f3f7d7 26deg 30deg),#9bbd3a;
+  box-shadow:0 0 0 4px #6f9a26,0 14px 24px rgba(0,0,0,.25);animation:float 7s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-14px) rotate(25deg)}}
+.panel{justify-self:end;width:100%;max-width:300px;padding:22px;border-radius:24px;background:rgba(0,0,0,.16);
+  border:1px solid rgba(255,255,255,.14)}
+.panel h2{font-family:var(--display);font-weight:400;font-size:20px;letter-spacing:.04em;text-transform:uppercase;margin-bottom:12px}
+.panel dl{display:grid;gap:10px;font-size:14px;margin-bottom:18px}
+.panel dt{font-size:11px;letter-spacing:.16em;text-transform:uppercase;opacity:.7}
+.panel .btn{width:100%}
+.panel .btn+.btn{margin-top:8px}
+.hero__foot{display:flex;align-items:center;justify-content:center;gap:18px;margin-top:18px}
+.thumbs{display:flex;gap:10px}
+.thumb{width:54px;height:54px;border-radius:50%;padding:3px;border:2px solid transparent;background:none;cursor:pointer;
+  transition:border-color .3s,transform .3s var(--ease)}
+.thumb img{width:100%;height:100%;border-radius:50%;object-fit:cover}
+.thumb[aria-current="true"]{border-color:currentColor;transform:translateY(-4px)}
+.arrow{width:44px;height:44px;border-radius:50%;border:1px solid currentColor;background:transparent;cursor:pointer;font-size:18px}
+.count{font-family:var(--display);font-size:14px;letter-spacing:.1em;min-width:56px;text-align:center}
+
+/* ---------- Marquee + quote ---------- */
+.marquee{background:var(--night);padding:46px 0 10px;overflow:hidden}
+.marquee__track{display:flex;width:max-content;animation:slide 38s linear infinite}
+.marquee span{font-family:var(--display);font-size:clamp(56px,9vw,130px);line-height:1;padding-right:.35em;white-space:nowrap;text-transform:uppercase}
+.marquee span:nth-child(odd){color:transparent;-webkit-text-stroke:1.5px #6b5a48}
+.marquee span:nth-child(4n+2){color:#5fb7b1}
+.marquee span:nth-child(4n){color:var(--amber)}
+@keyframes slide{to{transform:translateX(-50%)}}
+.quote{background:var(--night);text-align:center;padding:40px 0 110px}
+.quote small{font-size:12px;letter-spacing:.2em;text-transform:uppercase;opacity:.6}
+.quote p{font-family:var(--serif);font-size:clamp(32px,4.6vw,60px);line-height:1.08;max-width:18ch;margin:18px auto 0}
+.quote em{color:var(--amber)}
+
+/* ---------- Menu ---------- */
+.menu{background:var(--cream);color:#1b1510;padding:120px 0}
+.menu__head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:24px;margin-bottom:36px}
+.h-giant{font-family:var(--display);font-weight:400;font-size:clamp(72px,13vw,190px);line-height:.86;text-transform:uppercase;letter-spacing:-.01em}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:40px;padding:0 16px;border-radius:999px;border:1px solid #1b1510;background:transparent;font-size:13px;font-weight:500;cursor:pointer}
+.chip[aria-pressed="true"]{background:#1b1510;color:var(--cream)}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.card{position:relative;overflow:hidden;border-radius:26px;background:var(--c);color:#f7f1e7;padding:18px 18px 20px;min-height:400px;
+  display:flex;flex-direction:column;transition:transform .5s var(--ease)}
+.card:hover{transform:translateY(-6px)}
+.card[hidden]{display:none}
+.card__word{position:absolute;top:10px;left:-6px;font-family:var(--display);font-size:110px;line-height:.85;text-transform:uppercase;
+  color:rgba(255,255,255,.1);white-space:nowrap}
+.card img{position:relative;width:78%;aspect-ratio:1;object-fit:cover;border-radius:50%;margin:26px auto 18px;
+  box-shadow:0 24px 40px rgba(0,0,0,.3);transition:transform .8s var(--ease)}
+.card:hover img{transform:rotate(-12deg) scale(1.04)}
+.card small{font-size:11px;letter-spacing:.16em;text-transform:uppercase;opacity:.75}
+.card h3{font-family:var(--serif);font-style:italic;font-weight:400;font-size:32px;line-height:1;margin:6px 0 8px}
+.card p{font-size:14px;opacity:.85}
+.menu__cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:36px}
+.menu__cta .btn--ghost{color:#1b1510}
+
+/* ---------- Speakeasy ---------- */
+.speak{background:var(--night);padding:120px 0}
+.split{display:grid;grid-template-columns:1.05fr 1fr;gap:56px;align-items:center}
+.split__media{position:relative}
+.split__media img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:28px}
+.split__media img+img{position:absolute;width:46%;right:-6%;bottom:-8%;aspect-ratio:1;border-radius:50%;border:8px solid var(--night)}
+.eyebrow{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--amber);font-weight:600}
+.h-serif{font-family:var(--serif);font-weight:400;font-size:clamp(44px,5.6vw,80px);line-height:.98;margin:14px 0 20px}
+.h-serif em{color:var(--amber)}
+.speak p{max-width:46ch;opacity:.85;margin-bottom:16px}
+.brands{display:flex;gap:12px;margin:24px 0 30px;flex-wrap:wrap}
+.brands span{padding:10px 16px;border:1px solid rgba(212,154,74,.5);border-radius:14px;font-family:var(--serif);font-style:italic;font-size:22px}
+
+/* ---------- Happenings ---------- */
+.events{background:#1d5a5c;padding:110px 0}
+.events__grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:40px}
+.event{border-radius:24px;padding:26px;background:rgba(0,0,0,.18);border:1px solid rgba(255,255,255,.14);display:flex;flex-direction:column;gap:10px;min-height:250px}
+.event h3{font-family:var(--serif);font-style:italic;font-weight:400;font-size:36px;line-height:1}
+.event p{opacity:.85;flex:1}
+.event a{font-weight:600;color:var(--accent)}
+
+/* ---------- Private events ---------- */
+.private{background:var(--cream);color:#1b1510;padding:120px 0}
+.private .h-serif em{color:#8c3a22}
+.private .eyebrow{color:#8c3a22}
+.form{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:26px}
+.form label{display:grid;gap:6px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;font-weight:600}
+.form .full{grid-column:1/-1}
+.form input,.form select,.form textarea{min-height:48px;padding:12px 14px;border-radius:14px;border:1px solid #cdbfa9;background:#fffaf2;
+  font-size:16px;letter-spacing:0;text-transform:none;font-weight:400}
+.form textarea{min-height:110px;resize:vertical}
+.form .btn{justify-self:start;background:#1b1510;color:var(--cream)}
+.form-note{font-size:13px;opacity:.7}
+
+/* ---------- Visit ---------- */
+.visit{background:#8c3a22;padding:110px 0}
+.visit__grid{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:28px;margin-top:40px}
+.visit h3{font-size:12px;letter-spacing:.2em;text-transform:uppercase;opacity:.75;margin-bottom:12px;font-weight:600}
+.visit address{font-style:normal;font-family:var(--serif);font-size:36px;line-height:1.05}
+.hours{list-style:none;display:grid;gap:8px}
+.hours li{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid rgba(255,255,255,.18);padding-bottom:8px}
+.hours li.is-today{font-weight:600;color:var(--accent)}
+.visit .btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.perks{list-style:none;display:grid;gap:10px}
+.perks li::before{content:"✦ ";color:var(--accent)}
+
+/* ---------- Footer ---------- */
+footer{background:var(--night);padding:70px 0 120px;font-size:14px}
+.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:24px;align-items:end}
+.foot .logo{font-size:56px}
+.foot nav{display:flex;gap:18px;flex-wrap:wrap}
+.credits{margin-top:40px;font-size:12px;opacity:.55;max-width:80ch}
+
+/* ---------- Mobile action bar (glass) ---------- */
+.actionbar{display:none}
+
+/* ---------- Reveal on scroll ---------- */
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .8s,transform 1s var(--ease)}
+.reveal.is-in{opacity:1;transform:none}
+
+/* ---------- Responsive ---------- */
+@media (max-width:1024px){
+  .hero__grid{grid-template-columns:1fr 1fr}
+  .panel{display:none}
+  .cards{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:760px){
+  .nav__links,.nav__bar>.btn{display:none}
+  .nav__toggle{display:block;margin-left:auto}
+  .nav__bar{padding:0 6px 0 16px;height:54px}
+  .hero{padding:92px 0 calc(22px + env(safe-area-inset-bottom))}
+  .hero__grid{grid-template-columns:1fr;gap:6px;text-align:left}
+  .plate{order:-1;width:min(62vw,300px,38svh)}
+  .lime{width:calc(var(--s) * .7)}
+  .tags{display:none}
+  .dish-sub{font-size:18px}
+  .dish{font-size:clamp(46px,13vw,64px);margin:8px 0 6px}
+  .copy p{margin:8px 0 0;font-size:15px}
+  .bigwords{align-items:start;padding-top:120px}
+  .thumb{width:46px;height:46px}
+  .arrow{display:none}
+  .menu,.speak,.private{padding:84px 0}
+  .events,.visit{padding:80px 0}
+  .cards{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;margin-inline:-20px;padding:0 20px 10px;scrollbar-width:none}
+  .cards::-webkit-scrollbar{display:none}
+  .card{flex:0 0 78%;scroll-snap-align:center;min-height:380px}
+  .split,.visit__grid,.events__grid{grid-template-columns:1fr}
+  .split{gap:60px}
+  .split__media img+img{right:-2%}
+  .form{grid-template-columns:1fr}
+  .actionbar{
+    position:fixed;z-index:40;left:12px;right:12px;bottom:max(12px,env(safe-area-inset-bottom));
+    display:grid;grid-template-columns:1fr 1fr 1.3fr;gap:6px;padding:6px;border-radius:24px;color:#fff;
+    transform:translateY(140%);transition:transform .5s var(--ease)}
+  .actionbar.is-shown{transform:none}
+  .nav.is-open~.actionbar{transform:translateY(140%)}
+  .actionbar a{min-height:48px;display:flex;align-items:center;justify-content:center;border-radius:18px;font-weight:600;font-size:14px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+  .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<!-- ===== Liquid glass nav ===== -->
+<header class="nav glass" id="nav" data-tone="light">
+  <div class="nav__bar">
+    <a href="#top" class="logo" aria-label="(a)mar. home">
+      <span><i>(a)</i>mar.</span>
+      <svg viewBox="0 0 64 24" aria-hidden="true"><path d="M4 12C12 3 36 3 50 10l10-7v18l-10-7C36 21 12 21 4 12Z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><circle cx="14" cy="11" r="1.8" fill="currentColor"/><path d="M27 7.5v9M33 6.8v10.4M39 7.6v8.8" stroke="currentColor" stroke-width="2.2"/></svg>
+    </a>
+    <ul class="nav__links">
+      <li><a href="#menu">Menu</a></li>
+      <li><a href="#speakeasy">Speakeasy</a></li>
+      <li><a href="#happenings">Happenings</a></li>
+      <li><a href="#private">Private events</a></li>
+      <li><a href="#visit">Visit</a></li>
+    </ul>
+    <a class="btn btn--tint" href="https://www.opentable.com/r/amar-san-antonio" target="_blank" rel="noopener">Reserve</a>
+    <button class="nav__toggle" aria-expanded="false" aria-controls="drawer" aria-label="Open menu"><span></span><span></span></button>
+  </div>
+  <div class="nav__drawer" id="drawer">
+    <div>
+      <ul>
+        <li><a href="#menu">Menu <span>→</span></a></li>
+        <li><a href="#speakeasy">Speakeasy <span>→</span></a></li>
+        <li><a href="#happenings">Happenings <span>→</span></a></li>
+        <li><a href="#private">Private events <span>→</span></a></li>
+        <li><a href="#visit">Visit <span>→</span></a></li>
+        <li><a href="https://www.opentable.com/r/amar-san-antonio" target="_blank" rel="noopener">Reserve a table <span>↗</span></a></li>
+      </ul>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+<!-- ===== Hero: swipe through signature plates ===== -->
+<section class="hero" id="hero" data-tone="light" aria-roledescription="carousel" aria-label="Signature plates">
+  <div class="bigwords" aria-hidden="true">
+    <span class="bigword is-active">CEVICHE</span><span class="bigword">AGUACHILE</span><span class="bigword">PULPO</span><span class="bigword">ATÚN</span><span class="bigword">MEZCAL</span>
+  </div>
+
+  <div class="wrap hero__grid">
+    <div class="stack" aria-live="polite">
+      <article class="copy is-active" data-bg="#1d5a5c" data-deep="#184d4f" data-ink="#f4efe6" data-accent="#e9d8a6" data-tone="light">
+        <div class="kicker">01 — De la barra cruda</div>
+        <h1 class="dish">Ceviche</h1>
+        <div class="dish-sub">Cured in lime. Kissed by the coast.</div>
+        <p>Pearl's spot for coastal Latin cuisine — bright, cold and made to share at the start of a long table.</p>
+        <ul class="tags"><li>Raw bar</li><li>Lime</li><li>To share</li></ul>
+      </article>
+      <article class="copy" data-bg="#3b5b2e" data-deep="#324f26" data-ink="#f4efe6" data-accent="#d9e8a0" data-tone="light" aria-hidden="true">
+        <div class="kicker">02 — Verde y picante</div>
+        <h2 class="dish">Aguachile</h2>
+        <div class="dish-sub">Green chile. Lime. No apologies.</div>
+        <p>Sharp, green and fiery — the Sinaloa classic, plus a rib-eye version for the meat lovers at the table.</p>
+        <ul class="tags"><li>Spicy</li><li>Raw bar</li><li>Rib-eye option</li></ul>
+      </article>
+      <article class="copy" data-bg="#8c3a22" data-deep="#7a311c" data-ink="#f7eadf" data-accent="#f2c9a0" data-tone="light" aria-hidden="true">
+        <div class="kicker">03 — De la brasa</div>
+        <h2 class="dish">Pulpo</h2>
+        <div class="dish-sub">Charred over fire.</div>
+        <p>Grilled octopus with smoke on the edges and tenderness in the middle — the plate everyone ends up ordering twice.</p>
+        <ul class="tags"><li>Grill</li><li>Smoky</li><li>Signature</li></ul>
+      </article>
+      <article class="copy" data-bg="#e0a83a" data-deep="#d39a2a" data-ink="#241608" data-accent="#5a2d0c" data-tone="dark" aria-hidden="true">
+        <div class="kicker">04 — Del Pacífico</div>
+        <h2 class="dish">Atún</h2>
+        <div class="dish-sub">Tuna, three ways.</div>
+        <p>Tuna carnitas, tuna nachos and seafood cocktails — sunny, crunchy and very easy to keep ordering.</p>
+        <ul class="tags"><li>Tuna carnitas</li><li>Tuna nachos</li><li>Cocteles</li></ul>
+      </article>
+      <article class="copy" data-bg="#17120e" data-deep="#231a13" data-ink="#f1e4cf" data-accent="#d49a4a" data-tone="light" aria-hidden="true">
+        <div class="kicker">05 — The speakeasy</div>
+        <h2 class="dish">Mezcal</h2>
+        <div class="dish-sub">A love letter to agave.</div>
+        <p>Behind the dining room hides a speakeasy for agave spirits and specialty cocktails — pour by pour, after dark.</p>
+        <ul class="tags"><li>Agave</li><li>Late night</li><li>Cocktails</li></ul>
+      </article>
+    </div>
+
+    <div class="plate" aria-hidden="true">
+      <img class="is-active" alt="" width="700" height="700" fetchpriority="high"
+        src="https://images.unsplash.com/photo-1535399831218-d5bd36d1a6b3?auto=format&fit=crop&crop=entropy&w=700&h=700&q=70">
+      <img alt="" width="700" height="700" loading="lazy" decoding="async"
+        src="https://images.unsplash.com/photo-1728694509240-fcfa008fc502?auto=format&fit=crop&crop=entropy&w=700&h=700&q=70">
+      <img alt="" width="700" height="700" loading="lazy" decoding="async"
+        src="https://images.unsplash.com/photo-1764397514672-63b1a7a79110?auto=format&fit=crop&crop=entropy&w=700&h=700&q=70">
+      <img alt="" width="700" height="700" loading="lazy" decoding="async"
+        src="https://images.unsplash.com/photo-1769830644804-0ede2ee32a62?auto=format&fit=crop&crop=entropy&w=700&h=700&q=70">
+      <img alt="" width="700" height="700" loading="lazy" decoding="async"
+        src="https://images.unsplash.com/photo-1659145621717-762108bca1c9?auto=format&fit=crop&crop=entropy&w=700&h=700&q=70">
+      <span class="lime" style="--s:70px;top:2%;right:4%"></span>
+      <span class="lime" style="--s:44px;bottom:8%;left:0;animation-delay:-3s"></span>
+      <span class="lime" style="--s:30px;top:30%;left:-2%;animation-delay:-5s"></span>
+    </div>
+
+    <aside class="panel" aria-label="Tonight">
+      <h2>Tonight at (a)mar.</h2>
+      <dl>
+        <div><dt>Open today</dt><dd id="today-hours">11am – 10pm</dd></div>
+        <div><dt>Where</dt><dd>403 Pearl Pkwy · San Antonio</dd></div>
+        <div><dt>Good to know</dt><dd>Walk-ins welcome · Dog-friendly patio</dd></div>
+      </dl>
+      <a class="btn btn--tint" href="https://www.opentable.com/r/amar-san-antonio" target="_blank" rel="noopener">Reserve a table</a>
+      <a class="btn btn--ghost" href="tel:+12102671048">Call (210) 267-1048</a>
+    </aside>
+  </div>
+
+  <div class="wrap hero__foot">
+    <button class="arrow" data-step="-1" aria-label="Previous plate">←</button>
+    <div class="thumbs" role="tablist" aria-label="Choose a plate">
+      <button class="thumb" role="tab" aria-current="true" aria-label="Ceviche"><img alt="" width="54" height="54" src="https://images.unsplash.com/photo-1535399831218-d5bd36d1a6b3?auto=format&fit=crop&w=120&h=120&q=60"></button>
+      <button class="thumb" role="tab" aria-current="false" aria-label="Aguachile"><img alt="" width="54" height="54" loading="lazy" src="https://images.unsplash.com/photo-1728694509240-fcfa008fc502?auto=format&fit=crop&w=120&h=120&q=60"></button>
+      <button class="thumb" role="tab" aria-current="false" aria-label="Pulpo"><img alt="" width="54" height="54" loading="lazy" src="https://images.unsplash.com/photo-1764397514672-63b1a7a79110?auto=format&fit=crop&w=120&h=120&q=60"></button>
+      <button class="thumb" role="tab" aria-current="false" aria-label="Atún"><img alt="" width="54" height="54" loading="lazy" src="https://images.unsplash.com/photo-1769830644804-0ede2ee32a62?auto=format&fit=crop&w=120&h=120&q=60"></button>
+      <button class="thumb" role="tab" aria-current="false" aria-label="Mezcal"><img alt="" width="54" height="54" loading="lazy" src="https://images.unsplash.com/photo-1659145621717-762108bca1c9?auto=format&fit=crop&w=120&h=120&q=60"></button>
+    </div>
+    <span class="count" aria-hidden="true"><span id="count">01</span> / 05</span>
+    <button class="arrow" data-step="1" aria-label="Next plate">→</button>
+  </div>
+</section>
+
+<!-- ===== Marquee + manifesto ===== -->
+<div class="marquee" aria-hidden="true">
+  <div class="marquee__track">
+    <span>Ceviche ✦</span><span>Aguachile ✦</span><span>Pulpo ✦</span><span>Mezcal ✦</span><span>Tacos ✦</span><span>Cocteles ✦</span>
+    <span>Ceviche ✦</span><span>Aguachile ✦</span><span>Pulpo ✦</span><span>Mezcal ✦</span><span>Tacos ✦</span><span>Cocteles ✦</span>
+  </div>
+</div>
+<section class="quote" data-tone="light">
+  <div class="wrap reveal">
+    <small>Cocina de mar · San Antonio</small>
+    <p>A love letter to <em>the sea</em> — and to the people gathered around the table.</p>
+  </div>
+</section>
+
+<!-- ===== Menu ===== -->
+<section class="menu" id="menu" data-tone="dark">
+  <div class="wrap">
+    <div class="menu__head reveal">
+      <h2 class="h-giant">The<br>Menu</h2>
+      <div class="chips" role="group" aria-label="Filter the menu">
+        <button class="chip" aria-pressed="true" data-filter="all">All</button>
+        <button class="chip" aria-pressed="false" data-filter="raw">Raw bar</button>
+        <button class="chip" aria-pressed="false" data-filter="grill">From the fire</button>
+        <button class="chip" aria-pressed="false" data-filter="tacos">Tacos</button>
+        <button class="chip" aria-pressed="false" data-filter="drinks">Agave &amp; drinks</button>
+      </div>
+    </div>
+    <div class="cards">
+      <article class="card reveal" data-cat="raw" style="--c:#1d5a5c"><span class="card__word" aria-hidden="true">Ceviche</span>
+        <img alt="Ceviche with corn and sweet potato" width="400" height="400" loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1619221881833-5e5aeff458fd?auto=format&fit=crop&w=420&h=420&q=65">
+        <small>Raw bar</small><h3>Ceviche</h3><p>Fresh catch cured in lime, chile and herbs.</p></article>
+      <article class="card reveal" data-cat="raw" style="--c:#3b5b2e"><span class="card__word" aria-hidden="true">Verde</span>
+        <img alt="Shrimp aguachile" width="400" height="400" loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1728694509221-68115ef8bf35?auto=format&fit=crop&w=420&h=420&q=65">
+        <small>Raw bar</small><h3>Aguachile</h3><p>Shrimp or rib-eye in a bright green chile bath.</p></article>
+      <article class="card reveal" data-cat="raw" style="--c:#b0782a"><span class="card__word" aria-hidden="true">Coctel</span>
+        <img alt="Seafood cocktail on a plate" width="400" height="400" loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1664992915025-e5e4bbd67fe1?auto=format&fit=crop&w=420&h=420&q=65">
+        <small>Raw bar</small><h3>Cocteles de mar</h3><p>Chilled seafood cocktails, Mexican-coast style.</p></article>
+      <article class="card reveal" data-cat="grill" style="--c:#8c3a22"><span class="card__word" aria-hidden="true">Pulpo</span>
+        <img alt="Grilled octopus with potatoes" width="400" height="400" loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1626232441076-a2a5ada2256a?auto=format&fit=crop&w=420&h=420&q=65">
+        <small>From the fire</small><h3>Pulpo a la brasa</h3><p>Grilled octopus, charred and tender.</p></article>
+      <article class="card reveal" data-cat="grill" style="--c:#5a3a22"><span class="card__word" aria-hidden="true">Pescado</span>
+        <img alt="Fish with avocado and salsa" width="400" height="400" loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1761314015019-158b483dfdf9?auto=format&fit=crop&w=420&h=420&q=65">
+        <small>From the fire</small><h3>Pescado del día</h3><p>Today's fish, with avocado and salsa.</p></article>
+      <article class="card reveal" data-cat="tacos" style="--c:#c25b2c"><span class="card__word" aria-hidden="true">Tacos</span>
+        <img alt="Prawn tacos with avocado" width="400" height="400" loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1624300629298-e9de39c13be5?auto=format&fit=crop&w=420&h=420&q=65">
+        <small>Tacos</small><h3>Tacos de camarón</h3><p>Shrimp tacos with avocado and lime crema.</p></article>
+      <article class="card reveal" data-cat="tacos" style="--c:#2e3f57"><span class="card__word" aria-hidden="true">Atún</span>
+        <img alt="Fish tacos on a plate" width="400" height="400" loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1660180750968-4fbc84789a96?auto=format&fit=crop&w=420&h=420&q=65">
+        <small>Tacos</small><h3>Tuna carnitas</h3><p>Tuna, cooked low and slow, carnitas-style.</p></article>
+      <article class="card reveal" data-cat="drinks" style="--c:#17120e"><span class="card__word" aria-hidden="true">Mezcal</span>
+        <img alt="Mezcal bottle and glass" width="400" height="400" loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1659145621717-762108bca1c9?auto=format&fit=crop&w=420&h=420&q=65">
+        <small>Agave &amp; drinks</small><h3>Mezcal &amp; tequila</h3><p>Agave spirits, specialty cocktails and wine.</p></article>
+    </div>
+    <div class="menu__cta reveal">
+      <a class="btn btn--tint" href="https://www.opentable.com/r/amar-san-antonio" target="_blank" rel="noopener">Book a table</a>
+      <a class="btn btn--ghost" href="https://order.toasttab.com/egiftcards/a-mar-at-the-pearl-new-403-pearl-parkway" target="_blank" rel="noopener">Gift cards ↗</a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Speakeasy ===== -->
+<section class="speak" id="speakeasy" data-tone="light">
+  <div class="wrap split">
+    <div class="split__media reveal">
+      <img alt="A dim bar lit by glowing bottles" width="600" height="750" loading="lazy" decoding="async"
+        src="https://images.unsplash.com/photo-1578911489158-334e5cd2a051?auto=format&fit=crop&w=700&h=875&q=65">
+      <img alt="" width="300" height="300" loading="lazy" decoding="async"
+        src="https://images.unsplash.com/photo-1696062985889-de626efe0148?auto=format&fit=crop&w=360&h=360&q=65">
+    </div>
+    <div class="reveal">
+      <span class="eyebrow">The speakeasy</span>
+      <h2 class="h-serif">Hidden behind the sea, <em>a love letter to mezcal.</em></h2>
+      <p>Step past the dining room into our speakeasy — a low-lit room for agave spirits, specialty cocktails and the kind of late night that starts with "just one more".</p>
+      <p>Ask for the house's own mezcales:</p>
+      <div class="brands"><span>Tinta Blanca</span><span>Huella Ancestral</span></div>
+      <a class="btn btn--tint" href="https://www.opentable.com/r/amar-san-antonio" target="_blank" rel="noopener">Reserve the speakeasy</a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Happenings ===== -->
+<section class="events" id="happenings" data-tone="light">
+  <div class="wrap">
+    <span class="eyebrow reveal" style="color:var(--accent)">Happenings</span>
+    <h2 class="h-serif reveal">Something's always <em style="color:var(--accent)">pouring.</em></h2>
+    <div class="events__grid">
+      <article class="event reveal"><small class="eyebrow" style="color:var(--accent)">Sundays</small><h3>Sunday Brunch</h3>
+        <p>Brunch on the patio — drink specials, guest pours and a DJ. Check this week's lineup.</p><a href="https://www.instagram.com/amarsanantonio/" target="_blank" rel="noopener">See this week ↗</a></article>
+      <article class="event reveal"><small class="eyebrow" style="color:var(--accent)">At the bar</small><h3>Hora Feliz</h3>
+        <p>Happy hour at the bar — cocteles, mezcal and small plates from the raw bar.</p><a href="#visit">Hours &amp; info →</a></article>
+      <article class="event reveal"><small class="eyebrow" style="color:var(--accent)">Dec 31</small><h3>New Year's Eve</h3>
+        <p>Ring in the new year at (a)mar. — a special menu and a midnight toast.</p><a href="https://www.opentable.com/booking/experiences-availability?rid=1519672&amp;experienceId=883962" target="_blank" rel="noopener">Book NYE ↗</a></article>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Private events ===== -->
+<section class="private" id="private" data-tone="dark">
+  <div class="wrap split">
+    <div class="reveal">
+      <span class="eyebrow">Private events</span>
+      <h2 class="h-serif">Celebraciones, <em>your way.</em></h2>
+      <p>Birthdays, rehearsal dinners, team nights or a full buyout — host it in the speakeasy, take over the dining room, or make the whole place yours.</p>
+      <form class="form" id="event-form">
+        <label>Name<input name="name" autocomplete="name" required></label>
+        <label>Email<input name="email" type="email" autocomplete="email" required></label>
+        <label>Date<input name="date" type="date" required></label>
+        <label>Guests<input name="guests" type="number" min="2" max="400" inputmode="numeric" required></label>
+        <label class="full">Space
+          <select name="space"><option>Speakeasy</option><option>Semi-private dining</option><option>Full restaurant buyout</option><option>Not sure yet</option></select></label>
+        <label class="full">Tell us about it<textarea name="message" placeholder="Occasion, timing, food & drink ideas…"></textarea></label>
+        <button class="btn" type="submit">Send inquiry</button>
+        <p class="form-note full">Opens your email app with the details filled in, addressed to info@amar-sa.com.</p>
+      </form>
+    </div>
+    <div class="split__media reveal">
+      <img alt="A warm private dining room" width="600" height="750" loading="lazy" decoding="async"
+        src="https://images.unsplash.com/photo-1682071607969-697c6c8a17a1?auto=format&fit=crop&w=700&h=875&q=65">
+    </div>
+  </div>
+</section>
+
+<!-- ===== Visit ===== -->
+<section class="visit" id="visit" data-tone="light">
+  <div class="wrap">
+    <span class="eyebrow reveal" style="color:var(--accent)">Visit</span>
+    <h2 class="h-serif reveal">Find us at <em style="color:#f2c9a0">the Pearl.</em></h2>
+    <div class="visit__grid">
+      <div class="reveal">
+        <h3>Address</h3>
+        <address>403 Pearl Pkwy<br>San Antonio, TX 78215</address>
+        <div class="btns">
+          <a class="btn btn--tint" href="https://www.google.com/maps/dir/?api=1&amp;destination=403%20Pearl%20Pkwy%2C%20San%20Antonio%2C%20TX%2078215" target="_blank" rel="noopener">Directions ↗</a>
+          <a class="btn btn--ghost" href="tel:+12102671048">(210) 267-1048</a>
+        </div>
+      </div>
+      <div class="reveal">
+        <h3>Hours</h3>
+        <ul class="hours" id="hours">
+          <li data-days="1,2,3,4"><span>Mon – Thu</span><span>11am – 10pm</span></li>
+          <li data-days="5,6"><span>Fri – Sat</span><span>11am – 12am</span></li>
+          <li data-days="0"><span>Sunday</span><span>11am – 8pm</span></li>
+        </ul>
+      </div>
+      <div class="reveal">
+        <h3>Good to know</h3>
+        <ul class="perks">
+          <li>Walk-ins welcome</li><li>Dog-friendly patio</li><li>Lunch · Brunch · Dinner · Late night</li>
+          <li><a href="mailto:info@amar-sa.com">info@amar-sa.com</a></li>
+          <li><a href="https://order.toasttab.com/egiftcards/a-mar-at-the-pearl-new-403-pearl-parkway" target="_blank" rel="noopener">E-gift cards ↗</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer data-tone="light">
+  <div class="wrap">
+    <div class="foot">
+      <span class="logo"><span><i>(a)</i>mar.</span></span>
+      <nav aria-label="Footer">
+        <a href="https://www.instagram.com/amarsanantonio/" target="_blank" rel="noopener">Instagram ↗</a>
+        <a href="https://www.opentable.com/r/amar-san-antonio" target="_blank" rel="noopener">OpenTable ↗</a>
+        <a href="#private">Private events</a><a href="#visit">Visit</a>
+      </nav>
+    </div>
+    <p class="credits">Concept redesign — demo only, not the official (a)mar. website. Placeholder photos from Unsplash by Pirata Studio Film, Alimentos Fotogénicos, Tomi Saputra, Shelley M, Alonso Reyes, Aleisha Kalina, Lisha Riabinina, Nikita Tikhomirov, Diego Arenas de Rodrigo, Deborah Rainford, Federico Ramirez, Klara Kulikova and Ambitious Studio.</p>
+  </div>
+</footer>
+
+<!-- ===== Mobile glass action bar ===== -->
+<nav class="actionbar glass" id="actionbar" aria-label="Quick actions" data-tone="light">
+  <a href="tel:+12102671048">Call</a>
+  <a href="https://www.google.com/maps/dir/?api=1&amp;destination=403%20Pearl%20Pkwy%2C%20San%20Antonio%2C%20TX%2078215" target="_blank" rel="noopener">Directions</a>
+  <a class="btn--tint" href="https://www.opentable.com/r/amar-san-antonio" target="_blank" rel="noopener">Reserve</a>
+</nav>
+
+<script>
+(() => {
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const nav = $('#nav'), hero = $('#hero'), bar = $('#actionbar');
+
+  /* ---- Hero dish switcher ---- */
+  const copies = $$('.copy', hero), words = $$('.bigword', hero), plates = $$('.plate img', hero), thumbs = $$('.thumb', hero);
+  let i = 0, timer;
+  function show(n) {
+    i = (n + copies.length) % copies.length;
+    const d = copies[i].dataset;
+    hero.style.setProperty('--bg', d.bg); hero.style.setProperty('--deep', d.deep);
+    hero.style.setProperty('--ink', d.ink); hero.style.setProperty('--accent', d.accent);
+    hero.dataset.tone = d.tone;
+    document.querySelector('meta[name=theme-color]').content = d.bg;
+    [copies, words, plates].forEach(list => list.forEach((el, k) => el.classList.toggle('is-active', k === i)));
+    copies.forEach((el, k) => el.setAttribute('aria-hidden', k !== i));
+    thumbs.forEach((t, k) => t.setAttribute('aria-current', k === i));
+    $('#count').textContent = String(i + 1).padStart(2, '0');
+    if (current === hero) setTone(d.tone);
+  }
+  const step = d => { stop(); show(i + d); };
+  const stop = () => clearInterval(timer);
+  thumbs.forEach((t, k) => t.addEventListener('click', () => { stop(); show(k); }));
+  $$('.arrow', hero).forEach(b => b.addEventListener('click', () => step(+b.dataset.step)));
+  hero.addEventListener('keydown', e => { if (e.key === 'ArrowRight') step(1); if (e.key === 'ArrowLeft') step(-1); });
+  let x0 = null, y0 = 0;
+  hero.addEventListener('pointerdown', e => { x0 = e.clientX; y0 = e.clientY; });
+  hero.addEventListener('pointerup', e => {
+    if (x0 === null) return;
+    const dx = e.clientX - x0, dy = e.clientY - y0; x0 = null;
+    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) step(dx < 0 ? 1 : -1);
+  });
+  if (!reduce) timer = setInterval(() => document.hidden || show(i + 1), 6500);
+
+  /* ---- Nav tone follows the section under it ---- */
+  let current = hero;
+  function setTone(t) { nav.dataset.tone = t; bar.dataset.tone = t; }
+  const toneIO = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) { current = e.target; setTone(e.target.dataset.tone || 'light'); }
+  }), { rootMargin: '-4% 0px -94% 0px' });
+  $$('[data-tone]').forEach(s => s !== nav && s !== bar && !s.classList.contains('copy') && toneIO.observe(s));
+
+  /* ---- Mobile drawer ---- */
+  const toggle = $('.nav__toggle');
+  function openNav(open) {
+    nav.classList.toggle('is-open', open); toggle.setAttribute('aria-expanded', open);
+    toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+  }
+  toggle.addEventListener('click', () => openNav(!nav.classList.contains('is-open')));
+  $$('#drawer a').forEach(a => a.addEventListener('click', () => openNav(false)));
+  addEventListener('keydown', e => e.key === 'Escape' && openNav(false));
+
+  /* ---- Glass highlight follows the pointer (desktop only) ---- */
+  if (matchMedia('(hover: hover)').matches && !reduce) {
+    nav.addEventListener('pointermove', e => {
+      const r = nav.getBoundingClientRect();
+      nav.style.setProperty('--mx', (e.clientX - r.left) + 'px'); nav.style.setProperty('--my', (e.clientY - r.top) + 'px');
+    });
+  }
+
+  /* ---- Mobile action bar appears after the hero ---- */
+  new IntersectionObserver(([e]) => bar.classList.toggle('is-shown', !e.isIntersecting), { threshold: .15 }).observe(hero);
+
+  /* ---- Menu filter ---- */
+  $$('.chip').forEach(c => c.addEventListener('click', () => {
+    $$('.chip').forEach(x => x.setAttribute('aria-pressed', x === c));
+    $$('.card').forEach(card => card.hidden = c.dataset.filter !== 'all' && card.dataset.cat !== c.dataset.filter);
+  }));
+
+  /* ---- Reveal on scroll ---- */
+  const revIO = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('is-in'); revIO.unobserve(e.target); }
+  }), { rootMargin: '0px 0px -8% 0px' });
+  $$('.reveal').forEach(el => revIO.observe(el));
+
+  /* ---- Today's hours (San Antonio time) ---- */
+  const day = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat']
+    .indexOf(new Intl.DateTimeFormat('en-US', { weekday: 'short', timeZone: 'America/Chicago' }).format(new Date()));
+  $$('#hours li').forEach(li => {
+    if (li.dataset.days.split(',').includes(String(day))) {
+      li.classList.add('is-today'); $('#today-hours').textContent = li.lastElementChild.textContent;
+    }
+  });
+
+  /* ---- Private event inquiry → prefilled email (no data leaves the browser) ---- */
+  $('#event-form').addEventListener('submit', e => {
+    e.preventDefault();
+    const f = Object.fromEntries(new FormData(e.target));
+    const body = `Name: ${f.name}\nEmail: ${f.email}\nDate: ${f.date}\nGuests: ${f.guests}\nSpace: ${f.space}\n\n${f.message}`;
+    location.href = `mailto:info@amar-sa.com?subject=${encodeURIComponent('Private event inquiry — ' + f.date)}&body=${encodeURIComponent(body)}`;
+  });
+})();
+</script>
+</body>
+</html>
