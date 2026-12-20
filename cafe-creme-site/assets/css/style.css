@@ -322,3 +322,6 @@ section{padding:clamp(80px,10vw,140px) 0;position:relative}
   [data-reveal]{opacity:1;transform:none}
 }
 .hero .eyebrow,.phero .eyebrow,.hero em.i,.cta em.i{color:var(--caramel-2)}
+.concept-bar{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:90;max-width:calc(100% - 24px);padding:9px 16px;border-radius:999px;background:#1B1A17;color:#F7F1E6;font-size:13px;line-height:1.4;text-align:center;box-shadow:0 10px 30px -10px rgba(0,0,0,.5)}
+.concept-bar a{color:#E9C38F}
+body{padding-bottom:56px}

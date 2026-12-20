@@ -60,6 +60,12 @@
   </div><div class="bottom"><span>© ${new Date().getFullYear()} Café Crème Austin. Family-owned since 2014.</span><span>info@cafecremeaustin.com</span></div></div>`;
   document.body.append(footer);
 
+  // Unofficial concept: persistent notice so this is never mistaken for the café's own site
+  const bar = document.createElement('div');
+  bar.className = 'concept-bar'; bar.setAttribute('role', 'note');
+  bar.innerHTML = 'Design concept · not the official Café Crème website. Official site: <a href="https://cafecremeaustin.com" target="_blank" rel="noopener">cafecremeaustin.com</a>';
+  document.body.append(bar);
+
   // Order links
   document.querySelectorAll('[data-order="downtown"]').forEach(a => (a.href = ORDER_DT));
   document.querySelectorAll('[data-order="oltorf"]').forEach(a => (a.href = ORDER_OL));
